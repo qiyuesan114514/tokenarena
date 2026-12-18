@@ -1,0 +1,78 @@
+/* 战报原位打开；复盘内容单独滚动，操作不随文字被卷走。 */
+#game .pane.end .end-title {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#game .pane.end .end-title h2 {padding-right:0;margin:0}
+#game .pane.end .end-title .light {margin:0;width:auto;min-height:38px;font-size:15px;color:var(--amber);padding:4px 12px}
+#game .run-review {
+  width:min(624px,100%);max-height:100%;min-height:0;padding:24px;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;text-align:left;line-height:1.5;
+}
+#game .run-review header {padding-right:38px}
+#game .run-review h2 {font-size:24px;margin:0}
+.run-review header span,.review-score span,.review-recipe span,.review-empty {font-size:14px;color:var(--ink-quiet)}
+.review-body {min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+.review-score,.review-line,.review-line span,.review-recipe,.review-leaders>div {display:flex;align-items:center;gap:8px}
+.review-score {justify-content:space-between;flex-wrap:wrap}
+.review-leaders {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:7px;margin:7px 0}
+.review-leaders>div {background:#2b2b3b;padding:7px;font-size:14px}
+.review-leaders strong {margin-left:auto;font-size:17px;color:var(--amber)}
+.run-review .sprite {width:32px;flex:none}
+.review-line {margin-top:8px;flex-wrap:wrap;font-size:15px}
+.review-line b {color:var(--ink-quiet)}
+.review-line span {gap:3px}
+.review-line .sprite {width:23px}
+.review-recipe {margin-top:12px;padding-top:11px;border-top:1px solid #ab895763}
+.review-recipe .sprite {width:48px}
+.review-recipe b {display:block;color:var(--amber)}
+#game .run-review footer {display:flex;gap:10px;justify-content:center}
+#game .run-review footer button {margin:0;flex:1;min-height:42px;padding:4px 8px;font-size:16px}
+@media(max-height:600px),(max-width:560px) {
+  #game .pane.end .end-title .light {min-height:32px;font-size:13px;padding:3px 10px}
+  #game #modal:has(.run-review) {padding-block:calc(5px + var(--st)) calc(5px + var(--sb))}
+  #game .run-review {padding:11px 15px;gap:6px;line-height:1.35;font-size:13px}
+  #game .run-review h2 {font-size:17px}
+  #game .run-review header span,.review-score span,.review-recipe span,.review-line,.review-empty {font-size:12px}
+  #game .run-review > .square {top:10px;right:12px}
+  .review-leaders {grid-template-columns:repeat(auto-fit,minmax(min(122px,100%),1fr));gap:4px;margin:3px 0}
+  .review-leaders>div {padding:3px;gap:3px;font-size:12px}
+  .review-leaders strong {font-size:14px}
+  .review-leaders .sprite {width:23px}
+  .review-line {margin-top:4px}
+  .review-recipe {margin-top:5px;padding-top:5px}
+  .review-recipe .sprite {width:33px}
+  #game .run-review footer button {min-height:36px;font-size:13px}
+}
+/* 最后一击与扣血同屏，来源另起一行留出完整招式名 */
+.death-cause {
+  display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:baseline;
+  background:#392831;border-left:3px solid #dd826d;padding:7px 11px;
+  color:#fff0d8;font-size:15px;line-height:1.4;text-align:left;
+}
+.death-cause b,.death-amount {color:#ffb9a4;font-variant-numeric:tabular-nums}
+.death-cause>div {grid-column:1/-1;overflow-wrap:anywhere}
+.end-info .death-cause {margin-top:10px}
+.review-body .death-cause {margin-bottom:10px}
+@media(max-height:600px),(max-width:560px) {
+  .death-cause {font-size:13px;line-height:1.3;row-gap:0;padding:4px 8px}
+  .end-info .death-cause {margin-top:5px}
+  .review-body .death-cause {margin-bottom:5px}
+}
+/* 两种重开并排，手机横屏也不增加战报行数 */
+#game .end-buttons:has([data-action=practice]) .primary {grid-column:auto;font-size:clamp(13px,1.26vw,17px)}
+#game .end-buttons [data-action=practice] {color:#f4d89b}
+#game .practice-panel .review-body {display:grid;gap:7px;line-height:1.5}
+#game .practice-panel .practice-key {color:var(--amber);font-variant-numeric:tabular-nums}
+#game .practice-panel .review-body b {color:#afddca}
+#game .practice-panel footer {align-items:center;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+#game .practice-panel select {width:100%;min-height:42px;color:var(--parchment);background:#262736;border:1px solid #b99a62;padding:3px 7px;font:inherit}
+#game .practice-panel footer button {padding-inline:16px}
+@media(max-height:600px),(max-width:560px) {
+  #game .end-buttons:has([data-action=practice]) .primary .icon {display:none}
+  #game .practice-panel footer {gap:6px}
+  #game .practice-panel footer button {padding-inline:8px}
+  #game .practice-panel select {min-height:36px}
+  #game .practice-panel .review-body {gap:3px;line-height:1.35}
+}
+@media(max-width:400px) {
+  #game .practice-panel footer {grid-template-columns:minmax(0,1fr) auto}
+  #game .practice-panel label {grid-column:1/-1}
+}

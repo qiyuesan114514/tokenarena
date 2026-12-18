@@ -1,0 +1,111 @@
+.evo-detail {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 8px 0;
+  padding: 10px;
+  text-align: left;
+  background: var(--ink);
+  border-left: 3px solid var(--brass);
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.evo-detail > .sprite { width: 50px; flex-shrink: 0; }
+.evo-detail b { display: block; color: var(--brass); }
+.evo-detail span { color: var(--copy); }
+@media (orientation:landscape) and (max-height:540px) {
+  .evo-detail { font-size: 12px; padding: 5px 7px; margin: 4px 0; gap: 6px; }
+  .evo-detail > .sprite { width: 36px; }
+  .reward:has(.evo-reward) { padding-block: 8px; }
+  .reward:has(.evo-reward) .chest-art .sprite { width: 36px; }
+  .reward:has(.evo-reward) .loot { padding: 2px; margin-block: 3px; }
+  .reward:has(.evo-reward) .loot .sprite { width: 42px; }
+  .reward:has(.evo-reward) .effects { margin-block: 3px; }
+}
+
+/* v9 · 开箱。只在战场上叠加面板，不清画布；相邻箱子的交替关键帧保证连续播放。 */
+#game .reward.reveal {
+  --reveal: revealLootA;
+  width: min(510px, 100%);
+  max-height: 100%;
+  padding: clamp(12px, 2.5vw, 24px);
+  overflow: auto;
+}
+#game .reward.reveal[data-sequence="1"] { --reveal: revealLootB; }
+#game .reward.reveal:not([data-loot="1"]) { width: min(760px,100%); }
+#game .reveal .chest-art .sprite { width: 68px; }
+#game .reveal .chest-art b { color: #ffdaa2; }
+#game .reveal .haul {
+  display: grid; grid-template-columns: repeat(var(--count), minmax(0,1fr));
+  gap: clamp(4px,1vw,10px); margin-top: 12px;
+}
+#game .reveal .treasure {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 10px 3px; min-width: 0; border: 1px solid #759495;
+  border-top: 3px solid var(--tone); border-radius: 7px; background: #112c37;
+  color: #f7f1de; font-size: 15px; line-height: 1.28; white-space: normal;
+}
+#game .reveal .treasure .sprite { width: min(74px,75%); }
+#game .reveal .treasure .mods { display: grid; font-size: 13px; font-weight: 500; gap: 4px; }
+#game .reveal .treasure small { margin-top: auto; color: #9febcc; font-weight: 800; }
+#game .reveal .treasure[aria-pressed="false"] { background: #243844; border-color: #758186; }
+#game .reveal .treasure[aria-pressed="false"] .sprite { opacity: .5; }
+#game .reveal .treasure[aria-pressed="false"] small { color: #ffda89; }
+#game .reveal .reward-actions { margin-top: 12px; }
+#game .reveal .reward-actions button { white-space: nowrap; }
+#game .reveal .evo-reward { margin: 8px 0 0; }
+#game .reveal:not([data-loot="1"]) .evo-reward { justify-content: center; padding: 5px; }
+#game .reveal:not([data-loot="1"]) .evo-reward .sprite { width: 34px; }
+#game .reveal .loot { padding-block: 8px; }
+@media (prefers-reduced-motion:no-preference) {
+  .reveal :is(.treasure,.loot,.evo-reward>.sprite,.chest-art>.sprite) {
+    animation: var(--reveal) .32s cubic-bezier(.18,.77,.21,1.28) var(--delay,0ms) backwards;
+  }
+  @keyframes revealLootA { from { opacity: .35; transform: translateY(12px) scale(.78); } }
+  @keyframes revealLootB { from { opacity: .35; transform: translateY(12px) scale(.78); } }
+}
+#game [data-recipe="ready"] {
+  border-color: #8be7bd; box-shadow: inset 0 0 0 1px #8be7bd; background-color: #173f3c;
+}
+#game [data-recipe="missing"] { border-left: 3px solid var(--brass); }
+#game .recipe-label { color: #ffdfac; font-weight: 800; font-size: .95em; }
+#game [data-recipe="ready"] .recipe-label,
+#game [data-recipe="ready"] b, #game .shop .next-recipe { color: #a2f4cd; }
+#game .inventory .slot[data-evo] { box-shadow: inset 0 0 0 2px #93ecc2; }
+#game .inventory .slot[data-evo]::after {
+  content: attr(data-evo); position: absolute; left: 2px; bottom: 2px; line-height: 1.15;
+  font-size: clamp(9px,1vw,12px); padding: 1px 3px; border-radius: 3px;
+  color: #133732; background: #9aebc3; font-weight: 800; pointer-events: none;
+}
+@media (max-height:540px), (max-width:660px) {
+  #game .reward.reveal { padding: 8px; }
+  #game .reveal .chest-art .sprite { width: 37px; }
+  #game .reveal .chest-art { gap: 7px; }
+  #game .reveal .chest-art b { font-size: 16px; }
+  #game .reveal .chest-art small { font-size: 11px; line-height: 1.25; }
+  #game .reveal .haul { margin-top: 6px; }
+  #game .reveal .treasure { padding: 4px 1px; gap: 2px; font-size: 12px; }
+  #game .reveal .treasure .mods { font-size: 11px; gap: 0; }
+  #game .reveal .treasure .sprite { width: 40px; }
+  #game .reveal .treasure small { font-size: 11px; }
+  #game .reveal .reward-actions { margin-top: 6px; }
+  #game .reveal .reward-actions button { min-height: 38px; gap: 4px; padding: 0 5px; font-size: 13px; }
+  #game .reveal .reward-actions .money { font-size: inherit; }
+  #game .reveal:not([data-loot="1"]) .evo-reward { padding: 3px; font-size: 11px; }
+  #game .reveal:not([data-loot="1"]) .evo-reward .sprite { width: 20px; }
+  #game .reveal .evo-reward, #game .reveal .effects { margin: 4px 0 0; }
+  #game .reveal .loot { padding-block: 2px; }
+}
+@media (max-height:300px) {
+  #game .reveal .treasure .sprite { width: 26px; }
+  #game .reveal .treasure { font-size: 11px; }
+  #game .reveal .treasure .mods { font-size: 10px; }
+  #game .reveal .reward-actions button { min-height: 32px; }
+}
+@media (max-width:470px) and (orientation:portrait) {
+  #game .reveal .haul { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #game .reveal .treasure .mods { font-size: 10px; }
+  #game .reveal .reward-actions { flex-wrap: wrap; }
+  #game .reveal .reward-actions button { flex-basis: 100%; }
+}

@@ -1,0 +1,35 @@
+/* 只有当前波的 HUD 持有吸附层。换屏时随它一并释放。 */
+#token-stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#game .hud #sweep {
+  top: max(calc(68px + var(--st)), 26%);
+  max-width: calc(100% - var(--sl) - var(--sr) - 12px);
+  font-size: clamp(14px, min(4.5vh, 3.9vw), 24px);
+  font-variant-numeric: tabular-nums;
+  padding: .32em .74em;
+  line-height: 1.36;
+  white-space: normal;
+  text-align: center;
+  margin-inline: calc((var(--sl) - var(--sr)) / 2) 0;
+  border-color: var(--antique);
+  pointer-events: none;
+}
+#game .hud #sweep.sweep-low {top: 65%}
+#game .hud #sweep.sweep-credit {color: #ffdc91; border-color: #e8b762}
+#game .hud:has(#sweep:not([hidden])) :is(#pad,#dash,#bun-power,#tea-power,#god-power,.keytips,.v15-cockpit) {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #game .hud #sweep.sweep-credit {animation: token-arrival .19s ease-out}
+}
+@keyframes token-arrival {
+  from {transform: translate(-50%,calc(-50% + 6px)) scale(.97)}
+  to {transform: translate(-50%,-50%)}
+}

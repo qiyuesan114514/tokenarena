@@ -1,0 +1,98 @@
+"use strict";
+// 普通敌人共用 debut=[首次波次, 权重, 同场上限, 提示]；具名遭遇只用 windows，绝不混入普通池。
+// 参数在出生时复制到池对象，只有计时、朝向等局内状态随帧变化。
+const V12_FOES = {
+  v12_skate: {spriteFace:1,name:"滑轮海胆",hp:15,speed:88,r:14,damage:4,value:1,move:"skateCut",minDanger:0,
+    debut:[3,.038,4,"小心它斜着漂移擦过来"],interval:2.65,reach:166,windup:.43,rushSpeed:345,rushTime:.52,angle:.22,
+    note:"靠近后斜切冲锋，收尾还会甩尾漂移，盯紧红线别追着它画圈"},
+  v12_archer: {spriteFace:1,name:"珊瑚蝶",hp:19,speed:49,r:16,damage:5,value:2,move:"foldFan",minDanger:1,
+    debut:[4,.031,3,"第一波钻中间，第二波马上闪两边"],interval:3.5,reach:399,windup:.62,gap:.28,
+    note:"先封死左右两边逼你走中间，半秒后立刻朝中间空档补一发快弹"},
+  v12_spiral: {spriteFace:-1,name:"双旋螺",hp:28,speed:37,r:18,damage:5,value:3,move:"doubleSpiral",minDanger:2,
+    debut:[6,.023,2,"顺着螺旋弹幕绕圈躲"],interval:4.6,reach:392,windup:.7,burst:8,gap:.27,
+    note:"站定往反方向连吐 8 对旋转珠子，每停一拍就反转方向"},
+  v12_meteor: {spriteFace:-1,name:"毒釉甲虫",hp:31,speed:39,r:19,damage:6,value:3,move:"toxicArc",minDanger:0,
+    debut:[7,.024,2,"地上冒泡毒液别踩"],interval:4.65,reach:438,zone:"sporePot",
+    note:"专往你脚下砸毒囊，落地后连冒 3 秒毒泡，每跳各自算伤"},
+  v12_glacier: {spriteFace:1,name:"晶牙海象",hp:46,speed:40,r:22,damage:6,value:3,move:"iceWall",minDanger:2,
+    debut:[8,.022,2,"别傻顺着冰墙跑，直接前后穿出去"],interval:5.75,reach:355,armor:.24,
+    note:"在你身旁横排砸出三根冰柱，冻土会减速，干脆前后穿出冰墙最省事"},
+  v12_mirror: {name:"回光贝",hp:40,speed:45,r:18,damage:5,value:3,move:"mirrorShell",minDanger:2,
+    debut:[8,.026,2,"打它会反伤，盯紧反弹红线"],interval:2.5,reach:385,windup:.68,armor:.18,reflect:.28,
+    note:"挨打后顺着红线反你 28% 实伤（封顶不超过它的撞击伤），两次反伤间隔至少 2.5 秒"},
+  v12_wisp: {name:"鬼灯水母",hp:25,speed:46,r:16,damage:5,value:3,move:"ghostWell",minDanger:3,
+    debut:[9,.021,2,"离它隐身的漩涡远点"],interval:5.4,reach:345,windup:.84,
+    note:"隐身摸到侧面，原地丢个吸人漩涡，紫环亮哪它就从哪冒头"},
+  v12_fang: {spriteFace:-1,name:"墨钩蝎",hp:32,speed:58,r:18,damage:7,value:3,move:"stingDash",minDanger:3,
+    debut:[9,.021,2,"它冲刺刹停处会甩毒刺"],interval:4.1,reach:280,windup:.72,rushSpeed:558,rushTime:.5,
+    note:"锁定后直愣愣猛冲，冲到终点再顺手甩一圈毒刺，别急着贴回去追打"},
+  v12_ward: {spriteFace:-1,name:"护符树蛙",hp:27,speed:43,r:16,damage:5,value:3,move:"wardGift",minDanger:1,
+    debut:[10,.021,2,"专门给残血怪套厚盾"],interval:3.15,reach:212,giftRate:.36,
+    note:"专挑圈内血量比例最低的无盾小怪套盾，盾厚足足有对方最大生命的 36%"},
+  v12_bell: {spriteFace:1,name:"晚钟蜗牛",hp:41,speed:41,r:19,damage:7,value:3,move:"toll",minDanger:4,
+    debut:[11,.021,2,"躲完内圈第一响就往里贴"],interval:4.45,reach:184,armor:.25,
+    note:"第一响震脚下内圈，第二响专炸外圈，躲过第一声马上贴进去最安全"},
+  v12_priest: {spriteFace:-1,name:"白袍海马",hp:33,speed:48,r:18,damage:4,value:3,move:"saltMend",minDanger:4,
+    debut:[11,.018,2,"先秒白袍，它会帮怪解毒灭火"],interval:4.2,reach:184,healRate:.09,
+    note:"帮周围小怪清掉中毒和灼烧再奶 9% 血，好在地上的毒场照样能继续泡它们"},
+  v12_brood: {name:"菌伞蛛后",hp:67,speed:31,r:23,damage:6,value:4,move:"sporeNest",minDanger:3,
+    debut:[12,.019,2,"会孵海胆，死了还爆大毒滩"],interval:5.8,reach:400,windup:.92,spawn:"v12_skate",count:2,deathZone:"sporePot",
+    note:"定期生出 2 只滑轮海胆，打死原地还会炸开毒囊，最好先把它拉远再收割"},
+  v12_saw: {spriteFace:-1,name:"飞轮蟹",hp:39,speed:58,r:20,damage:7,value:3,move:"wheelRush",minDanger:4,
+    debut:[12,.023,2,"滚起来左右两边还会狂甩刺"],interval:4.55,reach:322,windup:.84,rushSpeed:436,rushTime:.72,
+    note:"化身风火轮高速滚过全场，滚的时候左右两边各狂甩 3 根尖刺"},
+  v12_geyser: {spriteFace:-1,name:"涌泉豚",hp:37,speed:39,r:18,damage:7,value:3,move:"geyserTrain",minDanger:5,
+    debut:[13,.022,2,"水柱朝前连环喷，快横移"],interval:4.9,reach:428,burst:3,
+    note:"水柱从你脚下起步朝锁定方向排队冒出，往侧面横挪轻松躲开后两股"},
+  v12_storm: {spriteFace:-1,name:"鸣雷羊",hp:48,speed:47,r:20,damage:8,value:4,move:"forkStorm",minDanger:5,
+    debut:[13,.022,2,"先劈正中，再往斜两侧分叉落雷"],interval:5.8,reach:391,
+    note:"先照脚下劈一道雷，接着往两侧斜线分叉再劈，第二轮不追踪很好躲"},
+  v12_gate: {name:"闸门石像",hp:59,speed:33,r:24,damage:7,value:4,move:"gateLock",minDanger:5,
+    debut:[14,.019,2,"砸破它的盾就能打断蓄力"],interval:5.7,reach:329,windup:1.2,barrier:.34,armor:.28,gap:.34,
+    note:"架起 34% 血量的厚盾往两侧齐射，把盾砸碎就能直接打断它蓄力，下轮才会重架"},
+  v12_shade: {name:"夜行斗篷鳐",hp:36,speed:62,r:19,damage:7,value:4,move:"cloakFan",minDanger:6,
+    debut:[14,.02,2,"闪到侧后方就会朝前散射"],interval:5.3,reach:357,windup:.8,gap:.27,
+    note:"短暂隐身闪到你侧后方，现身后重新瞄准放散弹，盯紧红线缝隙钻出去"},
+  v12_pincer: {spriteFace:-1,name:"剪刀虾",hp:42,speed:43,r:21,damage:7,value:4,move:"crossClaws",minDanger:6,
+    debut:[15,.02,2,"别傻蹲在双线交叉点上"],interval:3.9,reach:397,windup:.91,span:52,
+    note:"两只大钳子各射一弹在你原来的位置交叉夹击，横着跑开别回头"},
+  v12_mine: {name:"浮囊种子",hp:29,speed:68,r:16,damage:8,value:3,move:"seedMine",minDanger:7,
+    debut:[16,.022,3,"趁它没扎根赶紧秒掉"],interval:3.9,reach:128,windup:1.12,deathSpawn:"mini",
+    note:"贴身扎根读红圈，圈缩完就自爆留火坑，抢先打碎只会蹦出 1 只小碎片"},
+  v12_orb: {name:"发条鸮",hp:48,speed:40,r:21,damage:8,value:4,move:"clockBeam",minDanger:8,
+    debut:[17,.018,1,"三道指针扫完会停顿一下再倒扫回来"],interval:5.35,reach:306,windup:1.14,sweep:2.65,arc:1.34,
+    note:"三道激光一起横扫过去，顿一下马上原路倒扫回来，躲完去程别忘了回程"},
+  v12_knight: {spriteFace:-1,name:"绯红骑士",hp:640,speed:55,r:30,damage:9,value:15,move:"knightLeap",minDanger:2,
+    windows:[6,7],elite:"small",chest:"gold_chest",angle:.57,interval:3.75,reach:363,windup:.8,rushSpeed:551,rushTime:.44,
+    note:"先斜冲一段再拐 90° 直角冲你脸，第二段有独立预警，躲完第一段千万别松懈"},
+  v12_drum: {spriteFace:-1,name:"铜鼓龟",hp:910,speed:43,r:34,damage:9,value:19,move:"drumRoll",minDanger:3,
+    windows:[8,9],elite:"large",chest:"gold_chest",interval:3.65,reach:235,windup:.84,armor:.18,
+    note:"一敲战鼓身边小怪全员打鸡血提速，鼓声顺带震出一大圈弹幕"},
+  v12_hydra: {spriteFace:-1,name:"三首鳗",hp:1470,speed:44,r:38,damage:10,value:24,move:"hydraHeads",minDanger:4,
+    windows:[10],boss:true,staged:true,chest:"rare_chest",interval:4.5,reach:475,
+    note:"第一颗头轮流喷火吐毒，打到 2/3 血再多加喷冰，残血三颗头齐开火扇弹越来越密"},
+  v12_citadel: {name:"行走沙堡",hp:2310,speed:34,r:42,damage:11,value:30,move:"sandFort",minDanger:6,
+    windows:[13],boss:true,staged:true,chest:"rare_chest",interval:5.4,reach:476,armor:.14,barrier:.13,
+    note:"城楼轮番砸抛射弹和环弹，二阶段摇铁壳怪护驾，三阶段重开护盾再加一圈外环震击"},
+  v12_eclipse: {spriteFace:-1,name:"蚀日龙王",hp:4340,speed:40,r:46,damage:12,value:40,move:"solarWheel",minDanger:8,
+    windows:[17,18],boss:true,staged:true,chest:"rare_chest",interval:3.85,reach:455,windup:1.35,sweep:2.32,arc:1.96,
+    note:"激光从两道涨到四道，二阶段日轮反转方向，跌破 1/3 血直接环弹加引力漩涡齐上"}
+};
+const V12_NAMED=[];
+for(const [id,def] of Object.entries(V12_FOES)) {
+  const wave=def.windows?.join("–")||def.debut[0];
+  const hint=def.windows?"避开随机试炼，无尽第 23 波起每 5 波轮换一位已解锁首领":"";
+  _t[id]={spriteFace:0,...def,art:id,archive:{art:id,wave,note:def.note,hint}};
+  if(def.debut)FOE_DEBUT.set(id,def.debut);
+  else V12_NAMED.push(id);
+}
+// 共有的落点预警、护盾、毒泡与雷花均复用现有透明素材。
+Object.assign(THREAT_ZONES,{
+  sporePot:{radius:68,lead:1.12,life:3,scale:.46,mark:"v5_meteor_mark",fx:"poison_field",missile:"v4_spore"},
+  iceSpike:{radius:62,lead:1.28,life:1.65,scale:.58,mark:"v5_frost_mark",fx:"v5_frost_burst",slow:.32},
+  bellCore:{radius:91,lead:.93,life:0,scale:.83,mark:"v5_meteor_mark",fx:"v8_quake"},
+  bellRim:{radius:170,inner:95,lead:2,life:0,scale:.8,mark:"v5_meteor_mark",fx:"v6_vortex"},
+  springJet:{radius:59,lead:.92,life:0,scale:.82,mark:"v5_frost_mark",fx:"v4_splash"},
+  thunderFork:{radius:59,lead:1.03,life:0,scale:.91,mark:"v5_meteor_mark",fx:"v4_shock"},
+  seedFlame:{radius:95,lead:1.12,life:2.35,scale:.7,mark:"v5_meteor_mark",fx:"v5_scorch",ignite:2}
+});

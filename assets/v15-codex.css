@@ -1,0 +1,238 @@
+/* v15 · 冒险手账。页签、图版、背景均沿用 v15 的实物素材，资料与战斗共用原始图。 */
+#game #modal:has(.codex) { background:rgba(8,11,22,.68); backdrop-filter:none; }
+#game .codex {
+  --mint:#a6dbc4;--cream:var(--amber,#edc77c);--dim:#b3b9c9;--hair:#b7a37b61;--base:#171d2c;
+  color:var(--parchment,#f7edd8); font-variant-numeric:tabular-nums;
+  background-color:var(--obsidian,#121625); border-radius:6px;
+  box-shadow:0 16px 52px #060913bc,inset 0 0 32px #06091685;
+  --gap:clamp(8px,1vw,16px);padding:calc(var(--gap) + 8px);
+}
+#game .codex * {scrollbar-color:#c79e5d8c transparent;}
+#game .codex p {color:#e1e0db;}
+#game .codex :is(h2,h3,h4) {font-family:var(--display,serif);}
+#game .codex :is(button,select) {border-radius:4px;border-color:var(--hair);font-variant-numeric:tabular-nums;}
+#game .codex .archive-head {gap:1em;padding-inline:.15em;}
+#game .codex .archive-brand h2 {color:#f5dca4; font-weight:900;}
+#game .codex .archive-brand .sprite {width:3em;filter:drop-shadow(0 3px 2px #080a13);}
+#game .codex .archive-score strong {color:var(--cream);}
+#game .codex progress {border-radius:2px; height:7px;background:#070b16;accent-color:var(--cream);}
+#game .codex progress::-webkit-progress-bar {background:#080b16;box-shadow:inset 0 0 0 1px #eac87245;}
+#game .codex progress::-webkit-progress-value {background:#d5a754;box-shadow:inset 0 1px #fcdf9a, inset 0 -2px #916635;}
+#game .codex .trial-control button, #game .codex .archive-close, #game .codex .archive-filters button {
+  color:#f7d598; background:#212635; box-shadow:inset 0 1px #f7e2a52e,0 2px #090b13;
+}
+#game .codex .trial-control button[aria-pressed=true] {background:#563337;border-color:#b78c62;color:#fff0cf;}
+#game .codex :is(.archive-filters select,.archive-map-filter select) {background:#121829;color:#ece2ca;}
+/* 五枚实物标签只给当前章节镶金，章数固定显示全部条目，不把未点亮的条目藏掉。 */
+#game .codex .archive-tabs {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.25fr;
+  gap:clamp(3px,.55vw,9px);padding:0;border-bottom:1px solid #b38c4d;align-items:stretch;
+}
+#game .codex .archive-tabs button {
+  border-radius:4px 4px 0 0; border-bottom:0; padding:.58em .3em .72em;
+  font-size:1.04em; color:#dad9d9; background:#252c40 var(--paper-grain) center / 280px auto; background-blend-mode:soft-light;
+  box-shadow:inset 0 2px #d5b6793e, inset 0 -4px #0c0e1980; gap:.45em;
+}
+#game .codex .archive-tabs button small {display:inline; color:#d6b87b; font:bold .94em/1.1 ui-monospace,Consolas,monospace;}
+#game .codex .archive-tabs button[aria-pressed=true] {
+  background:#d2ac6b var(--brass-button) center / 100% 100% no-repeat; color:#231a11; text-shadow:0 1px #ffebbb8c;
+  border-color:#f0d89c; box-shadow:inset 0 2px #ffebaf, inset 0 -4px #8d6632;
+}
+#game .codex .archive-tabs button[aria-pressed=true] small {color:#543920;}
+#game .codex .archive-tabs .sprite {width:1.68em;}
+#game .codex .archive-families {gap:4px;padding-bottom:2px;}
+#game .codex .archive-families button {border-radius:999px; background:#1b2031;color:#e3e0d8;}
+#game .codex .archive-pages nav button {background:#181c2b;color:#e6e2d5;}
+#game .codex :is(.archive-pages nav,.archive-families) button[aria-pressed=true] {
+  color:#ffdf9a; border-color:#dbbb70; background:#453826; text-shadow:0 1px #000;
+  box-shadow:inset 0 0 0 2px #271f19;
+}
+#game .codex .archive-group {background:#171c2a; font-size:1em; letter-spacing:.08em;}
+#game .codex .archive-grid {padding:3px;}
+#game .codex .archive-grid .archive-cell {
+  background:#1d2435; color:#eee9dc; border-color:color-mix(in srgb,var(--ink) 32%,#232436);
+  box-shadow:inset 0 1px #ffedd410, inset 0 -3px #090e1980, 0 2px 4px #080d164d;
+  text-shadow:0 1px 1px #060812;
+}
+#game .codex .archive-grid .archive-cell>small {font-size:.76em; color:var(--ink);}
+#game .codex .archive-grid .archive-cell.locked {
+  background:#161c2c; color:#b8bdc8; border-color:#5360786e;
+}
+#game .codex .archive-grid .archive-cell.locked small {color:#b8bdc8;}
+#game .codex .archive-grid:not(.task-list) .archive-cell.locked::after {
+  content:""; position:absolute;right:3px;top:3px; width:1.15em;aspect-ratio:1;
+  background:center/contain no-repeat var(--journal-lock);pointer-events:none;
+}
+#game .codex .sprite.silhouette {filter:brightness(0) drop-shadow(0 1px 1px #c8d6ec91);opacity:.73;}
+#game .codex .archive-grid .archive-cell[aria-pressed=true] {
+  color:#ffdf9f;border-color:#f0c979;background:#353039;
+  box-shadow:inset 0 0 0 2px #16111a,inset 0 0 0 3px #b39256,0 2px 3px #080b13;
+}
+#game .codex .archive-detail,#game .codex .archive-tile {
+  background-color:#191f31; border-radius:4px; color:var(--parchment,#f3eee1);
+  border:1px solid #b49a6970;box-shadow:inset 0 1px #f5e3b11c,inset 0 0 0 3px #0b101d61;
+}
+#game .codex .archive-detail {background-image:none; padding:1em;}
+#game .codex .archive-hero h3,#game .codex .archive-tile h3 {color:#f4d798;}
+#game .codex .archive-tags span {background:#2f384f;color:#e3e3ea;border-radius:3px;}
+#game .codex .archive-tags span:first-child {background:#214039;color:#a5e6ca;}
+#game .codex .archive-stats {background:#0e1423;border-radius:2px;}
+#game .codex :is(.archive-recipe,.archive-goal) {background:#202537;border-radius:4px;}
+#game .codex :is(.archive-tile,.archive-recipe)[data-recipe=ready] {border-color:#ffc866; box-shadow:inset 0 0 0 3px #211b19,inset 0 0 0 4px #996634;}
+#game .codex .archive-hero .archive-loupe {
+  width:38%;max-width:170px;flex:none;background:#111625;padding:.24em;
+  display:grid;justify-items:center;align-self:center;border-color:#b3955f8c;
+}
+#game .codex .archive-loupe .sprite {width:100%; filter:drop-shadow(0 4px 3px #070b14ac);}
+#game .codex :is(.archive-loupe span,.gallery-link) {color:#e8c786; font-size:.84em; line-height:1.3;}
+#game .codex .archive-hero>div {flex:1;}
+#game .codex .archive-tile {position:relative;}
+#game .codex .archive-tile:has(.gallery-link) {padding-bottom:2.7em;}
+#game .codex .archive-tile .gallery-link {
+  position:absolute;inset:0;display:flex; align-items:flex-end;justify-content:flex-end;
+  border:none; padding:.6em .8em; background:none;box-shadow:none;touch-action:pan-y;
+}
+#game .codex .archive-tile .gallery-link>span {
+  padding:.18em .8em;
+  background:#353036; box-shadow:inset 0 0 0 1px #eac68480;
+}
+#game .codex .archive-tile:has(.gallery-link):hover {border-color:#dba960;}
+#game .codex .archive-map img {border-radius:2px;}
+#game .codex .archive-map {align-items:center;}
+#game .codex .archive-character .effects {color:#b0c3ce;line-height:1.45;}
+#game .codex .archive-character h3>.sprite {width:4.1em;}
+#game .codex .archive-character .effects {padding:.38em .4em; background:#0c111d6b;}
+/* 鉴赏卡：只使用现有分辨率的图片；高 / 窄屏下分别让正文或地图多占空间。 */
+#game .archive-gallery {
+  position:absolute;inset:0;z-index:10;display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#090c18ba;
+  padding:calc(4vh + var(--st)) calc(6vw + var(--sr)) calc(4vh + var(--sb)) calc(6vw + var(--sl));
+  color:var(--parchment,#f6e9cb);font-variant-numeric:tabular-nums;
+}
+#game .gallery-sheet {
+  position:relative; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto; column-gap:clamp(8px,2vw,28px);
+  width:min(100%,970px);height:min(100%,610px);background-color:var(--obsidian,#141927);
+  box-shadow:0 10px 40px #02030b99; padding:clamp(18px,3vw,38px);
+  font-size:clamp(14px,1.25vw,19px);min-height:0;
+}
+#game .gallery-sheet:has(.gallery-image img) {grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);width:min(100%,1170px);}
+#game .gallery-image {
+  grid-row:1/-1;display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center; min-width:0;min-height:0;container-type:size;
+}
+#game .gallery-image>.sprite {
+  width:min(95cqw,95cqh,460px);height:min(95cqw,95cqh,460px);filter:drop-shadow(0 10px 6px #070b1670);
+}
+#game .gallery-image>img {width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;}
+#game .gallery-copy {align-self:center;overflow:auto;max-height:100%;padding:.45em .6em .35em 0;overscroll-behavior:contain;}
+#game .gallery-copy h2 {color:var(--amber,#edc575);font-size:1.85em;font-family:var(--display,serif);margin:.25em 0 .48em;letter-spacing:.03em;}
+#game .gallery-copy small {color:#a3cbb8;font-weight:800;}
+#game .gallery-copy p {margin:.65em 0;line-height:1.6;}
+#game .gallery-copy p+p {border-top:1px solid #d6bd8361;color:#c0c4d2;padding-top:.75em;}
+#game .gallery-sheet nav {grid-column:2;display:flex;align-items:center;justify-content:center;gap:1.2em;padding-top:.62em;}
+#game .gallery-sheet button {
+  border-radius:4px; min-width:42px;min-height:40px; font-size:1.7em;line-height:1;
+  background-color:#252a3b;box-shadow:inset 0 0 0 1px #cfb77f9c;color:#f1d196;
+}
+#game .gallery-sheet .gallery-close {position:absolute;top:.5em;right:.5em;}
+#game .gallery-sheet nav span {color:#e4dbca;font-weight:700;}
+@media (max-width:900px),(max-height:580px) {
+  #game .codex {padding:12px; --gap:6px;}
+  #game .codex .archive-brand .sprite {width:2.2em;}
+  #game .codex .archive-head {gap:.6em;}
+  #game .codex .archive-brand h2 {font-size:1.3em;}
+  #game .codex .archive-tabs button {padding:.42em .15em .54em;min-height:34px;gap:.3em;}
+  #game .codex .archive-detail {padding:.72em;}
+  #game .codex .archive-hero .archive-loupe {width:31%; max-width:108px;}
+  #game .codex .archive-grid .archive-cell {padding:.62em .16em .48em;}
+  #game .gallery-copy {font-size:13px;}
+  #game .gallery-copy h2 {font-size:1.45em;}
+  #game .gallery-sheet {padding:15px; padding-right:46px;}
+  #game .gallery-sheet .gallery-close {top:.45em;right:.45em;min-width:32px;min-height:32px;}
+}
+@media (max-width:650px) {
+  #game .codex {padding:9px; --gap:5px;}
+  #game .codex .archive-tabs button {font-size:11px;gap:2px;min-height:31px;}
+  #game .codex .archive-tabs button small {font-size:10px;}
+  #game .codex .archive-filters select {font-size:10px;}
+  #game .codex .archive-filters button {font-size:10px;}
+  #game .codex .archive-detail {padding:.5em;}
+  #game .codex .archive-grid .archive-cell>span {font-size:10px;}
+  #game .codex .archive-hero .archive-loupe {width:32%;}
+}
+@media (orientation:landscape) and (max-height:330px) {
+  #game .codex {padding:8px; --gap:4px;}
+  #game .codex .archive-families button {min-height:28px;line-height:1.02;}
+  #game .codex .archive-tabs button {padding-block:.12em .25em;min-height:26px;}
+  #game .codex .archive-head .archive-close {width:28px;height:28px;}
+  #game .codex .archive-head .trial-control button {padding:.22em .46em;}
+  #game .codex .archive-head .trial-control small:not(:empty) {display:inline;margin-left:5px;font-size:9px;}
+  #game .codex .archive-grid .archive-cell:not(.task-list *) {padding:.43em .1em .25em;}
+  #game .codex .archive-index {gap:3px;}
+  #game .gallery-sheet nav {padding-top:2px;gap:8px;font-size:12px;}
+  #game .gallery-sheet nav button {min-width:34px;min-height:32px;}
+  #game .gallery-copy {font-size:12px;}
+  #game .gallery-copy p {line-height:1.42;}
+}
+@media (max-aspect-ratio:4/5) {
+  #game .codex .archive-tabs button {font-size:11px; min-height:37px;}
+  #game .codex .archive-body {grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);}
+  #game .codex .archive-detail {font-size:13px;padding:.7em;}
+  #game .codex .archive-hero .archive-loupe {max-width:87px;}
+  #game .archive-gallery {padding-inline:calc(12px + var(--sl)) calc(12px + var(--sr));}
+  #game .gallery-sheet,#game .gallery-sheet:has(.gallery-image img) {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr) auto;padding:18px;
+  }
+  #game .gallery-image {grid-row:1;}
+  #game .gallery-sheet nav {grid-column:1;}
+  #game .gallery-copy {font-size:14px;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #game .gallery-image>* {animation:v15-book-turn .21s ease-out;}
+  @keyframes v15-book-turn {from {opacity:.25;transform:translateX(-10px) scale(.96);} to {opacity:1;transform:none;}}
+}
+
+/* 空筛选只留下下一步，不保留一张无内容的详情板。 */
+#game .codex .archive-body:has(.archive-detail:empty) {grid-template: minmax(0,1fr) / minmax(0,1fr);}
+#game .codex .archive-detail:empty {display:none;}
+#game .codex .archive-empty button {margin-top:.8em;padding:.46em 1em;color:#ffe0a0;background:#302a30;min-height:34px;}
+
+/* 生态与阶位｜地图底栏独立查怪，原卡面仍可点开大图和完整名单 */
+#game .codex .archive-map {padding-bottom:3.6em;}
+#game .codex .archive-map>img {flex:none;}
+#game .codex .archive-native {font-size:.9em;color:#c4ccc8;line-height:1.5;}
+#game .codex :is(.archive-native,.archive-habitat) b {color:var(--mint);}
+#game .codex .archive-map .archive-find-foes {
+  position:absolute;left:.75em;bottom:.55em;padding:.38em .8em;min-height:30px;
+  color:#bcebd9;background:#1a3036;border-color:#69948c87;touch-action:pan-y;
+}
+#game .codex .archive-map .gallery-link {padding-bottom:.9em;}
+#game .gallery-copy b {color:#a6dbc4;}
+#game .gallery-copy {touch-action:pan-y;}
+#game .codex .archive-filters:has([data-cfilter=foeArea]) {gap:.4em;}
+#game .codex .archive-filters [data-action=archive-rank] {min-height:30px;flex:none;}
+#game .codex .archive-filters [data-action=archive-rank][aria-pressed=true] {background:#453826;color:#ffda92;border-color:var(--cream);}
+#game .codex #foe-info:focus-visible {outline:2px solid var(--cream);outline-offset:-2px;}
+#game .codex .archive-rank-guide :is(h3,h4) {color:var(--cream);}
+#game .codex .archive-rank-guide p {font-size:.9em;color:var(--dim);}
+#game .codex .archive-rank-guide dl {margin:.45em 0 1em;line-height:1.48;}
+#game .codex .archive-rank-guide dl>div {
+  display:grid;grid-template-columns:minmax(6.4em,auto) minmax(0,1fr);
+  gap:.45em;padding:.5em .1em;border-top:1px solid var(--hair);
+}
+#game .codex .archive-rank-guide dt {color:var(--mint);font-weight:750;}
+#game .codex .archive-rank-guide dd {margin:0;color:#eee7db;}
+@media (max-width:710px) {
+  #game .codex .archive-filters:has([data-cfilter=foeArea]) {gap:2px;}
+  #game .codex .archive-filters:has([data-cfilter=foeArea]) select {flex:1;max-width:none;min-height:30px;}
+  #game .codex .archive-filters [data-action=archive-rank] {min-width:4em;}
+  #game .codex .archive-rank-guide dl>div {display:block;}
+  #game .codex .archive-map {padding-bottom:4em;}
+}
+#game .codex .archive-native strong,#game .gallery-copy strong {color:#ffcf76;}
+#game .gallery-sheet .gallery-page {white-space:nowrap;}
+@media (orientation:landscape) and (max-height:420px) {
+  #game .codex .archive-map>img {width:27%;}
+  #game .codex .archive-map {padding-bottom:3.6em;}
+  #game .codex .archive-map p {margin-top:.18em;}
+  #game .gallery-sheet:has(.gallery-image img) {grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);}
+}

@@ -1,0 +1,96 @@
+/* 核心法则：保留冻结的真实战场，紧凑横屏也把三张牌放在同一行。 */
+#game #modal:has(.arcana-sheet) {
+  padding:calc(7px + var(--st)) calc(8px + var(--sr)) calc(7px + var(--sb)) calc(8px + var(--sl));
+  background:#08192283;
+}
+#game .arcana-sheet {
+  --gap:clamp(10px,1.7vw,20px);
+  flex:none;
+  width:min(900px,100%);
+  margin:auto;
+  border:1px solid #8ca9a5;
+  border-radius:19px;
+  padding:var(--gap);
+  background:#102b36f5;
+  color:#fff7e2;
+  box-shadow:0 11px 32px #03181e57;
+}
+.arcana-heading,.arcana-foot,.arcana-label {
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+}
+#game .arcana-heading h2 {color:inherit;font-size:clamp(19px,2.5vw,27px);line-height:1.3;margin:0;text-shadow:none;letter-spacing:0}
+.arcana-heading>span {font-size:clamp(13px,1.7vw,17px);color:#f9d390}
+.arcana-heading button {font-size:15px;padding:7px 19px;background:#31535c;color:inherit;border-radius:11px}
+.arcana-deck {display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:var(--gap);margin:var(--gap) 0}
+#game .arcana-card {
+  display:flex; flex-direction:column; align-items:center;
+  gap:clamp(6px,1.3vh,12px); background:#203e48; color:var(--ink);
+  text-align:center;border:2px solid #4e6b72;border-top-color:var(--ink);
+  border-radius:13px;min-width:0;padding:clamp(11px,1.6vw,17px);
+}
+#game button.arcana-card:is(:focus-visible,:active) {border-color:var(--ink);background:#2a4a53;outline:0}
+@media(hover:hover) {#game button.arcana-card:hover {border-color:var(--ink);background:#2a4a53;transform:translateY(-2px)}}
+.arcana-label {width:100%;font-size:15px;line-height:1.3;font-weight:750}
+.arcana-label kbd {font:inherit;font-size:.87em;line-height:1.3;min-width:1.58em;border:1px solid;border-radius:5px}
+#game .arcana-card .arcana-icon {width:clamp(62px,14vh,103px);height:auto;aspect-ratio:1;display:block;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat}
+.arcana-card strong {font-size:clamp(20px,2vw,25px);line-height:1.25}
+.arcana-copy {text-align:start;font-size:clamp(14px,1.55vw,17px);line-height:1.55;color:#f2f6ed;font-weight:550;overflow-wrap:anywhere}
+.arcana-foot {color:#c2d8d5;font-weight:550;font-size:14px;line-height:1.35}
+#game .pause-row [data-action=arcana-log] {color:#ffdd9f}
+@media(max-height:480px),(max-width:700px) {
+  #game .arcana-sheet {--gap:9px; border-radius:12px}
+  #game .arcana-heading h2 {font-size:18px}
+  #game .arcana-card {padding:8px;gap:5px}
+  #game .arcana-card .arcana-icon {width:clamp(34px,15vh,65px)}
+  .arcana-card strong {font-size:18px}
+  .arcana-label,.arcana-copy {font-size:13px;line-height:1.4}
+  .arcana-foot {font-size:12px}
+}
+@media(max-height:330px) {
+  #game .arcana-sheet {--gap:6px}
+  #game .arcana-heading h2 {font-size:16px}
+  .arcana-heading button {padding:4px 12px;font-size:13px}
+  #game .arcana-card {padding:5px;gap:3px}
+  #game .arcana-card .arcana-icon {width:clamp(27px,11vh,37px)}
+  .arcana-card strong {font-size:16px}
+  .arcana-label,.arcana-copy {font-size:12px;line-height:1.3}
+  .arcana-foot {font-size:11px}
+}
+@media(orientation:portrait) and (max-width:660px) {
+  #game .arcana-sheet {--gap:8px}
+  .arcana-deck {grid-template-columns:1fr}
+  #game .arcana-card {display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;text-align:start}
+  .arcana-label {grid-column:3;grid-row:1;gap:7px}
+  #game .arcana-card .arcana-icon {grid-column:1;grid-row:1 / 3;width:clamp(39px,12vw,60px)}
+  .arcana-copy {grid-column:2 / 4;grid-row:2}
+  #game .arcana-heading h2 {font-size:16px}
+  .arcana-heading>span,.arcana-foot {font-size:11px}
+  #game #orient-hint:has(~ #modal .arcana-sheet),body:has(.arcana-sheet) #orient-hint {display:none}
+}
+
+/* 法则实际触发源，图标与当前武器栏同序，暂停回看即时重算。 */
+#game .arcana-fit {
+  margin-top:auto; width:100%; padding-top:6px; border-top:1px solid #a6cfcd40;
+  display:flex; gap:3px; justify-content:center; align-items:center;
+  color:#aff4ca; font-size:14px; line-height:1.35; min-width:0;
+}
+#game .arcana-fit.arcana-need {color:#ffd18d}
+#game .arcana-fit .arcana-gear {width:23px;height:auto;aspect-ratio:1}
+#game .arcana-fit .custom-gear {background-position:center;background-size:contain}
+@media (max-height:480px),(max-width:700px) {
+  #game .arcana-fit {gap:2px;font-size:12px;padding-top:4px}
+  #game .arcana-fit .arcana-gear {width:18px}
+}
+@media (max-height:360px),(max-width:590px) {
+  #game .arcana-fit {gap:1px;font-size:11px;padding-top:2px}
+  #game .arcana-fit .arcana-gear {width:14px}
+}
+@media (orientation:landscape) and (max-height:300px) {
+  #game .arcana-card {display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr auto;gap:2px 5px}
+  #game .arcana-card .arcana-icon {grid-row:1 / 3;grid-column:1;width:30px}
+  .arcana-card strong {text-align:start}
+  .arcana-copy,.arcana-fit {grid-column:1 / 3}
+}
+@media(orientation:portrait) and (max-width:660px) {
+  #game .arcana-fit {grid-column:2 / 4;justify-content:flex-start}
+}

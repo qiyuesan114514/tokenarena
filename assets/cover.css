@@ -1,0 +1,177 @@
+/* Title only. Art is kept apart from the type, menu layout and playable scene. */
+#game:is([data-screen=opening],[data-screen=home]) {
+  background:#263737;
+}
+#game:is([data-screen=opening],[data-screen=home]) #backdrop {
+  opacity:1;
+  background:#263737 url("art/cover-basin.webp") center / cover no-repeat;
+}
+#game:is([data-screen=opening],[data-screen=home]) #screen {
+  isolation:isolate;
+  padding:0;
+}
+#game:is([data-screen=opening],[data-screen=home]) #screen::before {
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(90deg,#142525f5 0%,#162726e5 23%,#192d2bbc 34%,#21373366 45%,#263c2800 65%),
+             linear-gradient(0deg,#162524a1 0%,#1c302e00 29%);
+}
+.cover-cast {
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  contain:layout style;overflow:hidden;
+}
+.cover-hero {
+  --lean:0deg;
+  position:absolute;width:var(--width);height:auto;left:var(--x);bottom:var(--y);
+  object-fit:contain;
+  transform:translateX(-50%) rotate(var(--lean));
+  transform-origin:50% 96%;
+  filter:drop-shadow(0 8px 4px #1b241f75);
+  user-select:none;
+}
+.cover-claude {--x:61%;--y:35%;--width:min(23vw,42vh);--lean:-3deg}
+.cover-jiqi_cat {--x:87.5%;--y:36%;--width:min(22vw,40vh);--lean:4deg}
+.cover-grok {--x:52.5%;--y:18%;--width:min(28vw,49vh);--lean:-4deg}
+.cover-tide {--x:87.5%;--y:13%;--width:min(27vw,48vh);--lean:4deg}
+.cover-dragon_girl {
+  --x:70.7%;--y:12.3%;--width:min(36vw,64vh);--lean:-1deg;
+  animation:cover-drift 6.4s ease-in-out infinite;
+}
+@keyframes cover-drift {
+  0%,100% { transform:translate(-50%,0) rotate(var(--lean)); }
+  50% { transform:translate(-50%,-3px) rotate(calc(var(--lean) + .35deg)); }
+}
+#game:is([data-screen=opening],[data-screen=home]) #home {
+  --title-face:"Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  left:max(calc(var(--sl) + 30px),7vw);top:51%;bottom:auto;
+  transform:translateY(-50%);
+  width:min(37vw,70vh,540px);
+  text-align:left;
+}
+#game:is([data-screen=opening],[data-screen=home]) #home h1 {
+  font-family:var(--title-face);
+  font-size:clamp(42px,6.5vw,118px);
+  font-weight:950;
+  line-height:.98;color:#fff0cf;
+  letter-spacing:-.05em;
+  transform:rotate(-4deg);
+  transform-origin:15% 90%;
+  animation:none;
+  text-shadow:1px 2px #23332a,2px 4px #23332a,3px 6px #142524,5px 9px #142524b3;
+}
+#game #home h1 .cover-title-1 {font-size:.67em;letter-spacing:0}
+#game #home h1 .cover-title-1 b {
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.39em;font-style:italic;font-weight:800;
+  letter-spacing:-.083em;color:#f6bf73;
+}
+#game #home h1 .cover-title-2 {font-size:1.10em;letter-spacing:.035em;text-indent:0;margin-top:.07em}
+#game #home h1 .cover-ver {
+  display:inline-block;margin-left:.28em;padding:.14em .42em;
+  font-style:normal;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:.24em;font-weight:800;letter-spacing:.04em;line-height:1.1;
+  color:#f6bf73;background:#22312be0;border:1px solid #f6bf7399;border-radius:6px;
+  vertical-align:middle;text-shadow:none;
+}
+#game:is([data-screen=opening],[data-screen=home]) #menu {
+  width: min(100%,450px);margin: min(7.2cqw,36px) 0 0;gap:12px;
+  animation:none;
+}
+#game #home #menu :is(.primary,.sub) {
+  min-width:0;border-radius:4px;letter-spacing:.015em;
+  text-shadow:none;transition:transform .12s ease,background-color .12s ease;
+}
+#game #home #menu .start {
+  min-height:49px;height:clamp(49px,13cqw,69px);
+  background:#f3c686;color:#202e29;border:1px solid #fce6b0;
+  box-shadow:inset 0 0 0 2px #b5824f66,0 4px 0 #503c26,0 8px 18px #12201a75;
+  font-size:clamp(17px,5.1cqw,28px);font-weight:900;
+}
+#game #home #menu .start:not(.resume-menu .start) {width:100%;justify-content:center}
+#game #home #menu .sub {
+  min-height:43px;height:auto;
+  padding:3px 5px;
+  background:#293b34;color:#fff0d2;border:1px solid #bba582b5;
+  box-shadow:inset 0 0 0 2px #141f1c6e,0 3px 0 #151f1b;
+  font-size:clamp(11px,3.7cqw,17px);font-weight:700;
+}
+#game #home #menu .home-book {color:#ffdc9f;background:#31453b}
+#game #home #menu .cover-links {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#game #home #menu .resume-menu {gap:8px;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+#game #home #menu .resume-menu .start small {line-height:1.34;font-size:clamp(10px,3.3cqw,15px);font-weight:750}
+#game #home #menu :is(.primary,.sub):hover {transform:translateY(-2px)}
+#game #home #menu :is(.primary,.sub):active {transform:translateY(2px)}
+#game #home #menu :is(.primary,.sub):focus-visible {
+  outline:2px solid #fff7df;outline-offset:3px;
+}
+#game:is([data-screen=opening],[data-screen=home]) :is(.record,#tools .square) {
+  background:#263630;box-shadow:0 3px 0 #14211d;
+  border:1px solid #bca881bf;border-radius:4px;color:#ffedca;
+}
+#game:is([data-screen=opening],[data-screen=home]) .record {
+  font-size:clamp(10px,1vw,15px);gap:.46em;padding:.46em .65em;
+}
+#game:is([data-screen=opening],[data-screen=home]) .trial-flag:not([hidden]) {
+  font-size:12px;top:calc(9px + var(--st));border-radius:4px;z-index:1;
+}
+#game:is([data-screen=opening],[data-screen=home]) .cover-settings {
+  width:min(380px,100%);background:#283b33;border-radius:5px;color:#ffedca;
+}
+.cover-setting-list {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;
+}
+@media (orientation:landscape) and (max-height:540px) {
+  #game:is([data-screen=opening],[data-screen=home]) #home {
+    left:max(calc(var(--sl) + 12px),5vw);width:min(43vw,88vh);top:54%;
+  }
+  #game:is([data-screen=opening],[data-screen=home]) #home h1 {
+    font-size:clamp(38px,9.2vh,76px);
+  }
+  #game:is([data-screen=opening],[data-screen=home]) #menu {gap:8px;margin-top:12px}
+  #game #home #menu .cover-links {gap:4px}
+  #game #home #menu .sub {min-height:42px;font-size:clamp(11px,3.25cqw,15px);padding:0}
+  #game #home #menu .start {min-height:44px;height:49px}
+  #game #home #menu .cover-links .icon {display:none}
+  .cover-claude {--x:62%;--y:35%}
+  .cover-grok {--x:55.8%;--y:17%;--width:min(26vw,47vh)}
+}
+@media (aspect-ratio < 1/1) {
+  #game:is([data-screen=opening],[data-screen=home]) #backdrop {
+    background-image:url("art/cover-basin-portrait.webp");background-position:center 49%;
+  }
+  #game:is([data-screen=opening],[data-screen=home]) #screen::before {
+    background:linear-gradient(0deg,#162625 2%,#172826ec 17%,#192a28ae 31%,#20342d00 58%),
+               linear-gradient(180deg,#17272785,#23373200 24%);
+  }
+  #game:is([data-screen=opening],[data-screen=home]) #home {
+    left:50%;top:auto;bottom:max(calc(12vh + var(--sb)),calc(74px + var(--sb)));
+    width:min(calc(94vw - var(--sl) - var(--sr)),490px);transform:translateX(-50%);text-align:center;
+  }
+  #game:is([data-screen=opening],[data-screen=home]) #home h1 {
+    font-size:clamp(44px,min(14vw,10vh),91px);transform-origin:50% 90%;
+  }
+  #game:is([data-screen=opening],[data-screen=home]) #menu {margin:18px auto 0;width:100%}
+  .cover-claude {--x:27%;--y:54%;--width:min(42vw,27vh);--lean:-8deg}
+  .cover-jiqi_cat {--x:75%;--y:54%;--width:min(40vw,26vh);--lean:6deg}
+  .cover-grok {--x:22%;--y:42%;--width:min(45vw,30vh)}
+  .cover-tide {--x:78%;--y:42%;--width:min(44vw,30vh)}
+  .cover-dragon_girl {--x:50%;--y:41%;--width:min(56vw,35vh)}
+}
+@media (aspect-ratio < 1/1) and (max-height:680px) {
+  #game:is([data-screen=opening],[data-screen=home]) #home h1 {font-size:clamp(38px,9vh,60px)}
+  #game:is([data-screen=opening],[data-screen=home]) #menu {margin-top:12px;gap:8px}
+  .cover-hero {bottom:calc(var(--y) + 3%)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .cover-dragon_girl {animation:none}
+  #game #home #menu :is(.primary,.sub):hover {transform:none}
+}
+#game #home #menu .resume-menu .start small {color:#28352b}
+@media (aspect-ratio < 1/1) {
+  #game:is([data-screen=opening],[data-screen=home]) .trial-flag:not([hidden]) {
+    top:calc(62px + var(--st));
+  }
+}
+#game #home #menu .resume-menu :is(b,small) {line-height:1.31}
+@media (orientation:landscape) and (max-height:540px) {
+  #game:is([data-screen=opening],[data-screen=home]) #tools .square {width:42px;height:42px}
+}

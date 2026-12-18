@@ -1,0 +1,56 @@
+#game #modal .cover-settings .settings-footer,
+#game #modal .save-panel footer {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+#game #modal .settings-footer button, #game #modal .save-panel button {margin:0;padding-inline:5px;min-width:0}
+#game #modal .save-panel {
+  width:min(580px,100%);max-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  gap:16px;padding:24px;border-image-width:16px;text-align:left;overflow:hidden;
+  font-size:15px;line-height:1.5;
+}
+#game #modal .save-panel h2 {margin:0; font-size:23px; line-height:1.25}
+#game #modal .save-panel header {
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;
+}
+#game #modal .save-panel header button, #game #modal .save-file {
+  min-height:44px; padding:4px 14px; font-weight:700;font-size:15px;
+}
+#game .save-file {
+  display:flex;align-items:center;justify-content:center;
+  color:var(--amber);position:relative;overflow:hidden;white-space:nowrap;
+  border:1px solid var(--antique);border-radius:4px;background:var(--obsidian-raised);
+}
+#game .save-file input {position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+#game .save-file:focus-within, #game .save-panel :focus-visible {outline:2px solid var(--amber);outline-offset:2px}
+#game .save-scroll {
+  overflow:auto;min-height:0;min-width:0;overscroll-behavior:contain;touch-action:pan-y;
+  padding:3px 4px 3px 0;scrollbar-width:thin;overflow-wrap:anywhere;
+}
+#game #backup-status {color:var(--amber); font-weight:700}
+#game #backup-status.bad {color:#ffb3aa}
+#game .save-slot {border-top:1px solid #96724c88;margin-top:8px;padding:7px 2px 1px}
+#game .save-tip {margin-top:6px;color:var(--ink-quiet)}
+#game .save-local, #game .save-new {color:#b0e7c8}
+#game .save-choice {display:flex;align-items:center;min-height:42px;gap:7px;cursor:pointer}
+#game .save-choice input {accent-color:var(--amber);margin:0 3px;width:18px;height:18px;flex:none}
+#game .save-choice:has([id^="backup-replace"]:checked) {color:#ffb3aa}
+#game #modal .save-panel.save-done {width:min(360px,100%);text-align:center}
+@media (max-width:440px) {
+  #game #modal .save-panel {gap:12px;padding:16px;font-size:14px}
+  #game #modal .save-panel header {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #game #modal .save-panel h2 {grid-column:1/-1}
+  #game #modal .save-panel header button, #game #modal .save-file {padding-inline:4px}
+}
+@media (orientation:landscape) and (max-height:565px) {
+  #game #modal:has(.save-panel) {
+    padding:calc(5px + var(--st)) calc(7px + var(--sr)) calc(6px + var(--sb)) calc(7px + var(--sl));
+  }
+  #game #modal .save-panel {padding:14px 16px;gap:8px;font-size:14px;border-image-width:11px}
+  #game #modal .save-panel h2 {font-size:20px}
+  #game #modal .save-panel header button, #game #modal .save-file,
+  #game #modal .save-panel button {min-height:38px;font-size:14px}
+  #game #modal .cover-settings .settings-footer {gap:5px}
+  #game #modal .cover-settings .settings-footer button {font-size:14px;padding-inline:0}
+  #game .save-choice {min-height:36px}
+  #game .save-slot {margin-top:5px;padding-top:5px}
+}

@@ -1,0 +1,278 @@
+/* 岸边手记。布局由 game / arena / special-heroes 提供；这里只统一色板、字阶与材质。 */
+:root {
+  --ink: #162329;
+  --sheet: #24353c;
+  --deck: #2c4148;
+  --paper: #f6eedf;
+  --copy: #d9e1dd;
+  --muted: #afc1c2;
+  --line: #486067;
+  --aqua: #a2d9c5;
+  --gold: #ffc18c;
+  --rose: #ffa193;
+  --track: #2a3e46bd;
+  --glass: #182930ed;
+  --display: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  color: var(--paper);
+  background: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+#screen, #modal, .heroes, .starter-grid { scrollbar-color: #71898e88 transparent; }
+#game:not([data-screen="home"]) #backdrop { opacity: .115; }
+#game:is([data-screen="pause"],[data-screen="upgrade"],[data-screen="shop"],[data-screen="chest"]) #screen {
+  background: #111e24e6;
+}
+#modal { background: #0c151aeb; }
+p, .metrics, .rankline, .wcard-desc, .brief span, .guide p { color: var(--copy); }
+small, em, .sold, .loadout .row span, .pause-map, .upgrade-info, .current-weapon, .brief span + span:before { color: var(--muted); }
+.money, .record > .icon, .recordline b, #tokens, .shop .product .rice-status.on { color: var(--gold); }
+.step-head small, .guide .icon, .light, .pause-map b, .volley-info, .guide b, .end [role=status], .good { color: var(--aqua); }
+.bad, .upgrade-info.short, .timer .urgent { color: var(--rose); }
+.dialog, .rarity, .loadout, .sold, .end img { background: var(--sheet); border-radius: 12px; }
+.dialog { border-color: #53696d; }
+h2 { font-family: var(--display); font-weight: 800; letter-spacing: .035em; }
+.primary, .sub, .light, .square, .buy, #orient-hint button, .upgrade-count { border-radius: 8px; }
+#tools .square, .sub, .square, .record, .light, .starter-tab { background: var(--deck); }
+#tools .square { background: var(--glass); }
+.sub .icon { color: var(--aqua); }
+.primary, #menu .start, #orient-hint .oh-go {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+button:disabled { opacity: .58; }
+button:focus-visible, .starter-grid .wcard:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
+
+/* 扉页：原生字标配合横、竖屏两幅底图。 */
+#home h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 18cqw;
+  line-height: 1.12;
+  color: var(--paper);
+}
+#home h1 span { display: block; white-space: nowrap; }
+#home h1 b { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-style: italic; color: var(--gold); }
+#home h1 span + span { margin-top: .04em; font-size: 1.2em; letter-spacing: .07em; text-indent: .07em; }
+#menu .start, #menu .sub, #game[data-screen=home] #tools .square, .record { border-radius: 8px; }
+#menu .sub, .record { border-color: #d3e0d74a; background: #192a30df; }
+#menu .start { font-size: clamp(18px, 5cqw, 36px); }
+#orient-hint { background: var(--glass); color: var(--paper); border-radius: 10px; }
+#orient-hint .oh-x { color: var(--muted); }
+@media (orientation: landscape) and (max-height: 540px) {
+  #menu { margin-top: 7cqw; }
+  #menu .start { font-size: clamp(16px, 7cqw, 23px); }
+  #menu .start, #menu .sub, #game[data-screen=home] #tools .square, .record { border-radius: 6px; }
+}
+@media (aspect-ratio < 4/5) {
+  #home { bottom: calc(12vh + var(--sb)); }
+  #menu .start { font-size: 6cqw; }
+}
+
+/* 角色卡是浅纸面。只有当前角色有勾，角标与头像不抵触。 */
+#game[data-screen="select"] .choose .hero {
+  background: #d7ddda;
+  color: var(--ink);
+  border: 2px solid #d7ddda;
+  border-radius: 10px;
+}
+#game[data-screen="select"] .choose .hero[aria-pressed=true] {
+  background: #ffebcc;
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 2px #a85832;
+}
+.hero .check { color: transparent; border-color: transparent; border-radius: 6px; }
+.hero[aria-pressed=true] .check { color: #fff7de; background: #9d4727; }
+.hero h3 small { font-weight: 600; color: #405962; }
+.signature { background: var(--ink); border-color: #7f9696; border-radius: 7px; }
+#game[data-screen="select"] .pick-summary { background: var(--sheet); border-radius: 8px; }
+.pick-summary b, .brief b { color: var(--gold); }
+.pick-summary b .icon { vertical-align: -.16em; }
+@media (hover: hover) {
+  #game[data-screen="select"] .hero[aria-pressed=false]:hover:not(:disabled) { background: var(--paper); }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #game[data-screen="select"] .choose .hero { border-radius: 7px; }
+  #game[data-screen="select"] .choose .hero[aria-pressed=true] { box-shadow: inset 0 0 0 1px #a85832; }
+}
+
+/* 选武器：纸签式筛选。 */
+.starter-tab { border-radius: 6px; color: var(--copy); }
+.starter-tab[aria-pressed=true] { background: var(--aqua); color: var(--ink); border-color: var(--aqua); }
+.starter-grid .wcard { background: var(--sheet); border-radius: 9px; }
+.starter-grid .wcard.exclusive { background: #3c3232; border-color: #96695d; }
+.starter-grid .wcard[aria-pressed=true] { border-color: var(--gold); background: #394344; box-shadow: inset 0 0 0 1px var(--gold); }
+.selection-mark { color: var(--ink); background: var(--gold); border-bottom-left-radius: 6px; }
+.wcard-meta b, .exclusive .wcard-meta b { color: var(--paper); }
+.wcard-badges { color: var(--aqua); }
+.wbadge { padding: 0; color: var(--aqua); font-weight: 500; }
+.ex-badge, .special-label { color: #ffe4d7; background: #853e37; border-radius: 4px; }
+.product .ex-note, .special-status { color: #ffb3a2; }
+.current-weapon b { color: var(--gold); }
+
+/* 品质留给文本、道具槽和细边线，卡面与购买按钮不染色。 */
+[data-quality="1"] { --grade: #d7dcd6; }
+[data-quality="2"] { --grade: #a4d7a6; }
+[data-quality="3"] { --grade: #96cae8; }
+[data-quality="4"] { --grade: #ceb9e8; }
+[data-quality="5"] { --grade: #ffcd89; }
+[data-quality="6"] { --grade: var(--rose); }
+.rarity, .weapon-detail, .reward .loot { border-top-color: var(--grade, var(--tone)); }
+.rarity .tag, .weapon-detail .tag, .reward .tag, .gem .icon, .pick strong,
+.metrics .icon, .slot b, .weapon-strip > i b { color: var(--grade, var(--tone)); }
+.buy, .product .square, .slot, .upgrade-count,
+.special-detail li, .reward .loot, .bond, .ex-banner { background: var(--ink); border-radius: 7px; }
+.product .square { color: var(--muted); }
+.product.locked .square { color: var(--ink); background: var(--gold); }
+.product.locked { border-color: #c6aa82; }
+.buy { color: var(--copy); border-color: var(--line); }
+.buy:enabled, .upgrade-actions .sub[data-action="rollUpgrade"]:enabled { color: var(--ink); border-color: var(--aqua); background: var(--aqua); }
+.buy:enabled .money, .upgrade-actions .sub[data-action="rollUpgrade"]:enabled :is(.money,.icon) { color: inherit; }
+.sold, .empty { color: #94a6a8; }
+.slot:not(.empty), .weapon-strip > i { border-color: var(--grade, var(--line)); }
+.slot b, .weapon-strip > i b { background: #132128e6; }
+.ex-banner, .special-detail li { color: var(--copy); }
+.ex-banner .u-row.on, .special-detail li[aria-current] { color: var(--paper); }
+.bond, .u-pill { color: var(--muted); }
+.bond.active, .ex-banner .u-pill { color: var(--aqua); background: #31464b; }
+.ex-banner .u-row.on .u-pill { color: var(--ink); background: var(--aqua); }
+.pips i { background: #4c6569; }
+.pips i.lit { background: var(--aqua); }
+.chest-art b, .upgrade-count, .special-copy em, .special-detail strong, .special-detail li[aria-current] b,
+.shop .special-upgrade p b { color: var(--gold); }
+.special-slot { color: var(--paper); background: #382d2bf5; border-color: #a26e5c; border-radius: 8px; }
+.special-detail li[aria-current] { border-color: #c78473; background: #483031; }
+
+/* 战斗面板与触控：不改动控件坐标、透明避让、冷却弧线与触区。 */
+.health, .timer, .currency, .weapon-strip, #bubble, .keytips, #boss, #field-title, #sweep {
+  color: var(--paper);
+  background: var(--glass);
+  border-radius: 8px;
+}
+.bar { background: #0e171c; }
+.bar i { background: var(--rose); }
+#boss .bar i { background: #f17a65; }
+#timebar, #xpbar { background: var(--aqua); }
+.vitals b .icon { color: var(--rose); }
+#level, #field-title b { color: var(--aqua); }
+.weapon-strip > i { background: var(--ink); }
+.weapon-strip > i.rice-ready[data-quality="6"], .shop .slot.rice-ready { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.weapon-strip > i.rice-ready[data-quality="6"]::before { color: var(--gold); }
+kbd { background: #354a4b; color: var(--paper); }
+#bubble { background: #fff1dbf7; color: var(--ink); border-color: transparent; }
+#bubble.bossline { background: #572d2af5; color: var(--paper); border-color: #c88273; }
+#sweep, #dash { color: var(--gold); }
+#dash:before { background: var(--glass); }
+#dash span { color: var(--paper); }
+#pad { background: #1c393e87; border-color: #e7f4eabb; }
+#pad i { background: #a9d5c8ce; border-color: #edf5e7; }
+#god-power { color: #fff1d7; border-color: #ffcb8a; background: #97352c; }
+#god-power small { color: inherit; }
+#god-power[data-state="active"] { color: #702c22; border-color: var(--paper); background: var(--gold); }
+#god-power:is([data-state="locked"],[data-state="spent"]) { color: var(--copy); border-color: #8a9b9c; background: var(--sheet); }
+#fullNotice {
+  position: absolute;
+  z-index: 1000;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 8px;
+  pointer-events: none;
+  font-size: 13px;
+}
+/* 列表卡的文字和图标各占一行，避免负外边距让大图压住说明。 */
+.starter-grid .exclusive .wcard-top .sprite {
+  margin-block: 0;
+  max-width: min(14vh, 138px);
+  transform: none;
+}
+@media (orientation: landscape) and (max-width: 620px) {
+  .choose .hero h3 { text-wrap: balance; }
+  .shop .product .row { gap: 0; padding-right: 0; }
+  .shop .product .row .square { margin-right: 0; }
+  .shop .product .tag .ex-badge { padding-inline: 0; background: none; color: var(--rose); letter-spacing: 0; }
+  .shop .product .metrics { gap: 2px; }
+}
+
+/* 商店合成的瞬间也能看到金光，开战后保留一次完整的轮椅演出。 */
+.chair-miracle {
+  position:fixed; inset:0; z-index:15; pointer-events:none;
+  display:grid; place-items:center; color:#fff3bb;
+  font-size:clamp(26px,4vmin,52px); text-shadow:0 2px 5px #653813,0 0 16px #fbb732;
+  animation:miracle-fade 1.4s both;
+}
+.chair-miracle > * { grid-area:1/1; }
+.chair-miracle .sprite { width: min(56vmin,400px); height:min(56vmin,400px); }
+.chair-miracle strong { position:relative; }
+@keyframes miracle-fade { 0%,100% { opacity:0 } 16%,70% { opacity:1 } }
+@media (prefers-reduced-motion: reduce) { .chair-miracle { animation:none } }
+
+/* 分类按完整目录计数，当前角色实际可选数另列。未开放的卡片保留限制说明。 */
+#screen .armory #starter-available { font-size: clamp(13px,1.4vw,18px); font-variant-numeric: tabular-nums; }
+#game .pane.armory .wcard:disabled { opacity:1; background:#142c35ef; border-style:dashed; border-color:#849c9b99; }
+#game .pane.armory .wcard:disabled .wcard-top { opacity:.68; }
+#game .pane.armory .wcard-gate { color:#efcb99; font-weight:600; }
+@media (orientation:landscape) and (max-width:700px) {
+  #screen .armory .brief > :not(button) {display:none}
+}
+@media (max-width:380px) {
+  #screen .armory #starter-available { font-size:12px; }
+}
+.armory .starter-tabs { min-width: 0; flex: 1; max-width: 850px; }
+.armory .starter-tab {
+  flex: 1 1 0; padding: 8px 2px; white-space: nowrap; letter-spacing: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: .35em;
+}
+.armory .starter-tab small { color: inherit; font-size: .84em; font-variant-numeric: tabular-nums; }
+.armory .starter-tab:not([aria-pressed=true]) small { color: var(--aqua); }
+.armory .starter-tab[data-v=all] { flex-grow: 1.13; }
+/* 让多行机制说明决定格高，避免短屏把最后一行裁掉。 */
+.armory .starter-grid { grid-auto-rows: max-content; }
+.armory .starter-grid .wcard { min-height: clamp(86px,15vh,120px); }
+.armory .starter-grid .wcard.exclusive {
+  grid-column: auto; grid-row: auto; padding: clamp(7px,1.45vh,16px) clamp(8px,1.15vw,18px);
+}
+.armory .starter-grid .exclusive .wcard-top .sprite {
+  width: clamp(40px,min(7vh,5.4vw),72px);
+}
+.armory .starter-grid .exclusive .wcard-meta b { font-size: clamp(14px,1.31vw,18px); }
+.armory .starter-grid .exclusive .wcard-desc { font-size: clamp(12px,1vw,14px); }
+.armory .starter-grid .wcard-badges { flex-wrap: wrap; align-items: center; }
+.armory .wcard-meta b { overflow-wrap: anywhere; }
+@media (max-width: 900px), (max-height: 620px) {
+  .armory .starter-tabs { gap: 4px; }
+  .armory .starter-tab { font-size: 13px; gap: .22em; }
+  .armory .starter-grid .exclusive .wcard-top .sprite { width: 36px; }
+  .armory .starter-grid .exclusive .wcard-meta b { font-size: 13px; }
+  .armory .starter-grid .exclusive .wcard-desc { font-size: 11px; }
+}
+@media (orientation: landscape) and (max-width: 760px) {
+  .armory .current-weapon { display: none; }
+  #screen .armory .starter-tab { font-size: 12px; gap: .2em; }
+  .armory .wcard-top .sprite { width: 32px; }
+  .armory .starter-grid { grid-template-columns: repeat(auto-fill,minmax(min(165px,100%),1fr)); }
+}
+@media (orientation:portrait) and (max-width:720px) {
+  .armory .starter-head { grid-template-columns: minmax(0,1fr); }
+  .armory .starter-tabs { gap: 3px; }
+}
+@media (max-width: 760px) {
+  .armory .starter-grid .exclusive .wbadge { display: none; }
+  .armory .starter-grid .selection-mark { padding: 2px 3px 3px 4px; font-size: 10px; }
+}
+@media (max-width: 540px) {
+  .armory .starter-tab { flex-direction: column; font-size: 12px; gap: 1px; padding: 2px 1px; }
+  .armory .starter-tab small { font-size: 10px; }
+  .armory .starter-grid .exclusive .wcard-top .sprite { width: 32px; }
+  .armory .starter-grid .exclusive .wcard-meta b { font-size: 12px; }
+}
+@media (max-width:355px) {
+  .armory .starter-tabs { flex-wrap: wrap; }
+  #screen .armory .starter-tab { flex: 1 1 21%; flex-direction: row; }
+}

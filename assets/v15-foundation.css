@@ -1,0 +1,106 @@
+/* Obsidian field journal. Art is raster, geometry and state are CSS/DOM. */
+:root {
+  --obsidian:#1c1d2c; --obsidian-raised:#282837; --ink-quiet:#c4bcb3; --parchment:#f7e9cc;
+  --amber:#e9bd79; --brass:#e6b87b; --antique:#96724c; --dull-brass:#8a715d;
+  --chrome-shadow:#171520;
+  --paper-grain:url("v15/paper.png"); --journal-frame:url("v15/frame.png");
+  --brass-button:url("v15/button.png"); --journal-divider:url("v15/divider.png");
+  --journal-lock:url("v15/lock.png"); --journal-rivet:url("v15/rivet.png"); --journal-badge:url("v15/badge.png");
+}
+#game {font-variant-numeric:tabular-nums lining-nums; color:var(--parchment)}
+#game :where(.money,.metrics,.grade,.countdown,.v15-number,.damage,.wallet,.hud b) {
+  font-variant-numeric:tabular-nums lining-nums; text-shadow:0 1px #17141d;
+}
+#game [data-quality="1"] {--grade:#e7e3d9}
+#game [data-quality="2"] {--grade:#8bd7a6}
+#game [data-quality="3"] {--grade:#8ab5fa}
+#game [data-quality="4"] {--grade:#c9a8e9}
+#game [data-quality="5"] {--grade:#f5ca80}
+#game [data-quality="6"] {--grade:#f19896}
+#game .v15-plate {
+  background-color:var(--obsidian); background-image:var(--paper-grain);
+  background-size:320px auto; color:var(--parchment);
+}
+#game .v15-panel, #game .dialog:not(.archive-gallery), #game .pane.end {
+  color:var(--parchment); background-color:var(--obsidian);
+  background-image:var(--paper-grain); background-size:380px auto;
+  border:1px solid #876c50; border-radius:4px;
+  border-image:var(--journal-frame) 10% 7% 10% 7% fill / 18px / 1px stretch;
+  box-shadow:inset 0 0 0 4px #25232e,0 8px 0 #11101955,0 16px 36px #100e17aa;
+}
+#game .v15-rivet, #game button.square:is([data-action=codex],[data-action=sound],[data-action=full]) {
+  border-color:#9c7e56; color:var(--parchment);
+  background:#292736 var(--journal-rivet) right 3px top 3px / 8px auto no-repeat;
+}
+#game .v15-gold, #game .primary:enabled, #game #home #menu .start:enabled {
+  background:#e7be7a var(--brass-button) center / 100% 100% no-repeat;
+  color:#292232; border-color:#f6d799;
+  border-radius:4px;
+  box-shadow:inset 0 1px 0 #fff0b87a,0 3px #744f31,0 6px 10px #15101966;
+  font-weight:850; text-shadow:none; letter-spacing:.016em;
+}
+#game .primary:enabled :is(.money,.icon) {color:inherit;text-shadow:none}
+#game :where(.v15-gold, .primary:enabled):is(:focus-visible,:hover) {
+  box-shadow:inset 0 0 0 1px #ffebba90,0 3px #81623d,0 6px 13px #161018aa;
+}
+#game :where(.sub,.light,button.square):not(.v15-gold), #game #home #menu .sub {
+  background-color:#292736; color:var(--parchment); border-color:#a1846080;
+  border-radius:4px; box-shadow:inset 0 1px #eec99229,0 3px #14121d;
+}
+#game :where(button,[role=button]):focus-visible {outline:2px solid #ffe3a9;outline-offset:2px}
+#game :where(button[data-action]:not(.lock,.product,.starter-tab,.hud-press),.hero,.wcard) {
+  transition:translate .12s ease-out,scale .12s ease-out,box-shadow .14s ease,filter .14s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+@media(hover:hover) and (pointer:fine) {
+  #game :where(button[data-action]:not(.product,.lock,.hud-press),.wcard):enabled:hover {
+    translate:0 -2px;filter:brightness(1.06);
+  }
+}
+#game :where(button[data-action]:not(.product,.hud-press),.wcard,.hero):enabled:active {
+  translate:0 1px;scale:.975;filter:brightness(.95);
+}
+#game .v15-clicked {animation:v15-click .23s cubic-bezier(.2,.82,.3,1.28)}
+@keyframes v15-click {0%{scale:.97}75%{scale:1.012}100%{scale:1}}
+#game #modal {background:#1814228c}
+#game #screen :is(.step-head,.shophead) h2::after {
+  background-image:var(--journal-divider);
+}
+#game .dialog .parameters, #game .pause-map {
+  background:#252331; border-color:#68553b99;
+}
+#game .pause-map {color:var(--ink-quiet);padding:10px;border:1px solid #68553b99}
+#game .dialog :is(h2,h3), #game .end h2 {color:#f6d89c}
+#game .dialog .parameters {color:#efcc94}
+#game :is(.end-overview,.record) {font-variant-numeric:tabular-nums; }
+#game .pane.end {border-radius:4px}
+#game :is(#report-card:not([src]),.record) {background:#292736}
+#game .trial-flag:not([hidden]) {color:#ffe0a1;background:#382c3c;border-color:#a98965}
+#game:is([data-screen=opening],[data-screen=home]) .record {
+  border-color:#ad8b63;color:var(--parchment);
+}
+#game:is([data-screen=opening],[data-screen=home]) #home h1 {color:#f9ead1;text-shadow:1px 2px #342d3a,2px 4px #2c2834,3px 6px #1e1d29,5px 9px #1c1a246e}
+#game:is([data-screen=opening],[data-screen=home]) #screen::before {
+  background:linear-gradient(90deg,#222131f5 0%,#282335de 23%,#2d2637a6 39%,#29243400 66%),linear-gradient(0deg,#211d2a8c,transparent 27%);
+}
+#game:is([data-screen=select],[data-screen=weapons]) #screen {
+  background:linear-gradient(#14131f87, #14131f40 24%, #14131f40 80%, #14131f73);
+}
+#game:is([data-screen=shop],[data-screen=upgrade],[data-screen=chest],[data-screen=pause],[data-screen=result]) #screen {
+  background:radial-gradient(ellipse,#211e2c38 46%,#1b172685 100%);
+}
+@media (aspect-ratio < 1/1) {
+  #game:is([data-screen=opening],[data-screen=home]) #screen::before {
+    background:linear-gradient(0deg,#211d2c 0%,#272134e8 18%,#2c2636a6 32%,transparent 58%);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #game :where(button,.wcard,.hero) {translate:none!important;scale:none!important;transition:none!important}
+  #game .v15-clicked {animation:none!important}
+}
+
+/* 仅收起难度弹窗背后的武器表，不动滚动位置与返回焦点 */
+#game[data-screen=weapons]:has(#modal:not([hidden]) .danger-pick) #screen .armory {
+  visibility:hidden;
+}
+#game[data-screen=weapons] #modal:has(.danger-pick) {background:#17131e26}

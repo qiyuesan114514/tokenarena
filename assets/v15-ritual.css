@@ -1,0 +1,278 @@
+/* v15 · 战利品与法则。图案来自已生成的透明图；演出层永不抢走游戏操作。 */
+#game .reward.reveal,
+#game .arcana-sheet {
+  --ritual-text: var(--parchment,#f7edd9);
+  --ritual-gold: var(--amber,#f3d092);
+  --ritual-dim: var(--ink-quiet,#cebfab);
+  --ritual-heading: "Noto Serif CJK SC","Songti SC",SimSun,serif;
+  position: relative;
+  isolation:isolate;
+  background-color:var(--obsidian,#151927);
+  color: var(--ritual-text);
+  border-radius:4px;
+  font-variant-numeric:tabular-nums;
+}
+#game .reward.reveal { width:min(594px,100%); --delay:150ms; }
+#game .reward.reveal[data-loot="3"] { width:min(680px,100%); }
+#game .reward.reveal[data-loot="5"] { width:min(914px,100%); }
+#game .reward.reveal .chest-art { position:relative; justify-content:center; padding-right:52px; }
+#game .reward.reveal .chest-art b {color:var(--ritual-gold);font-family:var(--ritual-heading);letter-spacing:.03em;}
+#game .reward.reveal .chest-art small {color:var(--ritual-dim);}
+#game .reward.reveal .ritual-skip {
+  display:none; position:absolute; top:50%; right:0; translate:0 -50%; z-index:1;
+  min-height:39px; padding:0 9px; border:1px solid #be9a59; border-radius:3px;
+  background:#232431; color:#ffe2ad; font-weight:600; font-size:13px; line-height:1.2; white-space:nowrap;
+}
+#game .chest-light,.fusion-beam {
+  position:absolute; left:50%; width:min(340px,60%); top:0; bottom:0;
+  pointer-events:none; transform-origin:center 65%;
+  background:url("v15/flare.png") center/100% 100% no-repeat;
+  opacity:0;
+}
+#game .chest-light { z-index:2; }
+#game .reward.reveal .loot { background-color:#10131e; padding:0; border-radius:3px; overflow:hidden;}
+#game .reward.reveal .loot .ritual-loot-face {
+  display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+  padding:10px 3px; text-align:left;
+}
+#game .reward.reveal .loot h2 {color:var(--ritual-text); font-family:var(--ritual-heading);}
+#game .reward.reveal p { color:var(--ritual-dim); }
+#game .reveal .treasure {
+  position:relative; display:flex; min-width:0; padding:0; color:var(--ritual-text);
+  border-radius:3px; border:1px solid #635239; background-color:#141520;
+  border-top:3px solid var(--grade,var(--tone)); overflow:hidden;
+}
+#game .reveal .treasure .ritual-loot-face {
+  min-width:0; flex:1; width:100%; display:flex; flex-direction:column;
+  align-items:center; gap:8px; padding:14px 5px 0; background-color:#252737;
+  box-shadow: inset 0 0 0 3px #121321, inset 0 0 0 4px #c59c5b52;
+}
+#game .reveal .treasure .sprite {filter:drop-shadow(0 3px 3px #0009);}
+#game .reveal .treasure .mods {font-weight:600;}
+#game .reveal .treasure b {color:var(--grade,var(--tone));font-size:1.07em;}
+#game .reveal .treasure small {
+  display:block; width:100%; min-height:1.8em;
+  border-top:1px solid #ceac6344; padding:5px 0 7px; color:#aee9bb;
+}
+#game .reveal .treasure[aria-pressed=false] .ritual-loot-face {background-color:#151928;}
+#game .reveal .treasure[aria-pressed=false] small { color:#ffd491;}
+#game .reveal .treasure[aria-pressed=false] b { color:#ccc2b4;}
+#game .reveal .treasure[aria-pressed=false] .sprite {filter:grayscale(.8);}
+#game .reveal .evo-reward[data-recipe="ready"] {
+  gap:12px; background-color:#30261d; color:var(--ritual-text);
+  border:1px solid #b88f55; box-shadow:inset 0 0 0 2px #1c1715; border-radius:2px;
+}
+#game .reveal .evo-reward b { color:#ffe0a1; }
+#game .reveal .evo-reward span { color:#f8edd3; }
+#game .reveal .evo-seals {flex:none; display:flex; align-items:center; color:#ffdc91;}
+#game .reveal .evo-seals .sprite {width:40px; }
+#game .reveal .reward-actions button { min-height:49px; }
+#game .v15-fusion {
+  pointer-events:none; position:absolute; z-index:7; top:50%; left:50%; translate:-50% -50%;
+  width:min(420px,80vw); text-align:center; color:#ffdf93; font-size:clamp(20px,4vh,31px);
+  line-height:1.3; text-shadow:0 2px 3px #130f13,0 1px 9px #000,0 1px 20px #000;
+  isolation:isolate; animation:mergeStamp 1.17s linear both;
+}
+#game .v15-fusion::before {
+  position:absolute; z-index:-1; content:""; inset:3% 10% 0;
+  background:#10121cde; box-shadow:0 0 32px 20px #10121cde;
+}
+#game .v15-fusion .fusion-seals {
+  height:clamp(66px,16vh,122px); margin-bottom:7px; display:grid; place-items:center;
+}
+#game .v15-fusion .fusion-seals .sprite {
+  grid-area:1/1; width:clamp(56px,13vh,102px); filter:drop-shadow(0 4px 4px #0a0712a0);
+}
+#game .v15-fusion .fusion-arm,
+#game .v15-fusion .fusion-passive {
+  --side:-1;
+  animation:mergeSource .55s cubic-bezier(.6,0,.8,.7) both;
+}
+#game .v15-fusion .fusion-passive { --side:1; }
+#game .v15-fusion .fusion-result {
+  animation:mergeResult .45s .43s cubic-bezier(.17,.75,.3,1.32) both;
+}
+#game .v15-fusion .fusion-beam {
+  left:50%; top:-38%; bottom:-16%; animation:mergeBeam .63s .28s ease-out both;
+}
+#game .v15-fusion strong, #game .v15-fusion small {display:block;}
+#game .v15-fusion strong {font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;animation:mergeCaption .22s .48s ease-out both;}
+#game .v15-fusion small {color:#fff5e0; font-size:clamp(12px,2.3vh,17px);}
+@keyframes mergeSource {
+  0% {opacity:0; transform:translateX(calc(var(--side) * 155%)) scale(.7);}
+  30% {opacity:1;transform:translateX(calc(var(--side) * 116%));}
+  75% {opacity:1;transform:translateX(calc(var(--side) * 44%)) scale(1.07);}
+  100% {opacity:0;transform:translateX(0) scale(.25);}
+}
+@keyframes mergeResult {
+  0% {opacity:0;transform:scale(.3) rotate(-12deg);}
+  50% {opacity:1;transform:scale(1.32) rotate(3deg);}
+  100% {opacity:1;transform:scale(1.08);}
+}
+@keyframes mergeStamp { 0% {opacity:0;} 8%,85%{opacity:1;} 100% {opacity:0;} }
+@keyframes mergeBeam {
+  0% {opacity:0;transform:translateX(-50%) scale(.04,.5);}
+  35% {opacity:1;transform:translateX(-50%) scale(.84,1.14);}
+  100% {opacity:0;transform:translateX(-50%) scale(1.35);}
+}
+@keyframes mergeCaption {from {opacity:0;transform:translateY(7px);} to {opacity:1;transform:none;}}
+/* 冻结实景上的实体三选一。牌号跟随法则而非键位，回看时保持不变。 */
+#game #modal:has(.arcana-sheet) {background:#0a0b1359;}
+#game .arcana-sheet {
+  --gap:clamp(12px,1.7vw,22px);
+  width:min(886px,100%); padding:var(--gap);
+}
+#game .arcana-sheet:has(.arcana-card:only-child) {width:min(370px,100%);}
+#game .arcana-sheet:has(.arcana-card:nth-child(2):last-child) {width:min(606px,100%);}
+#game .arcana-heading h2 {color:var(--ritual-gold);font-family:var(--ritual-heading);}
+#game .arcana-heading > span {color:var(--ritual-dim);}
+#game .arcana-heading button {color:#ffdfad;background:#28252b;border:1px solid #b0905b;border-radius:3px;}
+#game .arcana-foot {color:var(--ritual-dim);}
+#game .arcana-sheet .arcana-card {
+  position:relative; isolation:isolate; justify-content:flex-start;
+  gap:clamp(6px,1.35vh,14px); min-height:clamp(298px,47vh,426px);
+  border:1px solid #9d7c4b; border-radius:3px;
+  padding:clamp(14px,1.65vw,22px); color:var(--ink);
+  box-shadow:0 5px 0 #0a0910, inset 0 0 0 2px #161621;
+  background-color:#202332;
+}
+#game .arcana-sheet .arcana-card::before {
+  position:absolute; z-index:-1; content:""; pointer-events:none; inset:0;
+  background:url("v15/tarot.png") center/100% 100% no-repeat;
+}
+#game .arcana-sheet button.arcana-card:focus-visible {
+  outline:2px solid #ffdc89; outline-offset:2px;
+}
+#game .arcana-sheet button.arcana-card:is(:active,:focus-visible) {
+  background-color:#302c2b; border-color:#f5d38b;
+}
+#game .arcana-sheet .arcana-label {position:relative; color:#ead7a8;}
+#game .arcana-sheet .arcana-label kbd {color:#fff0be;border-radius:2px;}
+#game .arcana-sheet .arcana-mark {
+  position:absolute; inset-inline:0; font-family:Georgia,"Times New Roman",serif;
+  font-size:1.22em; font-weight:600; color:#e3bb77; text-align:center;
+}
+#game .arcana-sheet .arcana-icon {
+  width:clamp(69px,13vh,116px); margin:1vh auto 0; filter:drop-shadow(0 4px 4px #090b129c);
+}
+#game .arcana-sheet .arcana-card strong {
+  font-family:var(--ritual-heading); line-height:1.3; letter-spacing:.08em; color:var(--ink);
+}
+#game .arcana-sheet .arcana-copy {color:#f5eddb; font-weight:500; line-height:1.52; width:100%;}
+#game .arcana-sheet .arcana-fit {border-color:#b894595e;color:#afe6c2;}
+#game .arcana-sheet .arcana-fit.arcana-need {color:#ffcf8c;}
+@media(hover:hover){
+  #game .arcana-sheet button.arcana-card:hover {background-color:#312c2a;border-color:#f5d38b; transform:translateY(-4px);}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #game .reward.reveal {
+    --turn:revealLootTurnA; --flash:revealLootFlashA; --skip:revealLootSkipA;
+  }
+  #game .reward.reveal[data-sequence="1"] {
+    --turn:revealLootTurnB; --flash:revealLootFlashB; --skip:revealLootSkipB;
+  }
+  #game .reward.reveal .treasure, #game .reward.reveal .loot {animation:none;}
+  #game .reward.reveal .ritual-loot-face {
+    animation:var(--turn) .48s cubic-bezier(.16,.72,.26,1.12) var(--delay) backwards;
+    backface-visibility:hidden; transform-origin:center;
+  }
+  #game .reward.reveal .chest-light { animation:var(--flash) .72s ease-out both; }
+  #game .reward.reveal .ritual-skip {
+    display:block; animation:var(--skip) 1.19s ease-in both;
+  }
+  #game .arcana-sheet[data-reading=false] .arcana-card {
+    animation:v15Deal .19s calc(var(--leaf) * 45ms) ease-out backwards;
+  }
+}
+@keyframes revealLootTurnA {
+  0% {opacity:.12;transform:perspective(650px) rotateY(-104deg) scale(.95);}
+  60% {opacity:1;transform:perspective(650px) rotateY(9deg) scale(1.025);}
+  100% {transform:none;}
+}
+@keyframes revealLootTurnB {
+  0% {opacity:.12;transform:perspective(650px) rotateY(104deg) scale(.95);}
+  60% {opacity:1;transform:perspective(650px) rotateY(-9deg) scale(1.025);}
+  100% {transform:none;}
+}
+@keyframes revealLootFlashA {
+  0% {opacity:0;transform:translateX(-50%) scale(.05,.4);}
+  32% {opacity:.95;transform:translateX(-50%) scale(.7,1);}
+  100% {opacity:0;transform:translateX(-50%) scale(1.5,1);}
+}
+@keyframes revealLootFlashB {
+  0% {opacity:0;transform:translateX(-50%) scale(.05,.4);}
+  32% {opacity:.95;transform:translateX(-50%) scale(.7,1);}
+  100% {opacity:0;transform:translateX(-50%) scale(1.5,1);}
+}
+@keyframes revealLootSkipA { 0%,85% {opacity:1;visibility:visible;} 100% {opacity:0;visibility:hidden;} }
+@keyframes revealLootSkipB { 0%,85% {opacity:1;visibility:visible;} 100% {opacity:0;visibility:hidden;} }
+@keyframes v15Deal {from{opacity:.64;translate:0 7px;}to{opacity:1;translate:0 0;}}
+@media (max-height:540px),(max-width:700px) {
+  #game .arcana-sheet { --gap:9px; padding:10px 12px; }
+  #game .arcana-sheet .arcana-card { gap:5px; min-height:0; padding:12px 13px; }
+  #game .arcana-sheet .arcana-icon { margin:0 auto; width:clamp(44px,15vh,70px); }
+  #game .arcana-sheet .arcana-copy {font-size:13px;line-height:1.38;}
+  #game .reward.reveal { padding:9px 11px; }
+  #game .reward.reveal .chest-art {padding-right:40px;}
+  #game .reward.reveal .loot .ritual-loot-face {padding:2px 3px;}
+  #game .reward.reveal .ritual-skip {font-size:12px;min-height:32px;padding:0 6px;}
+  #game .reveal .treasure .ritual-loot-face {gap:3px;padding:6px 3px 0;}
+  #game .reveal .treasure small {padding:3px 0;}
+  #game .reveal .evo-reward[data-recipe=ready] {gap:6px;font-size:12px;line-height:1.28;}
+  #game .reveal .evo-seals .sprite {width:28px;}
+  #game .reveal .reward-actions button {min-height:40px;}
+}
+@media (orientation:landscape) and (max-height:360px) {
+  #game[data-screen=chest] #screen {padding:calc(4px + var(--st)) calc(6px + var(--sr)) calc(4px + var(--sb)) calc(6px + var(--sl));}
+  #game .reward.reveal { padding:6px 9px; }
+  #game .reveal .treasure .sprite {width:34px;}
+  #game .arcana-sheet {--gap:6px; padding:8px 10px;}
+  #game .arcana-sheet .arcana-card {padding:10px 9px; gap:3px;}
+  #game .arcana-sheet .arcana-icon {width:38px;}
+  #game .arcana-sheet .arcana-copy {font-size:12px;line-height:1.29;}
+  #game .arcana-sheet .arcana-label {font-size:11px;}
+  #game .arcana-sheet .arcana-mark {font-size:1.06em;}
+  #game .arcana-sheet .arcana-foot {font-size:11px;}
+  #game .reveal .evo-reward[data-recipe=ready] {padding:4px; font-size:11px; }
+  #game .reveal .evo-seals .sprite {width:24px;}
+  #game .reveal .reward-actions button {min-height:36px;}
+}
+@media (orientation:landscape) and (max-height:300px) {
+  #game .reward.reveal .chest-art b {font-size:15px;}
+  #game .reveal .treasure .ritual-loot-face {padding:3px 2px 0;gap:1px;}
+  #game .reveal .treasure .sprite {width:27px;}
+  #game .reveal .treasure b {font-size:11px;}
+  #game .reveal .treasure small {padding:1px 0 3px;}
+  #game .reveal .reward-actions button {min-height:34px;}
+  #game .arcana-sheet .arcana-icon {width:29px;}
+  #game .arcana-sheet .arcana-card {gap:1px 3px; padding:9px;}
+  #game .arcana-sheet .arcana-card strong {font-size:15px;}
+  #game .arcana-sheet .arcana-mark {display:none;}
+  #game .arcana-sheet .arcana-copy {font-size:11px;line-height:1.24;}
+}
+@media (orientation:portrait) and (max-width:660px) {
+  #game .arcana-sheet {--gap:7px;}
+  #game .arcana-sheet .arcana-card { min-height:0; gap:3px 8px; padding:12px; }
+  #game .arcana-sheet .arcana-icon {width:clamp(34px,11vw,60px);}
+  #game .arcana-sheet .arcana-copy {font-size:12px;line-height:1.33;}
+  #game .arcana-sheet .arcana-mark {display:none;}
+  #game .arcana-sheet .arcana-card strong {font-size:18px;}
+  #game .arcana-sheet .arcana-label {font-size:12px;}
+  #game .arcana-sheet .arcana-foot {font-size:11px;}
+  #game .reveal .evo-seals .sprite {width:22px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #game .reward.reveal, #game .reward.reveal *, #game .v15-fusion, #game .arcana-sheet * { animation:none!important; transition:none!important; }
+  #game .reward.reveal .ritual-skip { display:none!important; }
+}
+
+/* 开箱右上角与常驻声音键共处：留出完整的触区，不仅把文字移开。
+   面板进场时有位移，按下和悬停也不能把跳过键从行中点挪走。 */
+#game .reward.reveal .ritual-skip {
+  translate: none; transform: translateY(-50%);
+  min-width: 44px;
+}
+@media (orientation:landscape) and (max-height:420px) and (prefers-reduced-motion:no-preference) {
+  #game .reward.reveal .chest-art {padding-right:90px}
+  #game .reward.reveal .ritual-skip {right:42px; min-height:36px}
+}

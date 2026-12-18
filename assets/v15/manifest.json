@@ -1,0 +1,139 @@
+{
+  "files": [
+    {
+      "name": "badge.png",
+      "width": 204,
+      "height": 226,
+      "sha256": "54f445a6997fe2485e6394ec9ab0c14301b8901b35a78645f5496e0c81972537",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "c077e5fae48a67d0aca2100cbaeda475b820c17303dae3814d7f83988efc6bd2",
+      "crop": [
+        742,
+        100,
+        397,
+        440
+      ]
+    },
+    {
+      "name": "button.png",
+      "width": 620,
+      "height": 140,
+      "sha256": "aff2eba17ecff358bffd3dbb794c66094e5f50ed2b9e23cdc7bd03ada9954d87",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "b43f20ed579cf208c0c8958b4944596019a96baa88112f1418ff5a92bdb60797",
+      "crop": [
+        15,
+        114,
+        2142,
+        482
+      ]
+    },
+    {
+      "name": "divider.png",
+      "width": 430,
+      "height": 93,
+      "sha256": "6682e238dda55e53cf8daceb57bdf0d986c04604bda753215fea69f2763f495c",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "c077e5fae48a67d0aca2100cbaeda475b820c17303dae3814d7f83988efc6bd2",
+      "crop": [
+        60,
+        878,
+        508,
+        110
+      ]
+    },
+    {
+      "name": "flare.png",
+      "width": 299,
+      "height": 512,
+      "sha256": "52c9579e11b17fb2d7e482b432cebf6e7ad530a0feda0f4df1712f54b9d5fd34",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "e56153031cd210de073aa15ebf9cca50efcf6d98cdce024e7bd7849716acdcf3",
+      "crop": [
+        75,
+        39,
+        861,
+        1476
+      ]
+    },
+    {
+      "name": "frame.png",
+      "width": 910,
+      "height": 578,
+      "sha256": "0720b56c51cd34967bd5d72c34ffcf3d2009df0ad89d45181d4ac65df982a592",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "7ecd1d79d33eeaafcaae3eec4543124c5d553a327f076351b134a42a3762b985",
+      "crop": [
+        50,
+        54,
+        1437,
+        913
+      ]
+    },
+    {
+      "name": "lock.png",
+      "width": 152,
+      "height": 210,
+      "sha256": "6fde4d2b80525233badcc613a32e63b8d5e5a16a62f5c996b91ec412c27feaf6",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "c077e5fae48a67d0aca2100cbaeda475b820c17303dae3814d7f83988efc6bd2",
+      "crop": [
+        149,
+        86,
+        336,
+        463
+      ]
+    },
+    {
+      "name": "paper.png",
+      "width": 420,
+      "height": 420,
+      "sha256": "0104444bebd0f960bfc472c65cbd35b91aece285feebede3000e3f522aec7566",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "58d36e2cbf2cb0f1417537198fd2aaacbe898ae57bef393252555c5e9787ca25",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "rivet.png",
+      "width": 186,
+      "height": 188,
+      "sha256": "f9b4cbbfcf5f35284dfa25fbfaad5b70d0b787241402252c7e972ecaa1c7855e",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "c077e5fae48a67d0aca2100cbaeda475b820c17303dae3814d7f83988efc6bd2",
+      "crop": [
+        781,
+        773,
+        313,
+        316
+      ]
+    },
+    {
+      "name": "tarot.png",
+      "width": 394,
+      "height": 640,
+      "sha256": "f90237d062e7bf42972c526ba210facd6239b25a96555e2865c980b996a58edc",
+      "transparent": true,
+      "source": "ImageGen",
+      "generatedPngSha256": "b5c07014a2f750bca9a5101b7a1a493408388bb46b1f0b496c2c4881d4e6a932",
+      "crop": [
+        63,
+        42,
+        898,
+        1457
+      ]
+    }
+  ]
+}

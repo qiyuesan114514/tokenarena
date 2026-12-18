@@ -1,0 +1,187 @@
+{
+  "method": "ImageGen transparent PNG, 4 x 3 atlas; lossless native RGBA crops only",
+  "width": 1448,
+  "height": 1086,
+  "files": [
+    {
+      "name": "v18_hermit.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "ccce1e88d0bd9976964dfa3a691aa77a7ea7c41e4754b7ceeca7d435c1a1e831",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_magma.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "c953d03c6b37ed2ffef61b0eed6abe54fb4108cab8b5cd3d23a0aa46d0241524",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 362,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_fox.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "5a1e70651d4f36640460f8fa47688b968124f1ca19a5e858a87d04208fcfb1fb",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 724,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_chip.png",
+      "width": 355,
+      "height": 355,
+      "sha256": "b84b650c3dd3ff607e7515ee3d4a622ecdf3513398abd0ca66f2afb3a24febcf",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 1086,
+        "top": 7,
+        "width": 355,
+        "height": 355
+      }
+    },
+    {
+      "name": "v18_cap.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "8c1e9aee3ccfcd388b24c496067877cb84444f665175da281a3bfdfeb83c8c95",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 0,
+        "top": 362,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_helm.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "cd95251d138ed8944b8d1fbd1a85188f1c46342833a96d988235c53ba054ae66",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 362,
+        "top": 362,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_planet.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "554faf6ef3abfaa7c2e30e8619a47de31d83496ad09332121157850bf2e05b39",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 724,
+        "top": 362,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_lizard.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "6235725127548319ca80a0b6b08903f25350c6eabdc50fb9f899ae14b8dab0c6",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 1086,
+        "top": 362,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_panda.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "bcb04fc50c6dd55aecf359c378f966fde784f7bd0101f5b6b59af22d875c4bdf",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 0,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_clown.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "3bea7b5029388d899b9fbb7a51bb5a09b2ddcd1ec41cf8e39ebf7bf73dfb37db",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 362,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_cloud.png",
+      "width": 362,
+      "height": 362,
+      "sha256": "1f552fbbbb36b80a3f6ccde5cd0ab162392dc77f4503d7aa1db6243f63df226f",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 724,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      }
+    },
+    {
+      "name": "v18_scarab.png",
+      "width": 353,
+      "height": 353,
+      "sha256": "fb12668ccf0ad7765949fea1b4781c4ef8ea5702ac16207cc2f4bd5ef1271dbe",
+      "generatedPngSha256": "582ef5878e1996221ad3e026086d29b4318c964fd6af29387bd8847fe6d4f449",
+      "transparent": true,
+      "source": "ImageGen",
+      "crop": {
+        "left": 1086,
+        "top": 724,
+        "width": 353,
+        "height": 353
+      }
+    }
+  ]
+}

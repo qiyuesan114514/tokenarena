@@ -1,0 +1,431 @@
+/* 战斗信息与场景分层，保持安全区。 */
+#field-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  margin: 9px auto 0;
+  padding: 6px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+#field-title b {
+  font-size: 16px;
+  white-space: nowrap;
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+
+#game[data-screen="fight"] #screen {
+  overscroll-behavior: none;
+}
+#report-card {
+  height: auto;
+}
+#report-card:not([src]) {
+  visibility: hidden;
+}
+#pad,
+#dash,
+.hud #boss,
+.hud .weapon-strip {
+  transition: opacity 0.11s ease;
+}
+.hud.near-top #boss {
+  opacity: 0.25;
+}
+.hud.near-bottom .weapon-strip {
+  opacity: 0.43;
+}
+@media (pointer: coarse), (max-height: 560px) {
+  .hud.near-pad #pad {
+    opacity: 0.24;
+  }
+  .hud.near-dash #dash {
+    opacity: 0.34;
+    background: transparent;
+  }
+  .hud.near-dash #dash:before {
+    background: transparent;
+  }
+}
+#game[data-screen="fight"] #dash {
+  touch-action: none;
+  -webkit-user-select: none;
+}
+.coin {
+  vertical-align: middle;
+}
+.pause-map {
+  font-size: 14px;
+  margin: 5px auto 18px;
+}
+.upgrade-actions {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(9px, 1.8vw, 26px);
+}
+.upgrade-actions .funds {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+}
+.upgrade-actions .funds .money {
+  font-size: 1.25em;
+}
+.upgrade-actions .sub[data-action="rollUpgrade"]:disabled {
+  filter: grayscale(0.8);
+}
+.upgrade-info {
+  margin-top: -18px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+@media (max-height: 740px), (max-width: 740px) {
+  .upgrade-info {
+    margin-top: -4px;
+    font-size: 12px;
+  }
+  .upgrade {
+    gap: 14px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #field-title {
+    margin-top: 5px;
+    font-size: 11px;
+    padding: 3px 12px;
+    gap: 8px;
+  }
+  #field-title b {
+    font-size: 12px;
+    padding-right: 8px;
+  }
+
+  .pause-map {
+    font-size: 12px;
+    margin: 3px auto 7px;
+  }
+  .dialog.pause {
+    padding: 12px 21px;
+    max-width: 440px;
+  }
+  .dialog.pause h2 {
+    font-size: 21px;
+  }
+  .dialog.pause > small {
+    display: none;
+  }
+  .dialog.pause button {
+    margin-top: 6px;
+    min-height: 38px;
+    font-size: 14px;
+  }
+  .upgrade {
+    gap: 9px;
+  }
+  .upgrade .upgrade-actions .sub {
+    min-height: 36px;
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  .upgrade-actions .funds {
+    font-size: 13px;
+  }
+  .upgrade-info {
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 355px) {
+  #game[data-screen="upgrade"] #screen {
+    padding-block: calc(6px + var(--st)) calc(6px + var(--sb));
+  }
+  .upgrade .centerhead p {
+    margin-top: 1px;
+  }
+  .upgrade {
+    gap: 6px;
+  }
+  .upgrade .pick {
+    padding: 6px;
+    gap: 2px;
+  }
+  .upgrade .gem {
+    height: 35px;
+    width: 35px;
+  }
+  .upgrade-info {
+    margin-top: 0;
+  }
+}
+@media (orientation: portrait) and (max-width: 740px) {
+  #field-title {
+    font-size: 11px;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 5px;
+    padding: 3px 10px;
+  }
+  #field-title b {
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+  }
+  .upgrade .upgrade-actions .sub {
+    min-height: 41px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .upgrade-actions .funds {
+    width: 100%;
+    justify-content: center;
+    order: -1;
+    font-size: 13px;
+  }
+}
+
+/* 红色专属道具独立于六个武器槽。左上角按键可暂停并阅读完整能力。 */
+.special-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  font: inherit;
+  text-align: left;
+}
+.special-slot .sprite {
+  width: 50px;
+}
+.special-copy {
+  display: grid;
+  gap: 4px;
+  line-height: 1.25;
+}
+.special-copy b {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.special-copy em {
+  font-weight: 900;
+}
+.special-label {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 5px;
+  margin-right: 6px;
+  border-radius: 5px;
+  vertical-align: 1px;
+}
+.special-status {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#special-hud {
+  position: absolute;
+  left: 0;
+  top: calc(var(--hud-height) + 8px);
+  pointer-events: auto;
+  gap: 7px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  transition: opacity .12s;
+}
+#special-hud .sprite {
+  width: 37px;
+}
+#special-hud .special-copy {
+  gap: 2px;
+}
+#special-hud b {
+  font-size: 13px;
+}
+#special-hud .special-status {
+  font-size: 12px;
+}
+.hud.near-top #special-hud {
+  opacity: .59;
+}
+.shop.has-special {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.shop.has-special > * {
+  grid-column: 1/-1;
+}
+.shop.has-special > .loadout {
+  grid-column: 1;
+}
+.shop.has-special > .special-slot {
+  grid-column: 2;
+  justify-content: center;
+}
+.shop .special-upgrade p {
+  margin-bottom: 5px;
+}
+.dialog.special-detail {
+  width: min(520px, 100%);
+}
+.special-detail header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.special-detail header .sprite {
+  width: 58px;
+}
+.special-detail h2 {
+  font-size: 22px;
+}
+.special-detail p {
+  margin: 10px 0;
+  font-size: 13px;
+}
+.special-detail ol {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.special-detail li {
+  display: grid;
+  grid-template-columns: 26px auto;
+  align-items: center;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.special-detail strong {
+  display: block;
+  margin-top: 7px;
+}
+@media (max-height: 620px), (max-width: 1000px) {
+  .shop .special-slot, #special-hud {
+    padding: 3px 7px;
+    gap: 5px;
+    min-height: 40px;
+    border-radius: 10px;
+  }
+  #special-hud {
+    top: calc(var(--hud-height) + 5px);
+  }
+  .shop .special-slot .sprite, #special-hud .sprite {
+    width: 31px;
+  }
+  .shop .special-copy, #special-hud .special-copy {
+    gap: 1px;
+  }
+  .shop .special-slot b, #special-hud b {
+    font-size: 12px;
+  }
+  .shop .special-label, #special-hud .special-label {
+    font-size: 10px;
+    margin-right: 4px;
+    padding: 1px 3px;
+    vertical-align: 0;
+  }
+  .shop .special-label span, #special-hud .special-label span {
+    display: none;
+  }
+  .shop .special-status, #special-hud .special-status {
+    font-size: 11px;
+  }
+  .shop .special-upgrade p {
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+}
+/* 依据 HUD 安全区的实际宽度避开地图提示与首领条。 */
+@container (max-width: 895px) {
+  #special-hud + #field-title {
+    margin-inline: auto;
+    max-width: calc(100% - 374px);
+  }
+}
+@container (max-width: 680px) {
+  #special-hud + #field-title {
+    margin-inline: 187px auto;
+    max-width: calc(100% - 187px);
+  }
+}
+@container (max-width: 665px) {
+  #special-hud {
+    position: relative;
+    top: auto;
+    margin-top: 4px;
+  }
+  #special-hud + #field-title {
+    margin-block-start: -40px;
+    min-height: 40px;
+  }
+}
+@container (max-width: 490px) {
+  #special-hud + #field-title {
+    flex-direction: column;
+    gap: 0;
+    padding: 2px 5px;
+    font-size: 10px;
+    text-align: center;
+  }
+  #special-hud + #field-title b {
+    font-size: 11px;
+    padding: 0;
+    border: none;
+    white-space: normal;
+  }
+}
+@media (orientation:portrait) and (max-width:720px), (max-width:459px) {
+  .shop.has-special {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shop.has-special > .special-slot {
+    grid-column: 1;
+  }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .shop.has-special > .loadout {
+    gap: 5px;
+  }
+  .shop.has-special .loadout .row {
+    gap: 5px;
+  }
+  .shop.has-special .product .tag {
+    white-space: normal;
+  }
+  .shop.has-special .special-upgrade .tag {
+    white-space: nowrap;
+  }
+  .dialog.special-detail {
+    padding: 11px 16px;
+    border-radius: 15px;
+  }
+  .special-detail header .sprite { width: 39px; }
+  .special-detail h2 { font-size: 17px; }
+  .special-detail p, .special-detail strong { margin: 5px 0; font-size: 12px; }
+  .special-detail li { padding: 4px 9px; font-size: 12px; }
+  .dialog.special-detail > .sub { min-height: 35px; margin-top: 7px; font-size: 14px; }
+  .dialog.special-detail > .square { top: 10px; right: 12px; }
+}
+@media (orientation:landscape) and (max-width:720px) {
+  .shop.has-special .loadout .row b { display: none; }
+  .shop.has-special > .loadout { padding-inline: 6px; }
+  .shop.has-special .special-slot { padding-inline: 4px; }
+  .shop.has-special .inventory { gap: 3px; }
+  .shop.has-special .slot .sprite { width: min(30px, 100%); }
+}
+
+.shop .special-upgrade .row .square { margin-right: -2px; }
+@media (orientation:landscape) and (max-width:550px) {
+  .shop.has-special .loadout .light { font-size: 11px; padding-inline: 4px; }
+  .shop.has-special .loadout .light .icon { display: none; }
+  .shop.has-special .special-upgrade .row .tag { font-size: 9px; }
+  .shop.has-special .special-upgrade .row { padding-right: 0; }
+  .shop .special-upgrade .row .square { margin-right: -3px; }
+}

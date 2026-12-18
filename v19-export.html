@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Token 大作战 · 旧版存档导出</title>
+<style>
+*{box-sizing:border-box}body{background:#1e202e;color:#eee6d1;font:16px/1.55 system-ui,sans-serif;margin:0}main{max-width:40rem;margin:auto;padding:clamp(16px,5vw,40px)}h1{font-size:24px;color:#edce8e;margin:0 0 .3em}p{margin:.5em 0 1em}button{background:#f2cf8e;color:#231d18;border:1px solid #e4b55c;min-height:46px;font:inherit;font-weight:700;padding:9px 24px;cursor:pointer}button:disabled{opacity:.55;cursor:default}summary{cursor:pointer;color:#eecc92;font-weight:700;padding:.55em 0}li{margin:10px 0}ol{padding-left:1.4em}code{overflow-wrap:anywhere}#status{background:#2c3144;padding:10px 15px;border-left:3px solid #deb979;white-space:pre-line}small{display:block;color:#c3c6c9}
+</style>
+</head>
+<body>
+<main>
+<h1>把旧存档带到 v20</h1>
+<small>只读取这个浏览器里的游戏数据，不改存档，不联网</small>
+<p>先用原来的设备和浏览器打开 v20，如果已经能续玩、图鉴和战绩也对得上，就不用搬了</p>
+<div id="status" role="status" aria-live="polite">正在核对旧进度</div>
+<p><button id="export" disabled>导出 JSON 存档</button></p>
+<p>关掉其他游戏页面，核对上方进度再导出，到 v20 主菜单的设置里导入下载的文件</p>
+<details>
+<summary>看不到旧进度？</summary>
+<ol>
+<li>先在原来的浏览器确认 v19 的进度还在，再关闭游戏，把本文件复制到解压后的 v19 文件夹试试</li>
+<li>如果浏览器按文件地址分开存档，先把原来的 <code>index.html</code> 备份一份，改名为 <code>index-v19.html</code>，别覆盖已有文件</li>
+<li>把刚复制过去的 <code>v19-export.html</code> 临时改名为 <code>index.html</code>，在原浏览器打开，看见原来的进度再导出</li>
+<li>导出后关闭这个页面，把两个文件各自改回原名，v19 仍然能接着玩</li>
+</ol>
+<small>旧 ZIP 不用改，也别清除浏览器数据，无痕窗口、换浏览器或换设备可能看不到原存档</small>
+</details>
+</main>
+<script>
+"use strict";
+const output=document.getElementById("status"), btn=document.getElementById("export");
+const fields={
+  main:"token-arena.checkpoint.v11.main", trial:"token-arena.checkpoint.v11.trial",
+  archive:"token-arena.collection.v6", tuning:"token-arena.enemy-tuning.v18",
+  trialMode:"token-arena.trial.v6", muted:"token-rush.muted", clearFX:"token-arena.clearFX",
+  shake:"token-arena.shake", openings:"token-arena.openings.v5"
+};
+function read(){
+  const data={};
+  for(const [key,name] of Object.entries(fields)){
+    const raw=localStorage.getItem(name);
+    if(raw!==null)data[key]=JSON.parse(raw);
+  }
+  const scores=localStorage.getItem("token-arena.records.v4")??localStorage.getItem("token-arena.records.v3")??localStorage.getItem("token-rush.deep.v2");
+  if(scores!==null)data.records=JSON.parse(scores);
+  return data;
+}
+function summary(data){
+  const slot=d=>d?"第 "+(d.wave+Number(d.play))+" 波 · 危险 "+d.danger:"空";
+  const r=data.records,n=Array.isArray(r)?r.length:(r?.standard?.length||0)+(r?.custom?.length||0);
+  const seen=Object.values(data.archive?.foes||{}).filter(f=>f.seen).length;
+  return ["正式局 · "+slot(data.main),"试玩局 · "+slot(data.trial),"见过 "+seen+" 种怪 · "+n+" 条战绩"].join("\n");
+}
+let snapshot;
+function inspect(){
+  try{
+    const data=read();
+    snapshot=JSON.stringify(data);
+    const hasProgress=!!(data.main||data.trial||data.archive||data.records?.length||data.records?.standard?.length||data.records?.custom?.length);
+    btn.disabled=!Object.keys(data).length;
+    output.textContent=(hasProgress?"":btn.disabled?"没找到旧存档，按下面的办法试试\n":"只找到一些设置，没看到进行中的游戏或图鉴\n")+summary(data);
+    document.querySelector("details").open=!hasProgress;
+  } catch {
+    btn.disabled=true;output.textContent="读不到原来的存档，先检查浏览器的本地存储权限和旧版进度";
+  }
+}
+btn.onclick=()=>{
+  try{
+    const data=read();
+    if(snapshot!==JSON.stringify(data)){inspect();output.textContent+="\n存档刚有变化，核对后再点一次";return}
+    const file=new Blob([JSON.stringify({game:"TokenArena",format:1,source:19,createdAt:new Date().toISOString(),data})],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(file); a.download="TokenArena-v19-"+Date.now()+".json";
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    output.textContent=summary(data)+"\n已请求下载，请先在下载列表确认文件已保存";
+  }catch{output.textContent="没能导出，换回原来的浏览器再试试"}
+};
+inspect();
+</script>
+</body>
+</html>

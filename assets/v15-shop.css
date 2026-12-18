@@ -1,0 +1,468 @@
+/* v15 · 战间：真实战场留在画布，面板不重新挂载。 */
+#game:is([data-screen=shop],[data-screen=upgrade]) #screen {
+  --pad: clamp(8px, 2vh, 24px);
+  background: radial-gradient(ellipse at 50% 43%, #15152436 40%, #100f1f93);
+  padding: calc(var(--st) + var(--pad)) calc(var(--sr) + var(--pad)) calc(var(--sb) + var(--pad)) calc(var(--sl) + var(--pad));
+}
+#game #screen :is(.shop,.upgrade).v15-panel {
+  --gap: clamp(10px,1.7vh,18px);
+  --card-gap: clamp(9px,1.1vw,14px);
+  margin: auto;
+  width: min(100%,1120px);
+  max-width: none;
+  padding: clamp(16px,2.6vh,26px);
+  gap: var(--gap);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px #110f19;
+  flex: none;
+}
+#game #screen .shop.v15-panel {
+  grid-template-columns: minmax(0,1.16fr) minmax(0,1fr);
+}
+#game #screen .shop > * { grid-column: 1 / -1; min-width: 0 }
+#game #screen .shop .shophead { padding-left: 0; gap: 10px; padding-right: 36px }
+#game #screen .shop .shophead > div:first-child { margin-right: auto }
+#game #screen .shop .shophead small, #game #screen .upgrade .centerhead > small {color:var(--amber)}
+#game #screen .shop .shophead h2, #game #screen .upgrade .centerhead h2 {color:var(--parchment)}
+#game #screen .shop .shophead h2 { font-size: clamp(22px,3.8vh,32px) }
+#game #screen .shop .shop-book { position:static; flex:none }
+#game #screen .shop .wallet { gap: 12px }
+#game #screen .shop .wallet > .money, #game #screen .upgrade .funds {
+  border-radius: 3px; color: #ffdb8b; background: #14121e9c; font-weight: 800;
+}
+#game #screen .shop .ground-salvage {color:var(--ink-quiet);letter-spacing:0}
+#game #screen .shop .wallet > .money { font-size: clamp(16px,2.4vh,23px) }
+#game #screen :is(.shop,.upgrade) .cards {
+  gap: var(--card-gap); margin: 0;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+#game #screen :is(.shop,.upgrade) :is(.product,.pick) {
+  border-radius: 4px; border: 1px solid color-mix(in srgb, var(--grade,#c4af94) 61%, #14131d);
+  border-top: 3px solid var(--grade,#7f7569);
+  background: #2b2a39 var(--paper-grain) 50% / 290px;
+  box-shadow: inset 0 0 0 3px #201d2d, inset 0 0 0 4px #c5aa772e, 0 4px 7px #0c0b154d;
+  color: var(--parchment);
+  position: relative; min-width: 0;
+  transition: border-color .17s, box-shadow .17s;
+}
+#game #screen .shop .product {
+  min-height:clamp(275px,39.5vh,337px);
+  padding: 8px clamp(8px,1.05vw,14px) 12px;
+}
+#game #screen .shop .product.sold {color:#b0a799;background-color:#1414217d; border:1px dashed #ab977963}
+#game #screen .shop .product.locked { border-color: #f4c675 }
+#game #screen .shop .product.locked::before,
+#game #screen .upgrade .pick::before {
+  border-image: var(--journal-frame) 10% 7% / 13px / 1px stretch; opacity:.64;
+}
+#game #screen .shop .product.locked::before {opacity:1}
+#game #screen :is(.shop,.upgrade) .cards :is([data-quality="4"],[data-quality="5"],[data-quality="6"])::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  animation:v15-fine-edge 4.6s linear infinite;
+}
+@keyframes v15-fine-edge {
+  0%,100% { box-shadow: inset 0 4px 10px -6px var(--grade) }
+  25% { box-shadow: inset -4px 0 10px -6px var(--grade) }
+  50% { box-shadow: inset 0 -4px 10px -6px var(--grade) }
+  75% { box-shadow: inset 4px 0 10px -6px var(--grade) }
+}
+#game #screen .shop .product .row { min-width:0; gap: 2px }
+#game #screen .shop .product .tag { font-size: clamp(11px,1vw,13px); letter-spacing:.02em; color:var(--grade) }
+#game #screen .shop .product .row .square {
+  flex: none; border-radius:3px; width:37px; height:37px; min-width:0; min-height:0;
+  margin:0 -4px 0 0; padding:0; border:1px solid #776453; background:#1c1a28;
+  box-shadow:inset 0 1px #f8d7901f,0 2px #13111b;
+}
+#game #screen .shop .product .square::before {
+  content:"";position:absolute;inset:3px;pointer-events:none;
+  background: var(--journal-lock) center / contain no-repeat;
+  filter:grayscale(.8);opacity:.72;
+}
+#game #screen .shop .product .square .icon { display:none }
+#game #screen .shop .product .square[aria-pressed=true] { background:#63402a; border-color:#f8d294 }
+#game #screen .shop .product .square[aria-pressed=true]::before {inset:1px 2px 9px; opacity:1;filter:none}
+#game #screen .shop .product .square[aria-pressed=true]::after {
+  content:"已锁";position:absolute;bottom:1px;inset-inline:0;
+  color:#ffe8ac;line-height:1; font-size:9px; pointer-events:none;
+}
+#game #screen .shop .product .sprite {
+  width: clamp(54px,9.3vh,92px); margin-top: -5px;
+  filter:drop-shadow(0 5px 4px #110d19a8);
+}
+#game #screen .shop .product h3 {
+  margin: 4px auto; line-height: 1.25; color: var(--parchment);
+  font-size:clamp(14px,1.4vw,19px);
+}
+#game #screen .shop .product .inspect { color: inherit; text-decoration:none; font:inherit; translate:none; scale:none }
+#game #screen .shop .product p {
+  line-height: 1.46; color: var(--ink-quiet);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+#game #screen .shop .product .effects { margin:6px 0 }
+#game #screen .shop .product .metrics { color: #ead5b3 }
+#game #screen .shop .product .buy {
+  border-radius: 3px; min-height: 40px; box-shadow: inset 0 1px #fff1c037,0 2px #100f18;
+  margin: auto 0 0; white-space:nowrap; gap: 7px; padding-inline:4px;
+}
+#game #screen .shop .product .buy:enabled { color: #ffedcc; background:#534235; border-color:#b99460 }
+#game #screen .shop .product .buy:enabled .money {color:#ffdd92;text-shadow:0 1px #170d09}
+#game #screen .shop .product .buy:disabled { color:#bbb3a9; background:#1b1927; border-color:#4f4854 }
+#game #screen .shop .product .buy:disabled .money {color:#e6b3a8}
+#game #screen .shop .product .restock:enabled { color:#cbf1ca; background:#28403e; border-color:#779688 }
+#game #screen :is(.shop,.upgrade) .cards [data-combo] { outline: 1px solid #e7b369; outline-offset:1px }
+#game #screen :is(.shop,.upgrade) .cards [data-combo]::after {
+  border-radius:2px; color:#2e211e; background:#eac280;
+  box-shadow:0 2px 3px #0c0a1599,inset 0 1px #ffebbc85; text-shadow:none;
+}
+#game #screen .shop .cards [data-combo]::after { inset:auto auto -7px 7px }
+#game #screen .shop .cards {margin-bottom:4px}
+#game #screen :is(.shop,.upgrade) .cards .v5-seeing::after { background:#ffe1a7 }
+#game #screen :is(.shop,.upgrade) .cards :is(.v5-seeing,:focus-within) {outline:2px solid #ffdf9d; outline-offset:0}
+#game #screen :is(.shop,.upgrade) [data-gear].v5-match {
+  outline:2px solid #ffd381; outline-offset:-1px; background:#554133;
+  animation:v15-paired 1.12s ease-in-out infinite alternate;
+}
+@keyframes v15-paired {
+  from { box-shadow:inset 0 0 0 1px #ffc76d, 0 0 1px 0 #fcbb5a50 }
+  to { box-shadow:inset 0 0 7px #ffe0a0ad, 0 0 9px 1px #ffc36ba1; outline-color:#fff0c4 }
+}
+@media(hover:hover) and (pointer:fine) {
+  #game #screen :is(.shop,.upgrade) .cards :is(.product:not(.sold),.pick):hover {
+    border-color:#efd39e; box-shadow: inset 0 0 0 3px #282431,inset 0 0 0 4px #eba9529f,0 3px 9px #0a0814;
+  }
+}
+/* 背包与实算账本。变化项排最前，不隐藏负面效果。 */
+#game #screen .shop :is(.loadout,.v15-ledger), #game #screen .upgrade .v5-echo {
+  border: 1px solid #86715994; border-radius: 4px;
+  background: #161523bc; box-shadow: inset 0 2px 5px #100d1890;
+}
+#game #screen .shop .loadout {
+  grid-column: 1; display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows:auto auto auto;
+  padding:7px 12px 10px; gap: 7px;
+}
+#game #screen .shop .loadout .row {margin:0;display:flex;gap:10px;width:100%;align-items:center}
+#game #screen .shop .loadout .row b {display:block; color:var(--parchment)}
+#game #screen .shop .loadout .row span {color:var(--ink-quiet)}
+#game #screen .shop .loadout .row .next-recipe {color:var(--amber)}
+#game #screen .shop .loadout .light {margin-left:auto;min-height:30px; border:1px solid #aa835f}
+#game #screen .shop .v15-rack { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; align-items:center }
+#game #screen .shop.has-special .v15-rack {grid-template-columns:minmax(0,6fr) minmax(0,1fr)}
+#game #screen .shop .inventory { gap: 6px; grid-template-columns:repeat(6,minmax(0,1fr)); margin:0 }
+#game #screen .shop .v15-rack :is(.slot,.special-slot) {
+  position:relative; display:grid; place-items:center; align-content:center; justify-content:center;
+  height:clamp(42px,7vh,62px); min-height:0; min-width:0; width:100%; border-radius:4px;
+  padding:0; gap:0; background-color:#2c2a38; border:1px solid var(--grade,#82684b);
+  overflow:visible;
+}
+#game #screen .shop .v15-rack .empty { border:1px dashed #73685c; color:#7f7468; background:#22212e }
+#game #screen .shop .v15-rack .special-slot {background:#3c2933; border-color:#df867c}
+#game #screen .shop .v15-rack .sprite {width:clamp(34px,6.2vh,54px);height:auto;max-width:100%;object-fit:contain}
+#game #screen .shop .v15-rack .special-copy {display:block; position:absolute; inset:0; padding:0; pointer-events:none}
+#game #screen .shop .v15-rack .special-copy b {font-size:0;display:block}
+#game #screen .shop .v15-rack .special-status, #game #screen .shop .v15-rack .special-label span {display:none}
+#game #screen .shop .v15-rack .special-label {position:absolute;top:-3px;left:-3px;background:#743a45;color:#ffe6c9;font-size:10px;padding:1px 3px;border-radius:2px}
+#game #screen .shop .v15-rack :is(.special-copy em,.slot b) {position:absolute; right:2px; bottom:1px;color:#ffe8b9; font-size:12px; text-shadow:0 1px 2px #000,1px 0 2px #000}
+#game #screen .shop .loadout .bonds {gap:5px;margin:0;grid-template-columns: repeat(4,minmax(0,1fr))}
+#game #screen .shop .loadout .bond { background:#242231; color:#afa696; border-radius:2px; padding:4px 7px;font-size:12px;line-height:1.2;gap:2px }
+#game #screen .shop .loadout .bond.active {color:#f8cd89;background:#40352f}
+#game #screen .shop .loadout .bond .pips .lit {background:#ffc472}
+#game #screen .shop .v15-ledger {
+  grid-column: 2; display:flex; flex-direction:column; justify-content:center;
+  padding: 8px 14px; font-size:clamp(13px,1.1vw,15px); gap:5px; min-width:0;
+}
+.v15-ledger header, .v15-values > div {display:flex; align-items:center;gap:4px;white-space:nowrap}
+.v15-ledger header {justify-content:space-between;color:var(--parchment);line-height:1.25}
+.v15-ledger header small {font-size:.88em;color:var(--amber);overflow:hidden;text-overflow:ellipsis}
+.v15-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:6%;flex:1; align-content:space-evenly }
+.v15-values > div {min-width:0; padding: 2px 0; line-height:1.32; border-top:1px solid #c5a17429}
+.v15-values span { color:var(--ink-quiet);overflow:hidden;text-overflow:ellipsis; margin-right:auto }
+.v15-values b { color:var(--parchment);font-weight:700 }
+.v15-delta.up { color:#92e9b3 } .v15-delta.down { color:#ff9890 }
+#game #screen .shop footer {gap:9px}
+#game #screen .shop footer :is(.sub,.primary) { min-height:clamp(40px,6.3vh,56px); border-radius:4px; font-size:clamp(13px,1.32vw,17px) }
+#game #screen .shop footer .danger-forecast {background:#252331;color:#e9ca92;border-color:#987552}
+#game #screen .upgrade.v15-panel { width:min(100%,1010px); gap:clamp(14px,2.6vh,24px); padding:clamp(18px,3vh,28px) }
+#game #screen .upgrade .pick {padding:15px;min-height:clamp(225px,35vh,315px);gap:12px}
+#game #screen .upgrade .pick :is(.tag,strong) {color:var(--grade)}
+#game #screen .upgrade .pick small:last-child {color:var(--ink-quiet)}
+#game #screen .upgrade .pick:not(.v5-duo) .gem {
+  background-color:#171523; color:var(--grade); border:1px solid color-mix(in srgb, var(--grade) 30%, #191725); border-radius:4px;
+}
+#game #screen .upgrade .upgrade-actions .sub[data-action=rollUpgrade]:enabled {
+  background-color:#534235; border-color:#b99460; color:#ffeece;
+}
+#game #screen .upgrade .upgrade-actions .sub[data-action=rollUpgrade]:enabled .money { color:#ffda91 }
+#game #screen .upgrade .v5-echo {margin:0;gap:6px}
+#game #screen .upgrade .upgrade-count {color:var(--amber); background:#242232; border-color:#836749; border-radius:3px}
+#game #screen .upgrade .upgrade-info:not(.short) {color:var(--ink-quiet)}
+/* 横屏低视窗：保留购买/锁定/预览触点；改用点开卡面看长说明。 */
+@media (max-height:710px), (max-width:950px) {
+  #game:is([data-screen=shop],[data-screen=upgrade]) #screen {--pad:6px}
+  #game #screen .shop.v15-panel { --gap:9px; --card-gap:8px; padding:13px; border-image-width:12px }
+  #game #screen .shop .shophead {gap:6px;min-height:38px}
+  #game #screen .shop .shophead :is(.sub,.shop-book) {min-height:36px;padding:3px 8px;font-size:13px}
+  #game #screen .shop .shophead h2::after {display:none}
+  #game #screen .shop .shophead .wallet {gap:6px}
+  #game #screen .shop .shophead .money {padding:1px 3px}
+  #game #screen .shop .shophead small {letter-spacing:0}
+  #game #screen .shop .product {min-height:clamp(203px,37vh,250px);padding:4px 7px 9px}
+  #game #screen .shop .product .row .square {width:33px;height:33px;margin-right:-2px}
+  #game #screen .shop .product .sprite {width:clamp(40px,8vh,58px);margin-top:-6px}
+  #game #screen .shop .product p {font-size:12px;line-height:1.25}
+  #game #screen .shop .product .metrics {font-size:11px;gap:3px;margin:3px 0}
+  #game #screen .shop .product .buy {min-height:35px;font-size:13px}
+  #game #screen .shop .product .buy .money {font-size:14px}
+  #game #screen .shop .product .effects {gap:1px 4px; font-size:12px}
+  #game #screen .shop .loadout {padding:5px 8px;gap:5px;grid-template-rows:auto auto;align-content:center}
+  #game #screen .shop .loadout .bonds {display:none}
+  #game #screen .shop .loadout .row {font-size:13px}
+  #game #screen .shop .loadout .row span {font-size:12px}
+  #game #screen .shop .v15-ledger {padding:4px 9px;font-size:12px;gap:3px}
+  .v15-values > div {padding:1px 0}
+  #game #screen .shop footer :is(.sub,.primary) {padding-inline:10px; min-height:38px}
+  #game #screen .upgrade.v15-panel {padding:14px;gap:12px;--card-gap:9px}
+  #game #screen .upgrade .pick {padding:9px;gap:6px;min-height:clamp(160px,34vh,235px)}
+  #game #screen .upgrade .pick .gem {width:44px;height:44px}
+  #game #screen .upgrade .pick h3 {font-size:16px}
+  #game #screen .upgrade .pick strong {font-size:24px}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  #game:is([data-screen=shop],[data-screen=upgrade]) #screen {--pad:4px}
+  #game #screen :is(.shop,.upgrade).v15-panel { --gap:6px; --card-gap:7px; padding:8px 11px;gap:var(--gap);border-image-width:9px }
+  #game #screen .shop .shophead {min-height:32px;gap:6px;padding-right:38px}
+  #game #screen .shop .shophead :is(.sub,.shop-book) {min-height:32px; padding:3px 7px}
+  #game #screen .shop .shophead h2 {font-size:18px}
+  #game #screen .shop .shophead .wallet > .money {font-size:15px;padding-inline:2px}
+  #game #screen .shop .product {padding:2px 6px 8px;min-height:clamp(152px,42vh,212px);border-top-width:2px}
+  #game #screen .shop .cards [data-combo]::after {left:6px;bottom:-6px;line-height:1.2}
+  #game #screen .shop .product .row {min-height:0;padding:0}
+  #game #screen .shop .product .row .square {width:32px;height:30px;margin-right:-3px}
+  #game #screen .shop .product .tag {font-size:10px;letter-spacing:0}
+  #game #screen .shop .product .sprite {width:clamp(33px,10.5vh,49px);margin-top:-8px}
+  #game #screen .shop .product h3 {font-size:13px;margin:2px auto}
+  #game #screen .shop .product .effects, #game #screen .shop .product p {font-size:11px;line-height:1.2; margin:1px 0}
+  #game #screen .shop .product .metrics {font-size:10px;line-height:1.3;margin:2px 0}
+  #game #screen .shop .product .buy {min-height:32px;font-size:12px;gap:4px;padding:2px}
+  #game #screen .shop .product .buy .money {font-size:13px}
+  #game #screen .shop .loadout {padding:3px 7px 5px;gap:3px}
+  #game #screen .shop .v15-rack :is(.slot,.special-slot) {height:clamp(32px,9.8vh,46px)}
+  #game #screen .shop .v15-rack .sprite {width:clamp(30px,8.7vh,40px)}
+  #game #screen .shop .loadout .light {min-height:29px;padding:2px 8px}
+  #game #screen .shop .v15-ledger {padding:3px 8px;font-size:12px;gap:2px}
+  .v15-values > div {padding:0;gap:2px;line-height:1.23}
+  #game #screen .shop footer {gap:5px}
+  #game #screen .shop footer :is(.sub,.primary) {min-height:34px;padding:3px 8px}
+  #game #screen .upgrade .pick {padding:9px 5px;gap:4px;min-height:clamp(127px,36vh,196px)}
+  #game #screen .upgrade .pick .gem {width:34px;height:34px}
+  #game #screen .upgrade .pick h3 {font-size:14px}
+  #game #screen .upgrade .pick strong {font-size:21px}
+  #game #screen .upgrade .v5-echo {gap:3px}
+}
+@media (orientation:landscape) and (max-width:710px), (orientation:landscape) and (max-height:354px) {
+  #game #screen :is(.shop,.upgrade).v15-panel { --gap:4px; --card-gap:5px; padding:6px 8px; border-image-width:7px }
+  #game #screen .shop .shophead {min-height:30px;gap:3px}
+  #game #screen .shop .shophead :is(.sub,.shop-book) {min-height:30px; font-size:12px; padding:2px 5px}
+  #game #screen .shop .shophead h2 {font-size:15px}
+  #game #screen .shop .shophead > div:first-child {gap:4px}
+  #game #screen .shop .shophead .ground-salvage {font-size:10px}
+  #game #screen .shop .shophead .wallet {gap:2px}
+  #game #screen .shop .shophead .wallet > .money {font-size:13px}
+  #game #screen .shop .product {min-height:clamp(116px,43vh,146px);padding:2px 4px 7px}
+  #game #screen .shop .product .row .square {width:30px;height:28px}
+  #game #screen .shop .product .tag {font-size:9px; white-space:nowrap}
+  #game #screen .shop .product .sprite {width:32px;margin-top:-6px}
+  #game #screen .shop .product h3 {font-size:11px;margin:1px auto}
+  #game #screen .shop .product .metrics {display:none}
+  #game #screen .shop .product .effects, #game #screen .shop .product p {font-size:10px;line-height:1.12}
+  #game #screen .shop .product .buy {min-height:29px;font-size:11px;gap:3px}
+  #game #screen .shop .product .buy .money {font-size:12px}
+  #game #screen .shop .loadout {padding:2px 4px 3px;gap:1px}
+  #game #screen .shop .loadout .row {font-size:11px;gap:2px}
+  #game #screen .shop .loadout .light {min-height:26px; font-size:11px; padding:1px 4px}
+  #game #screen .shop .inventory, #game #screen .shop .v15-rack {gap:3px}
+  #game #screen .shop .v15-rack :is(.slot,.special-slot) {height:31px}
+  #game #screen .shop .v15-rack .sprite {width:27px}
+  #game #screen .shop .v15-rack :is(.special-label,.slot b,.special-copy em) {font-size:9px}
+  #game #screen .shop .v15-ledger {font-size:10px; padding:3px 5px}
+  .v15-values {column-gap:4%}
+  .v15-values > div:nth-child(n+7):not(:has(.v15-delta)) {display:none}
+  #game #screen .shop footer {gap:4px}
+  #game #screen .shop footer :is(.sub,.primary) {min-height:30px;padding:2px 5px; font-size:12px;gap:3px}
+  #game #screen .upgrade .pick {min-height:100px;gap:2px}
+  #game #screen .upgrade .pick h3 {font-size:12px}
+  #game #screen .upgrade .pick .gem {width:27px;height:27px}
+  #game #screen .upgrade .pick strong {font-size:17px}
+}
+@media (orientation:landscape) and (min-width:711px) and (max-height:394px) {
+  #game #screen .shop.v15-panel { padding-block:7px; --gap:5px }
+  #game #screen .shop .product .metrics {margin-block:1px}
+  #game #screen .shop .v15-ledger {font-size:11.5px}
+}
+@media (orientation:landscape) and (max-height:300px) {
+  #game:is([data-screen=shop],[data-screen=upgrade]) #screen {--pad:2px}
+  #game #screen .upgrade.v15-panel {--gap:3px}
+  #game #screen .upgrade .pick {gap:1px; padding-block:5px 2px}
+  #game #screen .upgrade .pick .gem {width:24px; height:24px}
+  #game #screen .upgrade .pick .tag {padding-top:2px}
+  #game #screen .shop .product p, #game #screen .shop .product .effects {display:none}
+  #game #screen .shop .product {min-height:108px}
+  #game #screen .shop .product .sprite {width:28px}
+  #game #screen .shop .product h3 {margin:0 auto 3px}
+}
+@media (orientation:portrait) and (max-width:740px) {
+  #game #screen :is(.shop,.upgrade).v15-panel {padding:10px; --gap:7px; --card-gap:8px}
+  #game #screen .shop.v15-panel {grid-template-columns:minmax(0,1fr)}
+  #game #screen .shop .v15-ledger {grid-column:1}
+  #game #screen :is(.shop,.upgrade) .cards {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  #game #screen .shop .shophead {flex-wrap:wrap; padding:0}
+  #game #screen .shop .shophead > div:first-child {width:100%;max-width:calc(100% - 32px)}
+  #game #screen .shop .shophead .wallet {margin-left:auto}
+  #game #screen .shop .product {min-height:178px;padding:3px 6px 9px}
+  #game #screen .shop .product .sprite {width:40px}
+  #game #screen .shop .product h3 {margin:1px auto}
+  #game #screen .shop .product .metrics {display:none}
+  #game #screen .shop .product .buy {min-height:34px}
+  #game #screen .shop footer {flex-wrap:wrap;justify-content:space-around;gap:4px}
+  #game #screen .shop footer :is(.sub,.primary) {min-height:36px;padding:2px 6px}
+  #game #screen .shop .v15-rack :is(.slot,.special-slot) {height:40px}
+  #game #screen .shop .v15-rack .sprite {width:32px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #game #screen :is(.shop,.upgrade) .cards ::before,
+  #game #screen :is(.shop,.upgrade) [data-gear].v5-match {animation:none}
+}
+
+
+/* 商品详情：名字和购买操作始终可见，购买预览在未装备配方之前。 */
+#game #modal .product-detail {
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;
+  width:min(100%,530px);max-height:100%;min-height:0;
+  padding:20px; overflow:hidden; text-align:left;
+}
+#game #modal .product-detail .offer-head {
+  display:flex;align-items:center;gap:14px;padding-right:46px;
+}
+#game #modal .product-detail .offer-head h2 {margin:0;font-size:clamp(19px,3.1vh,25px)}
+#game #modal .product-detail .offer-head .big {flex:none;width:64px;margin:0}
+#game #modal .product-detail .offer-head .tag {margin:3px 0 0}
+#game #modal .product-detail > .square {z-index:1}
+#game #modal .product-detail .offer-body {
+  min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#9c8461 #171624;
+}
+#game #modal .product-detail .offer-body:focus-visible {outline:1px solid #ffdf9a;outline-offset:-1px}
+#game #modal .product-detail .offer-body p {margin:3px 0 6px; line-height:1.45}
+#game #modal .product-detail .effects {justify-content:flex-start; font-size:16px;line-height:1.4}
+#game #modal .product-detail .v5-echo {justify-content:flex-start;margin-top:5px;background:#201f2b}
+#game #modal .product-detail :is(.evo-detail,.trade-strip) {background-color:#171624;border-radius:3px}
+#game #modal .product-detail .evo-detail[data-recipe=ready] {background-color:#19332e}
+#game #modal .product-detail .trade-strip {margin:7px 0 3px}
+#game #modal .product-detail .trade-sale {text-align:center;padding:5px 0}
+#game #modal .product-detail .other-recipes {margin-top:6px;border-top:1px solid #756046}
+#game #modal .product-detail summary {
+  cursor:pointer; padding:10px 3px;font-size:14px;font-weight:650;color:var(--amber);
+}
+#game #modal .product-detail summary:focus-visible {outline:2px solid #ffdf9a;outline-offset:-2px}
+#game #modal .product-detail > button.primary {
+  width:100%;margin:0; min-height:44px;
+}
+#game #modal .product-detail > button.primary:disabled {
+  background:#252432;color:#e9c7c1; border:1px solid #97726d;
+}
+@media (max-height:540px), (max-width:540px) {
+  #game #modal .product-detail {padding:11px 14px 14px;gap:6px;border-image-width:11px}
+  #game #modal .product-detail .offer-head {gap:9px}
+  #game #modal .product-detail .offer-head .big {width:43px}
+  #game #modal .product-detail .offer-head h2 {font-size:17px}
+  #game #modal .product-detail .offer-head .tag {font-size:11px}
+  #game #modal .product-detail .effects {font-size:13px}
+  #game #modal .product-detail > button.primary {min-height:36px}
+  #game #modal .product-detail summary {font-size:13px; padding:8px 2px}
+  #game #modal .product-detail .trade-strip {padding:4px 8px; line-height:1.4}
+}
+/* 竖屏的强化卡不再以长边的 34% 撑开两排。在小屏也可直接看余额和点刷新。 */
+@media (orientation:portrait) and (max-width:740px) {
+  #game #screen .upgrade.v15-panel {gap:8px;padding:12px 10px}
+  #game #screen .upgrade .pick {min-height:clamp(140px,23vh,210px);gap:4px;padding:12px 5px 6px}
+  #game #screen .upgrade .pick .gem {width:36px;height:36px}
+  #game #screen .upgrade .pick strong {font-size:21px}
+  #game #screen .upgrade .pick h3 {font-size:15px}
+  #game #screen .upgrade .centerhead h2 {font-size:22px}
+  #game #screen .upgrade .centerhead p {font-size:12px;margin:3px 0}
+  #game #screen .upgrade .upgrade-actions {gap:5px}
+  #game #screen .upgrade .upgrade-actions .sub {min-height:37px;font-size:13px; padding:3px 5px}
+}
+@media (orientation:portrait) and (max-height:650px) {
+  #game #screen .upgrade.v15-panel {gap:5px; padding-block:9px}
+  #game #screen .upgrade .centerhead h2 {font-size:19px}
+  #game #screen .upgrade .upgrade-count {margin-top:4px;font-size:12px;padding:3px 8px}
+  #game #screen .upgrade .pick {gap:2px;min-height:132px}
+  #game #screen .upgrade .pick .gem {width:31px;height:31px}
+  #game #screen .upgrade .pick small {font-size:11px}
+}
+
+/* v19 · 沿用预告的触点和预告列表，不再给矮横屏加一行 */
+#game #screen .shop footer .danger-forecast {
+  flex:1 1 0; min-width:0; justify-content:space-between; gap:8px;
+  padding:3px 10px; text-align:left; line-height:1.2;
+  container-type:inline-size;
+}
+#game .next-wave, #game .next-pair { display:flex; align-items:center }
+#game .next-wave { gap:9px; min-width:0; color:#fff1ce }
+#game .next-pair { flex:none; gap:2px }
+#game .next-pair [data-enemy] {display:flex}
+#game .next-pair .sprite {width:34px}
+#game .next-copy {display:grid;gap:2px;min-width:0}
+#game .next-advice {display:block;font-size:13px;color:#a9e3d3;font-weight:600}
+#game .next-map {display:block;font-size:14px;font-weight:800}
+#game .next-roster {display:inline;font-size:12px;color:#bfb7a8;font-weight:500;margin-left:10px}
+#game .next-schedule {display:grid;gap:1px;justify-items:end;padding-left:9px;border-left:1px solid #695546;font-size:12px}
+#game .next-schedule span {display:block}
+#game .next-schedule b + b {margin-left:9px}
+#game .next-schedule .imminent {color:#ff998c}
+#game .danger-list .next-wave {padding:9px;background:#201e2a;border-left:2px solid var(--amber);line-height:1.35}
+#game .danger-list .next-roster {display:block;margin:1px 0;font-size:13px}
+#game .danger-list .next-terrain {font-size:13px;color:#dbd4ca;border-bottom:1px solid #695546;padding:3px 0 9px;margin-bottom:4px}
+#game .danger-list > div {margin-block:10px;gap:8px;min-height:0}
+#game .danger-list > div p {margin:2px 0}
+@container (max-width:600px) {
+  #game .next-schedule b ~ b {display:none}
+}
+@container (max-width:430px) {
+  #game .next-wave .next-roster {display:none}
+}
+@container (max-width:335px) {
+  #game .next-pair .sprite {width:25px}
+  #game .next-wave {gap:5px}
+  #game .next-wave .next-map {font-size:12px}
+  #game .next-wave .next-advice, #game .next-schedule {font-size:11px}
+  #game .next-schedule {padding-left:5px}
+}
+@container (max-width:245px) {
+  #game .next-wave {gap:3px}
+  #game .next-pair .sprite {width:20px}
+  #game .next-schedule {font-size:10px;padding-left:3px}
+  #game .next-wave .next-map, #game .next-wave .next-advice {font-size:10px}
+}
+@container (max-width:195px) {
+  #game .next-schedule {display:none}
+  #game .next-wave .next-map, #game .next-wave .next-advice {overflow:hidden;text-overflow:ellipsis}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  #game #screen .shop footer .danger-forecast {padding:2px 5px;gap:4px;line-height:1.12}
+  #game .next-copy {gap:1px}
+  #game .next-pair .sprite {max-width:27px}
+  #game .next-map {font-size:12px}
+  #game .next-advice, #game .next-roster, #game .next-schedule {font-size:11px}
+  #game .danger-list > div {margin-block:5px;gap:5px;font-size:13px}
+}
+@media (orientation:portrait) and (max-width:740px) {
+  #game #screen .shop footer .danger-forecast {flex-basis:100%;order:-1}
+}
+@media (orientation:landscape) {
+  #game #screen .shop footer .sub:not(.danger-forecast) {flex:0 0 auto;min-width:54px}
+  #game #screen .shop footer .primary {flex:none;min-width:clamp(84px,19vw,240px)}
+}
+@media (orientation:landscape) and (max-width:540px) {
+  #game #screen .shop footer .primary {min-width:75px}
+}

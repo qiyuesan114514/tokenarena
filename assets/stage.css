@@ -1,0 +1,631 @@
+/* 悬于海面。灯光由边线与投影构成，雕花、边角和横饰均取自透明 PNG。 */
+:root {
+  --brass: #efc78e;
+  --stage-edge: #bfcab868;
+  --deep-glass: #102732cf;
+  --stage-shadow: 0 9px 20px #040f1945, inset 0 1px #fdedc318;
+}
+#game { background: #385b64; overflow: clip; }
+#game:is([data-screen=select],[data-screen=weapons]) #screen { overflow: clip; }
+/* 保留出发前的整张背景，直至实战帧已铺满，避免两个图层同时消失。 */
+#game:is([data-screen=fight],[data-screen=shop],[data-screen=pause],[data-screen=upgrade],[data-screen=chest],[data-screen=result]) #backdrop {
+  display: block;
+  opacity: 0;
+  transition: opacity .12s .27s, transform .52s;
+}
+#game #backdrop {
+  display: block;
+  background-color: #385b64;
+  transition: opacity .34s, transform .52s cubic-bezier(.2,.65,.27,1);
+}
+#game[data-screen=opening] #backdrop { opacity: 1; }
+#game[data-screen=opening] #screen { display: block; padding: 0; overflow: hidden; }
+/* 备战时不放大裁边，开战后随原底图一起淡出；封面始终走单独的群像 */
+#game:not([data-screen=opening],[data-screen=home]) #backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("art/prep-armory.webp") center / cover no-repeat;
+}
+@media (max-aspect-ratio: 3/2) {
+  #game:not([data-screen=opening],[data-screen=home]) #backdrop::before {
+    background-position: right center;
+  }
+}
+#game:is([data-screen=select],[data-screen=weapons]) #backdrop {
+  opacity: 1;
+}
+#game #screen { transition: background-color .21s; }
+#game:is([data-screen=select],[data-screen=weapons]) #screen {
+  background: #091e299c;
+}
+#game #arena, .battle-dissolve {
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+#game #arena { opacity: 1; transition: opacity .26s; }
+#game:is([data-screen=opening],[data-screen=home],[data-screen=select],[data-screen=weapons]) #arena {
+  opacity: 0;
+}
+#game:is([data-screen="pause"],[data-screen="upgrade"],[data-screen="shop"],[data-screen="chest"],[data-screen="result"]) #screen {
+  background: #09172457;
+  overflow-anchor: none;
+}
+.battle-dissolve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: holdFloor .29s ease-out both;
+}
+@keyframes holdFloor { from {opacity: .94} to {opacity: 0} }
+@keyframes boardIn {
+  from { opacity: .62; transform: translateY(6px) scale(.988); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes settleIn {
+  from { transform: translateY(3px); opacity: .66; }
+  to { transform: none; opacity: 1; }
+}
+#screen .pane, .dialog { animation: boardIn .21s cubic-bezier(.2,.7,.2,1) both; }
+#screen .hud { animation: settleIn .18s ease-out; }
+#screen[aria-busy=true] :is([data-action=next],[data-action=launch],[data-action=retry]) { cursor: progress; }
+#modal:has(~ #board-wait) [data-action=embark] { cursor: progress; }
+#board-wait {
+  position:absolute;z-index:70;bottom:calc(var(--sb) + 5px);left:50%;transform:translateX(-50%);
+  color:#fff0c9;background:#27242d;border:1px solid #bd9b60;border-radius:4px;
+  padding:.34em .85em;text-align:center;pointer-events:none;font-size:clamp(12px,2.8vw,14px);
+  box-shadow:0 2px 8px #0d1018;
+}
+#screen, #modal { color: #fffaea; }
+#game #modal { background: #081a24a8; }
+#game .dialog {
+  border: 1px solid #9dacab;
+  background-color: #193541;
+  box-shadow: inset 0 0 0 3px #1a3036, inset 0 0 0 4px #d2bb8752, 0 20px 64px #040c1899;
+}
+#game .dialog.guide > div > .sprite { width: 32px; }
+.metrics, .ground-salvage, .wallet, .effects {
+  font-variant-numeric: tabular-nums;
+}
+#game .primary, #game .buy:enabled, #game .sub, #game .light {
+  box-shadow: inset 0 1px #fff4c03d, 0 3px 0 #0610187a, 0 6px 12px #03111f33;
+}
+#game .primary { background-color: #ffcb86; color: #1d3334; border-color: #ffdfaa; }
+#game .primary .money { color: inherit; }
+#game .primary:enabled:active, #game .buy:enabled:active, #game .sub:enabled:active { box-shadow: inset 0 1px 3px #04151f66; }
+#game .primary:disabled { background-color: var(--line); color: var(--paper); border-color: var(--line); }
+#game .light, #game .sub { color: #edf3e9; border-color: #94aaa4ad; }
+#game .upgrade-actions .sub[data-action=rollUpgrade]:enabled { color: #162f31; }
+#game .upgrade-actions .sub[data-action=rollUpgrade]:enabled .icon { color: inherit; }
+#game .pick-summary b { color: var(--brass); }
+#game .dialog.weapon-detail .parameters {
+  margin-block: 10px;
+  padding: 8px;
+  background: #102834;
+  color: var(--aqua);
+  border-block: 1px solid #77b1ac66;
+}
+#game .product-detail .primary { width: 100%; margin-inline: 0; }
+#game .pane.end {
+  background: #142b36eb;
+  padding: clamp(10px, 2vw, 27px);
+  border-radius: 16px;
+  border: 1px solid var(--stage-edge);
+  box-shadow: var(--stage-shadow);
+}
+#game .end img { max-width: 100%; }
+#game #report-card[src] { animation: settleIn .2s ease-out; }
+#screen .step-head, #screen .shophead, #screen .upgrade .centerhead {
+  color: #fff5e1;
+  text-shadow: 0 2px 6px #04101e, 0 1px 16px #04101e;
+}
+#screen .step-head small, #screen .shophead small, #screen .centerhead > small { color: #bee9d6; }
+#screen .step-head, #screen .shophead { padding-left: 10px; }
+#screen .step-head h2, .shophead h2 { color: #fff1d2; }
+#screen .step-head h2::after, .shophead h2::after {
+  content: "";
+  display: inline-block;
+  width: clamp(74px, 9vw, 139px);
+  height: .88em;
+  margin-left: .35em;
+  vertical-align: middle;
+  background: url("art/v4_ui_divider.webp") center / contain no-repeat;
+}
+#game .pane.choose .wcard {
+  background-color: #183744ee;
+  border-color: #97b9b380;
+  box-shadow: var(--stage-shadow);
+}
+#game .pane.choose .wcard.exclusive { background-color: #462e32ef; border-color: #d09077ac; }
+#game .pane.choose .wcard[aria-pressed=true] {
+  border-color: #ffd490;
+  box-shadow: inset 0 0 0 1px #ffd490, 0 3px 11px #0a172b6b;
+}
+#game .pane.choose .wcard-top .sprite,
+#game .shop .product .sprite, .hero-feature .sprite, #game .portrait .hero-art, .dialog.weapon-detail .big {
+  filter: drop-shadow(0 4px 3px #0d101630);
+}
+#screen .armory .brief { text-shadow: 0 2px 3px #021b26; }
+#screen .armory .brief .v4-hero-skill { min-height: 34px; padding: 0 12px; white-space: nowrap; }
+#screen .armory .current-weapon { color: var(--paper); text-shadow: 0 1px 4px #031c20; }
+#screen .armory .starter-tab:not([aria-pressed=true]) { background: #142f3ae6; border-color: #79998e8a; }
+#screen .armory .starter-tab[aria-pressed=true] { background: #bfdfc9; }
+#screen .armory .starter-grid { padding: 2px 2px 9px; }
+#game[data-screen=select] .pane.choose:not(.armory) { max-width: 1140px; }
+#game[data-screen=select] .choose .hero {
+  border: 1px solid #96b4b5b8;
+  background: #193945eb;
+  color: #fff6df;
+  box-shadow: var(--stage-shadow);
+}
+#game[data-screen=select] .choose .hero h3 small { color: #aed1cf; font-weight: 500; }
+#game[data-screen=select] .choose .hero h3 { flex-direction:column; font-size:clamp(13px,1.65vw,19px); }
+#game[data-screen=select] .choose .hero[aria-pressed=true] {
+  color: #222f39;
+  background: #f7e6c7;
+  border-color: #fff0be;
+  box-shadow: inset 0 0 0 2px #c08248, 0 4px 14px #07142065;
+}
+#game[data-screen=select] .choose .hero[aria-pressed=true] h3 small { color: #644c3e; }
+#game[data-screen=select] .choose .hero .check { top: 6px; right: 6px; }
+#game[data-screen=select] .choose .hero[aria-pressed=true] .check { background: #97522c; }
+#game[data-screen=select] .choose .hero .signature { border-color: #d5bd8a; }
+#game[data-screen=select] .choose .pick-summary {
+  border-color: #b7c9b690;
+  padding: 12px 16px;
+  background: #142d39f5;
+  box-shadow: var(--stage-shadow);
+}
+#game .hero-feature {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  align-self: stretch;
+  text-align: center;
+}
+#game .hero-feature::before, #game .upgrade .pick::before, #game .shop .product.locked::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-image: url("art/v4_ui_frame.webp") 15% 14% / 32px 48px / 0 stretch;
+  pointer-events: none;
+}
+#game .hero-feature .hero-art {
+  height: auto;
+  width: min(95%, 38vh);
+  min-height: 0;
+  max-height: calc(100% - 70px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 13px 10px #09152285);
+  animation: settleIn .19s ease-out;
+}
+#game .hero-feature > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-shadow: 0 3px 9px #071724, 0 1px 3px #071724;
+}
+#game .hero-feature b { font: 900 clamp(20px, 2.3vw, 34px)/1.25 var(--display); }
+#game .hero-feature small { font-size: clamp(12px, 1.2vw, 15px); letter-spacing: .14em; color: var(--aqua); }
+@media (orientation: landscape) and (min-width: 760px) and (min-height: 345px) {
+  #game[data-screen=select] .pane.choose {
+    grid-template-columns: 30% minmax(0,1fr);
+    column-gap: clamp(14px, 2vw, 28px);
+  }
+  #game[data-screen=select] .choose > :is(header,footer) { grid-column: 1/-1; }
+  #game[data-screen=select] .hero-feature { display: flex; grid-column: 1; grid-row: 2/4; }
+  #game[data-screen=select] .choose .heroes, #game[data-screen=select] .pick-summary { grid-column: 2; }
+}
+/* 战斗后的几种弹窗共用原位幕布，卡片以颜色和数值双重提示品质。 */
+
+#game .shop .product, #game .upgrade .pick, #game .shop .loadout {
+  background: var(--deep-glass);
+  border: 1px solid #b3c6c983;
+  box-shadow: var(--stage-shadow);
+  position: relative;
+}
+#game .shop .product:not(.sold), #game .upgrade .pick {
+  border-top: 3px solid var(--grade);
+}
+#game .shop .product .square {
+  background: #233e47;
+  border: 1px solid #9ab6ac57;
+  z-index: 1;
+}
+#game .shop .product.locked { background-color: #343431f7; border-color: var(--brass); }
+#game .shop .product.locked .square {
+  background-color: var(--brass);
+  color: #232b2d;
+}
+#game .shop .product.sold { color: #d9dabb; background-color: #142f36a6; border-style: dashed; }
+#game .shop .product .inspect {
+  color: var(--paper);
+  position: static;
+  font: inherit;
+  border: none;
+  transform: none;
+  filter: none;
+}
+#game .shop .inspect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+#game .shop .product .buy { z-index: 1; }
+#game .shop .product .buy:enabled { background: #b6e1c6; border-color: #cff4d9; color: #102b31; }
+#game .shop .product .buy:disabled { color: #c5d1ca; background: #17232a; opacity: .88; }
+#game .shop .product .buy:disabled .money { color: #d9c7a6; }
+#game .shop .product .metrics { white-space: nowrap; }
+#game .shop .product .tag { text-align: left; }
+#game .shop .wallet { text-shadow: none; }
+#game .shop .wallet > .money, #game .upgrade .funds {
+  padding: 6px 10px;
+  color: var(--gold);
+  background: #0d222cda;
+  border-radius: 8px;
+}
+#game .shophead > div:first-child { display: flex; align-items: center; gap: 12px; }
+#game .shophead small { margin-bottom: 0; }
+#game .shop .ground-salvage, #game .upgrade .ground-salvage, #game .end .ground-salvage {
+  display: inline-block;
+  font-size: clamp(12px, 1.2vw, 15px);
+  font-weight: 600;
+  text-shadow: 0 1px 3px #00121c;
+  color: var(--paper);
+}
+#game .ground-salvage b { color: #ffdb9a; }
+#game .ground-salvage b:last-of-type { color: #ffb5a6; }
+#game .upgrade .centerhead { line-height: 1.3; }
+#game .upgrade .centerhead p, #game .upgrade-info { color: #f2f4ea; text-shadow: 0 1px 4px #021924; }
+#game .upgrade .pick::before { border-image-width: 32px 42px; opacity: .86; }
+#game .upgrade .pick .gem {
+  color: var(--grade);
+  background: url("art/v4_ui_corner.webp") top left / 42% auto no-repeat #ffffff0c;
+}
+#game .upgrade .pick .gem .icon { font-size: 32px; }
+#game .upgrade .pick strong { color: var(--grade); }
+#game .upgrade .pick small:last-child { color: #d3e1dc; }
+#game .upgrade .upgrade-count { background: #122b35e8; }
+#game .upgrade .wallet { margin-right: 0; }
+#game .shop .loadout .slot:not(.empty), #game .shop .bond { background-color: #0b212bcf; }
+#game .shop .bond.active { background-color: #194d47f0; }
+#game .shop .shophead { min-height: 48px; }
+#game .shop .product { min-height: 300px; }
+#game .shop .product .ex-note { margin-bottom: 0; }
+#game .shop .product .metrics { margin-block: 5px; }
+#game .shop .loadout .light { min-height: 38px; }
+#game .shop footer [data-action=stats] { margin-right: auto; }
+#game .shop footer .primary { min-width: min(30vw, 240px); }
+#game .shop .product.locked::before { opacity: .72; border-image-width: 16px 23px; }
+@media (hover: hover) {
+  #game .shop .inspect:hover { text-decoration: underline; text-underline-offset: .18em; }
+  #game .upgrade .pick:hover, #game[data-screen=select] .hero[aria-pressed=false]:hover {
+    border-color: var(--brass);
+    background-color: #284653;
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 1100px) {
+  #screen .shophead h2::after, #screen .armory .step-head h2::after { display: none; }
+  #game .shophead > div:first-child { gap: 7px; }
+  #game .shop .product { min-height: 278px; }
+}
+@media (max-width: 900px), (max-height: 705px) {
+  #game .shop .shophead { min-height: 38px; }
+  #game .shophead > div:first-child small, #game .shophead h2::after { display: none; }
+  #game .shop .shophead { padding-left: 0; gap: 6px; }
+  #game .shop .product { min-height: 235px; }
+  #game .shop .product .sprite { width: 50px; }
+  #game .shop .product p, #game .shop .product .effects, #game .shop .product .metrics { font-size: 12px; }
+  #game .shop .product .effects { line-height: 1.28; }
+  #game .shop .product .ex-note { display: none; }
+}
+@media (max-width: 720px) {
+  #game .shop .product { min-height: 208px; }
+  #game .shop .product .sprite { width: 45px; }
+  #game .shop .product p, #game .shop .product .effects, #game .shop .product .metrics { font-size: 11px; }
+  #game .shop .product .metrics { margin-block: 3px; }
+  #game .shop .wallet > .money { padding: 5px; }
+  #game .shop footer button { min-width: 0; padding-inline: 6px; }
+  #game .shop footer button:is(.primary,.sub) { min-width: 0; font-size: 13px; }
+  #game .pane.armory .brief span { display: none; }
+  #screen .step-head, #screen .armory .step-head .brief { gap: 6px; }
+  #screen .armory .step-head > div { gap: 6px; }
+}
+@media (orientation: portrait) {
+  #game .shophead > div:first-child { flex-direction: column; align-items: start; gap: 2px; }
+  #game .shop .shophead { padding-right: 0; }
+  #game .shop .shophead .wallet { margin-right: 0; }
+  #game .shop .shophead h2 { padding-right: 55px; }
+  #game .shop .shophead { align-items: end; }
+  #game .upgrade .centerhead > small { display: none; }
+  #game .upgrade { gap: 12px; }
+  #game .upgrade .pick { min-height: 164px; padding: 9px; gap: 5px; }
+  #game .upgrade .pick::before { border-image-width: 14px 21px; }
+  #game .upgrade .pick .gem { width: 40px; height: 40px; }
+  #game .upgrade .pick .gem .icon { font-size: 21px; }
+  #game .upgrade .pick h3 { font-size: 16px; }
+  #game .upgrade .pick strong { font-size: 23px; }
+}
+@media (max-width: 520px) {
+  #screen .armory .step-head .brief > :not(button) { display: none; }
+  #screen .armory .step-head .brief { padding-left: 0; border-left: none; }
+  #screen .step-head > div { gap: 8px; }
+  #screen .step-head small { font-size: 14px; padding-right: 8px; }
+  #screen .step-head { padding-left: 0; padding-right: 80px; }
+  #screen .step-head h2 { font-size: 18px; }
+  #screen .armory .brief .v4-hero-skill { padding: 0 6px; font-size: 11px; }
+  #game .shop .ground-salvage { font-size: 10px; }
+  #game .shop .shophead .wallet { gap: 3px; }
+}
+#game .shop .v4-workshop[data-event] { color: var(--gold); border-color: var(--gold); }
+/* 横屏：面板高度按安全区可用空间控制，详细说明可点卡面查看。 */
+@media (orientation: landscape) and (max-height: 540px) {
+  #game[data-screen=select] .choose .pick-summary { padding: 5px 8px; }
+  #game[data-screen=select] .hero-feature .hero-art { width: min(94%, 33vh); max-height: calc(100% - 48px); }
+  #game[data-screen=select] .hero-feature > div { gap: 1px; }
+  #game[data-screen=select] .hero-feature b { font-size: 16px; }
+  #game[data-screen=select] .hero-feature small { font-size: 11px; }
+  #game .hero-feature::before, #game .upgrade .pick::before { border-image-width: 15px 22px; }
+  #game[data-screen=select] .choose .hero h3 { font-size: clamp(11px,1.62vw,15px); }
+  #game[data-screen=select] .choose .hero[data-hero=claude] h3 { font-size:clamp(10px,1.18vw,14px); word-break:keep-all; }
+  #game[data-screen=select] .choose .heroes .hero[data-hero=claude] .portrait { width:min(11vh,4.6vw,52px); }
+  #game[data-screen=select] .choose .heroes .hero .portrait { width: min(13vh,6vw,58px); }
+  #game[data-screen=select] .choose .hero .check { width: 14px; height: 14px; font-size: 9px; top: 3px; right: 3px; }
+  #game[data-screen=select] .choose .hero .profile { padding-right: 2px; }
+  #game[data-screen=select] .choose .hero h3 small { padding: 0; font-size: 10px; }
+  #game[data-screen=select] .choose .heroes { gap: clamp(5px, 1vw, 10px); }
+  #game .upgrade .pick .gem .icon { font-size: 20px; }
+  #screen .step-head h2::after { display: none; }
+  #screen .armory .brief .v4-hero-skill { padding-inline: 6px; font-size: 12px; min-height: 31px; }
+  #game .upgrade .funds { padding: 6px; }
+  #game .upgrade .centerhead p { font-size: 12px; }
+  #game .upgrade .ground-salvage { display: inline; font-size: 11px; }
+  #game .upgrade .centerhead h2 { text-shadow: 0 2px 6px #021924; }
+  #game .upgrade .upgrade-actions { gap: 10px; }
+  #game .upgrade .upgrade-actions .sub { gap: 6px; }
+  #game .shop .shophead { min-height: 34px; padding-right: 44px; }
+  #game .shop .shophead .wallet { margin: 0; gap: 7px; }
+  #game .shop .shophead .wallet > .money { font-size: 15px; padding: 4px; }
+  #game .shop .product { padding: 3px 6px 6px; min-height: clamp(175px, calc((100vh - var(--sb) - var(--st)) * .48), 220px); }
+  #game .shop .product .sprite { width: clamp(30px, 10.7vh, 54px); margin-top: -9px; }
+  #game .shop .product .metrics { margin-block: 1px 3px; gap: 3px; }
+  #game .shop .product .metrics .icon { margin-left: 0; font-size: 10px; }
+  #game .shop .product .effects, #game .shop .product p, #game .shop .product .metrics {
+    font-size: clamp(10px, 1.45vw, 12px);
+    line-height: 1.25;
+  }
+  #game .shop .product h3 { margin: 2px 0; line-height: 1.2; }
+  #game .shop .product .buy { padding: 3px 4px; min-height: 31px; font-size: 12px; gap: 4px; }
+  #game .shop .product .buy .money { font-size: 13px; gap: 2px; }
+  #game .shop .loadout .light { min-height: 32px; }
+  #game .shop .ground-salvage { font-size: clamp(10px, 1.5vw, 12px); }
+  #game .shop .product .square { min-width: 30px; margin-top: 0; margin-right: -2px; height: 30px; }
+  #game .shop .product .ex-note { display: none; }
+  #game .shop .product .buy { margin-bottom: 0; }
+  #game .shop .product .effects { margin: 2px 0 4px; }
+  #game .shop .product.sold { font-size: 13px; }
+  #game .shop .product .tag { font-size: 10px; }
+  #game .shop .product p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #game .shop .product .inspect { font-size: 12px; }
+  #game .shop .product .metrics { font-size: 10px; }
+  #game .shop .product .effects { gap: 2px 4px; }
+  #game .shop .shophead h2 { font-size: 18px; }
+  #game .shop .shophead > div:first-child { gap: 7px; }
+  #game .shop .shophead .wallet > .sub { gap: 3px; padding-inline: 8px; }
+  #game .dialog.weapon-detail .parameters { margin-block: 4px; padding: 5px; }
+  #game .pane.end { padding: 7px; }
+  #game .dialog.guide > div > .sprite { width: 24px; }
+}
+@media (orientation: landscape) and (max-height: 345px) {
+  #game[data-screen=shop] #screen { padding-block: calc(4px + var(--st)) calc(4px + var(--sb)); }
+  #game .shop .product { padding-block: 1px 5px; min-height: 158px; }
+  #game .shop .product .sprite { margin-top: -8px; width: 32px; }
+  #game .shop .product .buy { min-height: 30px; }
+  #game .shop .product .effects { margin-block: 0 1px; row-gap: 0; line-height: 1.1; }
+  #game .shop .product .row { min-height: 26px; }
+  #game .shop .product .square { width: 30px; min-width: 30px; height: 28px; }
+  #game .shop .product .metrics { font-size: 10px; gap: 2px; }
+  #game .shop .loadout { padding-block: 3px; }
+  #game .shop .shophead, #game .shop footer button:is(.primary,.sub) { min-height: 32px; }
+  #game .shop .cards { gap: 5px; }
+  #game .shop { gap: 4px; }
+  #game .upgrade .upgrade-actions .sub { padding-inline: 8px; }
+  #game .upgrade .centerhead p { margin-top: 2px; }
+  #game .upgrade .pick { gap: 2px; padding: 5px; }
+  #game .upgrade .pick .gem { width: 30px; height: 30px; }
+  #game .upgrade .pick small { font-size: 10px; }
+  #game .upgrade .upgrade-actions .sub { min-height: 32px; }
+}
+@media (orientation: landscape) and (max-width: 620px) {
+  #game .shop .shophead .wallet .sub > .icon { display: none; }
+  #game .shop .shophead .wallet > .money { font-size: 13px; }
+  #game .shop .shophead .wallet > .sub { font-size: 12px; padding-inline: 5px; }
+  #game .shop .shophead > div:first-child { gap: 4px; }
+  #game .shop .shophead > div:first-child .ground-salvage { font-size: 10px; }
+  #game .shop .product .tag { letter-spacing: 0; }
+  #game .shop .product .metrics { gap: 2px; }
+  #game .shop .product .buy { font-size: 11px; }
+  #game .shop .product .buy .money { font-size: 12px; }
+  #game .shop .product .effects { font-size: 10px; }
+  #game .shop .product .row { padding-right: 0; }
+  #game .shop .product .inspect { font-size: 11px; }
+  #game .shop .loadout .light { font-size: 11px; padding-inline: 5px; }
+  #game .shop .loadout .light .icon { display: none; }
+  #game .upgrade .pick h3 { font-size: 13px; }
+  #game .upgrade .pick strong { font-size: 18px; }
+  #game .shop .product .metrics .icon { font-size: 9px; }
+  #game .shop .product .row .square { margin-right: -4px; }
+}
+@media (orientation: landscape) and (max-height: 295px) {
+  #game .shop .product { min-height: 148px; }
+  #game .shop .product .sprite { width: 27px; }
+  #game .shop .product .metrics { display: none; }
+  #game .shop .shophead h2 { font-size: 15px; }
+  #game .shop .product .buy { min-height: 28px; }
+  #game .shop .product .row .square { height: 25px; }
+  #game .shop .loadout .slot { height: 30px; }
+  #game .shop .loadout .light, #game .shop .shophead .sub { min-height: 30px; }
+  #game .shop .loadout { padding-block: 1px; }
+  #game .shop .shophead, #game .shop footer button:is(.primary,.sub) { min-height: 30px; }
+}
+
+/* 选完武器再定危险等级；沿用既有面板和战场内的贴图，不额外请求大图。 */
+#game .danger-pick { width: min(768px,100%); padding: clamp(14px,3vw,28px); display:grid; grid-template-columns:minmax(0,1fr); gap: 16px; }
+.danger-pick header span { color: #c9dcd3; font-weight: 600; font-size: 15px; }
+.danger-pick h2 { color: #ffdfae; }
+.danger-levels { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px; }
+.danger-levels button {
+  color: #d5e8e3; background: #102832; border: 1px solid #54737c; border-radius: 8px;
+  padding: 10px 0; font-size: 13px; min-height: 44px;
+}
+.danger-levels button b { display: block; font-size: 28px; font-weight: 900; line-height: 1.15; margin-bottom: 4px; }
+.danger-levels button[aria-pressed=true] { background: #ffd398; color: #182d35; border-color: #fff1ce; font-weight: 800; }
+#danger-text { display: flex; align-items: center; gap: 16px; padding: 14px; color: #ddeeea;
+  background-color: #112b36; border-radius: 8px; font-size: 15px; line-height: 1.65; }
+#danger-text b { font-size: 17px; color: #ffd398; }
+#danger-text .threat-note { color:#aee8d5; font-weight:650; }
+#danger-text .threat-art { flex:none; }
+#danger-text .sprite { width: clamp(60px,10vw,96px); }
+#danger-text { font-variant-numeric: tabular-nums; }
+.danger-list .square { z-index:1; }
+#game .danger-list { display:flex; flex-direction:column; max-height:100%; min-height:0; }
+#game .danger-list > div { overflow:auto; overscroll-behavior:contain; padding-block:4px; }
+#game .danger-list h2 { padding-right:38px; }
+#game .danger-list > button.sub { flex:none; }
+@media (max-width:620px) and (orientation:portrait) {
+  .danger-levels { grid-template-columns:repeat(5,minmax(0,1fr)); }
+}
+.danger-pick footer .primary { min-width: 47%; }
+#game .shop footer .danger-forecast {
+  min-width: 0; padding-inline: 10px; border-color: #be9d6e; font-size: 13px;
+  gap: 10px; color: #ffe1ac; background: #122b33; margin-left: 0;
+}
+.danger-forecast b { font-variant-numeric: tabular-nums; }
+.danger-forecast .imminent { color: #ff9785; }
+.danger-list > div { display: grid; gap: 6px; margin-top: 18px; color: #ffdaa5; }
+.hud-stats #boss { display: flex; gap: 10px; }
+.hud-stats #boss > div { flex: 1 1 0; white-space: nowrap; }
+.hud-stats #boss > div:nth-child(2) i { background: #ffbc65; }
+@media (max-width: 1030px) {
+  #game .shop footer .danger-forecast { gap: 6px; }
+  .danger-forecast b ~ b { display: none; }
+}
+@media (max-width: 700px), (max-height: 460px) {
+  #game .danger-pick { gap: 9px; padding: 14px; }
+  .danger-pick h2 { font-size: 20px; }
+  .danger-levels { gap: 5px; }
+  .danger-levels button { padding: 5px 0; font-size: 12px; }
+  .danger-levels button b { font-size: 20px; margin-bottom: 1px; }
+  .danger-pick header span { font-size: 12px; }
+  #danger-text { gap: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.5; }
+  #danger-text b { font-size: 14px; }
+  #game .danger-pick footer button { font-size: 14px; min-height: 40px; }
+  #game .shop footer .danger-forecast { padding-inline: 7px; font-size: 12px; }
+}
+@media (max-width: 620px) {
+  .danger-forecast span { display: none; }
+  #game .shop footer .danger-forecast { font-size: 11px; padding-inline: 4px; }
+}
+@media (max-width: 500px) {
+  #game .shop footer { gap: 4px; flex-wrap: wrap; }
+  #game .shop footer button:is(.primary,.sub) { gap: 3px; padding-inline: 5px; font-size: 12px; }
+  #game .shop footer button:is(.primary,.sub) .icon { display:none; }
+  #game .danger-pick { padding: 12px; }
+  #danger-text .threat-art { display: none; }
+  .danger-pick h2 { font-size: 17px; }
+}
+@media (orientation: landscape) and (max-height: 345px) {
+  #game #modal:has(.danger-pick) { padding-block: calc(4px + var(--st)) calc(4px + var(--sb)); }
+  #game .danger-pick { gap: 6px; padding: 10px 12px; }
+  #danger-text { line-height: 1.39; padding-block: 5px; font-size: 12px; }
+  .danger-levels button { padding-block: 3px; }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  #game #modal:has(.danger-pick), #game #modal:has(.danger-list) {
+    padding:calc(4px + var(--st)) calc(6px + var(--sr)) calc(4px + var(--sb)) calc(6px + var(--sl));
+  }
+  .danger-levels { gap:4px; }
+  #game .danger-pick { gap:7px; padding:10px; }
+  #game .danger-list { padding:12px 16px; gap:4px; width:min(620px,100%); }
+  #game .danger-list h2 { font-size:18px; }
+  #game .danger-list > div { margin-top:0; grid-template-columns:repeat(2,minmax(0,1fr)); font-size:13px; }
+  #game .danger-list > div b:last-child { grid-column:1/-1; }
+  #game .danger-list p { font-size:12px; line-height:1.3; margin:0; }
+  #game .danger-list > button.sub { min-height:34px; margin-top:0; }
+  #game .danger-list > button.square { top:5px; right:6px; width:34px; height:34px; }
+}
+@media (max-height:300px) and (orientation:landscape) {
+  #game .danger-list > div { gap:2px 6px; line-height:1.25; padding-block:2px; }
+  #game .danger-pick { gap:4px; padding:6px 8px; }
+  #game .danger-pick footer button { min-height:36px; }
+  .danger-levels { gap:3px; }
+  #danger-text { padding-block:4px; line-height:1.35; }
+}
+@media (max-width:410px) and (orientation:landscape) {
+  .danger-levels button span { display:none; }
+}
+/* 每页八人，共用原有横屏四列、窄竖屏两列的选人布局。 */
+#game[data-screen=select] .choose .hero[hidden] { display:none; }
+#game[data-screen=select] .step-head { justify-content:space-between; gap:8px; }
+.roster-pages {
+  display:flex; align-items:center; gap:3px; padding:3px;
+  background:#182628; border:1px solid #648484; border-radius:10px;
+}
+#game .roster-pages button {
+  min-width:clamp(60px,7vw,82px); min-height:32px; padding:4px 10px;
+  font:700 clamp(13px,1.35vw,16px)/1.15 "Segoe UI",sans-serif;
+  border:0; border-radius:7px; background:transparent; box-shadow:none; color:var(--aqua);
+}
+#game .roster-pages button[aria-pressed=true] { color:#30251b; background:#efce99; }
+#game .roster-pages button:focus-visible { outline:2px solid var(--aqua); outline-offset:2px; }
+@media (max-width:700px) {
+  #game[data-screen=select] .choose .step-head { padding-right:100px; flex-wrap:nowrap; }
+  #game[data-screen=select] .choose .step-head h2::after { display:none; }
+  #game[data-screen=select] .choose .step-head > div { gap:6px; }
+  #game .roster-pages button { min-width:48px; padding-inline:6px; }
+}
+@media (max-width:360px) {
+  #game[data-screen=select] .choose .step-head small { display:none; }
+}
+@media (orientation:portrait) and (max-height:710px) {
+  #game[data-screen=select] .choose .hero { flex-direction:row; gap:5px; min-height:62px; }
+  #game[data-screen=select] .choose .heroes .hero .portrait { width:min(7.7vh, 13vw); }
+  #game[data-screen=select] .choose .hero .profile { flex:1; width:auto; padding:0; }
+  #game[data-screen=select] .choose .hero h3 { font-size:12px; }
+  #game[data-screen=select] .choose .hero[data-hero=claude] h3 { font-size:10px; }
+  #game[data-screen=select] .choose .hero .check { width:13px; height:13px; top:2px; right:2px; }
+}
+@media (orientation:landscape) and (max-height:300px) {
+  #game[data-screen=select] .choose .hero { min-height:40px; padding:2px; }
+  #game[data-screen=select] .choose .heroes { gap:3px; padding:1px; }
+  #game[data-screen=select] .choose .pick-summary { padding:3px 6px; gap:1px; }
+  #game[data-screen=select] .choose footer :is(.sub,.primary) { min-height:35px; }
+  #game[data-screen=select] .choose .step-head { padding-right:80px; }
+  #game .roster-pages button { min-height:26px; }
+}
+/* 原生下拉保留系统的触摸选项和键盘导航；只影响第一波，重开默认回到随机。 */
+#game .danger-pick footer { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; }
+#game #opening-map {
+  min-width:0; width:100%; height:100%; min-height:36px; padding:0 12px;
+  border:1px solid #648484; border-radius:8px; color:#d5e8e3; background:#102832;
+  font:inherit; font-size:15px; font-weight:700; text-overflow:ellipsis; color-scheme:dark;
+}
+#game #opening-map:focus-visible { outline:2px solid #ffd398; outline-offset:2px; }
+@media (max-width: 640px), (max-height: 420px) {
+  #game .danger-pick footer { gap:6px; }
+  #game .danger-pick footer button { padding-inline:9px; }
+  #game #opening-map { padding-inline:5px; font-size:13px; }
+}
+@media (max-width:410px) {
+  #game .danger-pick footer button .icon { display:none; }
+  #game .danger-pick footer button { padding-inline:6px; font-size:12px; }
+}

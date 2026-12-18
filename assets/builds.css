@@ -1,0 +1,226 @@
+/* 改造台与回路手册。图标由 assets/art 中的同名透明 PNG 提供。 */
+.v4-report, .v4-skills, .v4-sig, .v4-forge { color: var(--paper); }
+.v4-skills h2 { padding-right: 30px; }
+.v4-sig { margin: 12px 0; display: grid; gap: 6px; }
+.v4-sig > div, .v4-mod, .v4-deal {
+  display: flex; align-items: center; padding: 9px 10px; gap: 9px;
+  border-radius: 8px; background: var(--ink); font-size: 13px; color: var(--copy); text-align: left;
+}
+.v4-sig > div { display: grid; grid-template-columns: auto 1fr; }
+.v4-sig b, .v4-recipe b { display: block; color: var(--gold); margin-bottom: 3px; }
+.v4-sig .unlocked b { color: var(--aqua); }
+.v4-sig .sprite { width: 38px; height: 38px; }
+.v4-report h3 .sprite, .v4-forge header .sprite, .v4-event .sprite, .v4-mod .sprite, .v4-workshop .sprite, .v4-cards .sprite {
+  width: 1.55em; height: 1.55em; vertical-align: middle; margin-right: .25em;
+}
+.v4-mod, .v4-deal { margin: 6px 0; }
+.v4-deal { flex-wrap: wrap; justify-content: space-between; }
+.v4-mod b { flex-shrink: 0; color: var(--aqua); }
+.v4-recipe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.v4-recipe > div {
+  font-size: 13px; color: var(--muted); padding: 8px 12px; background: var(--ink);
+  border-radius: 8px; border: 1px solid transparent;
+}
+.v4-recipe > div.live { border-color: var(--aqua); color: var(--paper); }
+.v4-recipe b { color: var(--muted); }
+.v4-recipe .live b { color: var(--aqua); }
+.shop .v4-workshop { gap: .25em; color: var(--aqua); }
+.shop .v4-workshop[data-event] { color: var(--gold); border-color: var(--gold); }
+.dialog.v4-forge { width: min(680px,100%); padding: 22px 24px; }
+.v4-forge header, .v4-event > div:first-child, .v4-quote { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.v4-forge header { padding-right: 42px; }
+.v4-forge header .money { margin-left: auto; }
+.v4-forge header h2 { margin-right: .5em; }
+.v4-forge p, .dialog.v4-forge p { margin: 6px 0; line-height: 1.45; font-size: 13px; color: var(--muted); }
+.v4-event { margin: 12px 0; padding: 11px 14px; background: var(--ink); border-radius: 10px; }
+.v4-event > div:first-child b { color: var(--gold); }
+.v4-choices, .v4-cards { display: grid; gap: 7px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.v4-cards { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 12px; }
+.v4-cards button, .v4-choices button, .v4-slots button {
+  min-width: 0; min-height: 44px; background: var(--deck); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px; font-size: 15px; color: var(--paper);
+}
+.v4-choices .sprite { width: 1.3em; height: 1.3em; }
+.v4-choices .effects, .v4-deal .effects { font-size: 13px; font-weight: 600; gap: 3px 8px; }
+.v4-forge button.risk, .v4-mod.risk { border-color: #c67f6f; color: var(--rose); }
+.v4-forge .risk b, .v4-mod.risk b { color: var(--rose); }
+.v4-quote { justify-content: space-between; color: var(--copy); font-size: 14px; margin: 8px 0; }
+.v4-quote b { color: var(--paper); font-size: 16px; }
+.v4-slots { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 5px; margin-top: 12px; }
+.v4-slots button { padding: 5px 2px; }
+.v4-slots button .sprite { width: 38px; }
+.v4-slots button span { font-size: 12px; display: block; white-space: nowrap; }
+.v4-slots button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: var(--ink); }
+.v4-cards button { display: flex; flex-direction: column; gap: 6px; text-align: left; align-items: start; padding: 12px; }
+.v4-cards b { color: var(--aqua); }
+.v4-cards button span { font-weight: 500; color: var(--copy); font-size: 14px; }
+.v4-cards button strong { color: var(--gold); margin-top: auto; font-size: 13px; }
+.v4-skills > .effects { margin-top: 14px; }
+@media(max-width: 720px), (max-height: 540px) {
+  .shop .v4-workshop .sprite { display: none; }
+  .dialog.v4-forge { padding: 12px 14px; }
+  .dialog.v4-forge h2 { font-size: 20px; }
+  .dialog.v4-forge header { font-size: 14px; min-height: 35px; }
+  .dialog.v4-forge > .square { right: 9px; top: 8px; }
+  .v4-slots button { min-height: 43px; padding-block: 3px; }
+  .v4-slots button .sprite { width: 26px; }
+  .v4-slots button span { font-size: 11px; }
+  .v4-slots, .v4-cards, .v4-choices { gap: 4px; }
+  .v4-cards button, .v4-choices button { padding: 7px; gap: 4px; font-size: 13px; }
+  .v4-event { margin: 7px 0; padding: 9px; }
+  .v4-cards button span, .v4-choices .effects, .dialog.v4-forge p { font-size: 12px; }
+  .v4-quote { font-size: 12px; gap: 4px; margin: 5px 0; }
+  .v4-quote b { font-size: 14px; }
+  .v4-sig .sprite { width: 32px; height: 32px; }
+}
+@media(max-width: 430px) {
+  .v4-recipe, .v4-cards, .v4-choices { grid-template-columns: 1fr; }
+  .v4-cards button { display: grid; grid-template-columns: 1fr auto; }
+  .v4-cards button span { grid-row: 2; }
+  .v4-cards button strong { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .v4-forge header h2 { margin: 0; }
+  .v4-forge header .sprite { display: none; }
+  .v4-slots { grid-template-columns: repeat(3, 1fr); }
+}
+/* 小横屏把奇遇和改造并排。 */
+.v4-forge-parts { min-width: 0; }
+.v4-forge-help { margin: 2px 0; font-size: 13px; }
+.v4-forge-help summary { color: var(--aqua); cursor: pointer; padding: 5px 0; }
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 465px) {
+  #game .dialog.v4-forge { width: min(825px,100%); padding: 9px 11px; }
+  #game .dialog.v4-forge > .sub { margin-top: 5px; min-height: 36px; }
+  .v4-forge:has(.v4-event) { display: grid; grid-template-columns: minmax(138px,30%) 1fr; column-gap: 8px; }
+  .v4-forge header, .v4-forge .v4-forge-help, .v4-forge > .sub { grid-column: 1 / -1; }
+  .v4-forge .v4-event { grid-column: 1; padding: 8px; margin: 6px 0; align-self: start; }
+  .v4-forge .v4-event > div:first-child { font-size: 13px; gap: 4px; line-height: 1.3; }
+  .v4-event > div:first-child small { flex-basis: 100%; font-size: 11px; }
+  .v4-choices { grid-template-columns: 1fr; }
+  .v4-slots { margin-top: 6px; }
+  .v4-cards { margin-bottom: 6px; }
+  .v4-choices button { padding: 4px; }
+  .v4-choices .effects { gap: 0 4px; }
+  .v4-mod { padding: 4px 6px; margin: 5px 0; gap: 4px; font-size: 12px; }
+  .v4-cards button b .sprite { width: 1.35em; height: 1.35em; }
+  .v4-forge .v4-event .sprite { height: 1.25em; width: 1.25em; }
+}
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 640px) {
+  #game .dialog.v4-forge { padding: 8px; }
+  .v4-forge:has(.v4-event) { column-gap: 5px; }
+  .v4-cards button { padding: 5px; }
+  .v4-cards button b .sprite { display: none; }
+  .v4-cards button b { font-size: 12px; }
+  .v4-slots button span { white-space: normal; }
+}
+/* 接线沿用改造台的武器格，二级面板不参与奇遇双栏。 */
+#game .v4-forge .v5-plug { min-height: 36px; padding: 4px 14px; color: var(--aqua); font-size: 14px; }
+#game .v4-forge.v5-wire { display: block; width: min(600px,100%); }
+.v5-wire h2 { margin-right: 38px; }
+.v5-conditions, .v5-wire-actions {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px;
+}
+.v5-conditions button {
+  color: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  font-size: 14px; min-height: 46px; background: var(--deck);
+}
+.v5-conditions button[aria-pressed=true] { background: var(--ink); color: var(--gold); border-color: currentColor; }
+.v5-conditions small { display: block; color: inherit; font-size: 12px; }
+.v5-preview { font-size: 14px; color: var(--paper); margin: 10px 0; line-height: 1.45; }
+.v5-preview b { color: var(--aqua); display: block; }
+.v5-wire-actions { grid-template-columns: 1fr 1fr 1.5fr; }
+.v5-wire-actions > button { min-height: 42px; }
+#game .upgrade .v5-duo .gem { background-color: transparent; background-size: contain; background-position: center; border: 0; }
+#game .upgrade .v5-duo > span { font-size: 14px; line-height: 1.35; color: var(--paper); }
+#game .upgrade .v5-duo .tag { white-space: normal; }
+@media (max-height: 540px), (max-width: 720px) {
+  #game .v4-forge header h2 { margin-right: 0; }
+  #game .v4-forge .v5-plug { min-height: 32px; padding: 3px 8px; font-size: 13px; }
+  #game .v5-wire .v4-slots { margin: 5px 0; }
+  #game .v5-wire .v4-slots button { min-height: 40px; padding-block: 0; }
+  #game .v5-wire .v4-slots .sprite { width: 24px; height: 24px; }
+  #game .v5-wire .v4-slots span { line-height: 1.1; }
+  .v5-conditions button { min-height: 38px; font-size: 13px; }
+  .v5-wire-actions > button { min-height: 36px; padding: 4px; }
+  .v5-preview { font-size: 12px; margin: 5px 0; }
+  #game .upgrade .v5-duo > span { font-size: 11px; line-height: 1.25; }
+}
+@media (max-width: 660px) and (orientation:landscape) {
+  #game .upgrade .v5-duo > span { font-size: 10px; }
+  #game .upgrade .v5-duo { padding-inline: 3px; }
+  #game .upgrade .v5-duo small { font-size: 10px; }
+}
+/* 因果提示只覆盖边框，不扩展商品尺寸；详情里列出全部命中的理由。 */
+#game .cards [data-combo] {
+  outline: 2px solid #f9cc80; outline-offset: -1px;
+}
+#game .cards [data-combo]::after {
+  content: attr(data-badge); position: absolute; z-index: 2; inset: -7px auto auto 12px;
+  padding: 2px 8px; background: #ffda98; color: #1b3234; border-radius: 4px;
+  font-size: 12px; line-height: 1.15; font-weight: 800; pointer-events: none;
+}
+#game .cards [data-combo].v5-seeing, #game [data-gear].v5-match {
+  outline: 3px solid #7dffd0; outline-offset: -2px;
+}
+#game [data-gear].v5-match { background: #306555; }
+#game .cards [data-combo].v5-seeing::after { background: #88f4c9; }
+.v5-echo {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 5px; padding: 4px; border-radius: 8px; background: #142c36f2;
+}
+.v5-echo > span { width: 40px; height: 40px; border-radius: 6px; padding: 3px; }
+#game .v5-echo .sprite { width: 100%; height: 100%; }
+#game .v5-echo small { font-size: 13px; color: var(--gold); padding: 0 7px; font-weight: 750; }
+#game .upgrade .v5-echo { margin: -14px 0; }
+@media (max-height: 600px), (max-width: 720px) {
+  #game .cards [data-combo]::after { inset: -6px auto auto 5px; padding: 1px 4px; font-size: 10px; }
+  #game .upgrade .v5-echo { margin: -2px 0; }
+  #game .v5-echo { padding: 2px 4px; gap: 2px; }
+  #game .v5-echo > span { width: 27px; height: 27px; padding: 3px; }
+  #game .v5-echo small { padding: 0 3px; font-size: 11px; }
+  #game .upgrade .pick[data-combo] { padding-top: 9px; }
+}
+@media (orientation: landscape) and (max-height: 345px) {
+  #game .upgrade { gap: 5px; }
+  #game .shop .cards, #game .upgrade .cards { margin-top: 4px; }
+  #game .upgrade .v5-echo { margin: 0; }
+  #game .upgrade .v5-echo > span { width: 22px; height: 22px; }
+  #game .upgrade .v5-echo .v5-match { outline-width: 2px; }
+}
+@media (orientation: landscape) and (max-height: 285px) {
+  #game .upgrade { gap: 3px; }
+  #game .upgrade .centerhead h2 { font-size: 17px; }
+  #game .upgrade .centerhead p { margin: 0; }
+  #game .upgrade .cards { margin-top: 2px; }
+  #game .upgrade .pick { gap: 1px; }
+  #game .upgrade .pick .gem { height: 26px; width: 26px; }
+  #game .v5-wire h2 { font-size: 17px; }
+  #game .v5-wire > p { margin: 3px 27px 5px 0; font-size: 11px; }
+  #game .v5-wire .v4-forge-help summary { padding-block: 1px; }
+}
+
+/* 交易前后对照。报价留在原位，只有断套装/联动才需确认。 */
+#game .shop .product .buy.restock:enabled { background:#ffe2a2; border-color:#ffe9bc; color:#36281a; }
+#game .shop .product .buy.restock:disabled { color:#f8d798; }
+.trade-sale { padding:7px; font-size:13px; line-height:1.5; color:var(--gold); }
+.trade-strip { margin:8px 0; padding:10px 12px; text-align:left; border-radius:8px;
+  color:var(--copy); background:var(--ink); font-size:14px; line-height:1.6; }
+.trade-strip b, .trade-strip strong { display:block; color:var(--paper); }
+.trade-strip span { display:inline-block; margin-right:10px; }
+.trade-strip strong, .trade-strip .bad { color:#ffa995; }
+.trade-strip .good { color:var(--aqua); }
+.trade-review { width:min(460px,100%); }
+.trade-review > div:last-child { display:flex; gap:8px; }
+.trade-review button { min-width:0; flex:1; }
+.v4-cards .trade-affix { color:#ffd8a7; font-size:12px; line-height:1.4; text-align:left; white-space:normal; }
+@media (max-height:540px) {
+  .trade-strip { padding:6px 9px; font-size:12px; line-height:1.5; }
+  .trade-review.dialog { padding:12px; }
+  .trade-review h2 { font-size:18px; }
+  .v4-cards .trade-affix { font-size:11px; }
+}
+@media (max-width:580px) {
+  #game .shop .product .buy.restock { font-size:11px; padding-inline:1px; gap:2px; }
+  #game .shop .product .buy.restock .money { font-size:11px; }
+}
+@media (max-width:430px) {
+  .v4-cards .trade-affix { grid-column:1 / -1; grid-row:3; }
+}

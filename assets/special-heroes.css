@@ -1,0 +1,184 @@
+/* 与冲刺保持独立触区，竖屏和窄横屏改为上、下排列。 */
+:is(#god-power, #tea-power, #bun-power) {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-user-select: none;
+  right: calc(98px + var(--sr));
+  bottom: calc(16px + var(--sb));
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  line-height: 1.18;
+  gap: 2px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 900;
+  transition: opacity 0.11s ease;
+}
+:is(#god-power, #tea-power, #bun-power) strong {
+  font-weight: 900;
+}
+:is(#god-power, #tea-power, #bun-power) small {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#tea-power, #bun-power {
+  color: #302338;
+  border-color: #ffe6ae;
+  background: radial-gradient(circle at 40% 30%, #fff2c8, #f4ae68 78%);
+  box-shadow: 0 0 0 3px #31213cb5, 0 4px 12px #160c37a6;
+  padding: 0;
+}
+#tea-power[data-state="cool"], #tea-power[data-state="empty"] {
+  background: #282641eb;
+  border-color: #cdbbe4;
+  color: #ffeed9;
+}
+#tea-power[data-state="empty"] small { color: #ffad96; }
+#tea-power small { color: inherit; }
+#god-power[data-state="active"] {
+  opacity: 1;
+}
+#god-power[data-state="locked"],
+#god-power[data-state="spent"] {
+  opacity: 0.78;
+}
+@media (min-width: 1021px) and (min-height: 541px) {
+  .divine-hud #bubble {
+    right: calc(169px + var(--sr));
+    max-width: calc(50vw - 319px - var(--sr));
+  }
+}
+@media (pointer: coarse) and (min-height: 541px) {
+  :is(#god-power, #tea-power, #bun-power) {
+    bottom: calc(48px + var(--sb));
+    right: calc(104px + var(--sr));
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  :is(#god-power, #tea-power, #bun-power) {
+    bottom: calc(21px + var(--sb));
+    right: calc(95px + var(--sr));
+  }
+  .divine-hud #bubble {
+    left: 50%;
+    right: auto;
+    translate: -50%;
+    max-width: min(48vw, calc(100vw - 320px - 2 * max(var(--sl), var(--sr))));
+  }
+}
+@media (orientation: landscape) and (max-width: 600px),
+       (orientation: portrait) and (max-width: 720px) {
+  :is(#god-power, #tea-power, #bun-power) {
+    width: 50px;
+    height: 50px;
+    bottom: calc(92px + var(--sb));
+    right: calc(26px + var(--sr));
+    font-size: 13px;
+  }
+  .divine-hud #bubble {
+    max-width: min(49vw, calc(100vw - 254px - 2 * max(var(--sl), var(--sr))));
+  }
+}
+@media (orientation: portrait) and (max-width: 720px) {
+  :is(#god-power, #tea-power, #bun-power) {
+    bottom: calc(141px + var(--sb));
+    right: calc(32px + var(--sr));
+  }
+  .divine-hud #bubble {
+    bottom: calc(203px + var(--sb));
+    max-width: 70vw;
+  }
+}
+@media (pointer: coarse), (max-height: 560px) {
+  .hud.near-dash :is(#god-power, #tea-power, #bun-power)[data-state] {
+    opacity: 0.43;
+  }
+}
+/* 分屏/折叠屏：使神力与较大的触屏冲刺圈、摇杆和对话气泡保持间隔。 */
+@media (orientation: landscape) and (min-height: 541px) and (max-width: 600px) {
+  :is(#god-power, #tea-power, #bun-power) {
+    bottom: calc(123px + var(--sb));
+    right: calc(32px + var(--sr));
+  }
+}
+@media (pointer: coarse) and (min-width: 721px) and (max-width: 1020px) and (min-height: 541px) {
+  .hud #bubble {
+    left: 50%;
+    right: auto;
+    translate: -50%;
+    bottom: calc(72px + var(--sb));
+    max-width: min(47vw, calc(100vw - 340px - 2 * max(var(--sl), var(--sr))));
+  }
+}
+@media (orientation: landscape) and (max-width: 520px) {
+  .hud .weapon-strip {
+    left: calc(50% + 16px + (var(--sl) - var(--sr)) / 2);
+    width: min(176px, calc(100vw - 208px - var(--sl) - var(--sr)));
+    gap: 2px;
+    padding-inline: 3px;
+    justify-content: center;
+  }
+  .hud .weapon-strip > i {
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+@media (orientation: landscape) and (max-height: 270px) {
+  #pad {
+    width: 80px;
+    height: 80px;
+    top: calc(100% - 52px - var(--sb));
+    left: calc(55px + var(--sl));
+  }
+}
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 540px) {
+  .hud:not(.divine-hud) #bubble {
+    left: 50%;
+    right: auto;
+    translate: -50%;
+    bottom: calc(169px + var(--sb));
+    max-width: min(72vw, calc(100vw - var(--sl) - var(--sr) - 25px));
+  }
+}
+
+/* 双指操作时，指示牌只显示状态，不接管落点或屏幕手势。 */
+@media not all and (any-pointer: coarse) {
+  #bun-power { display: none; }
+}
+:is(#tea-power, #bun-power)[data-gesture]::after {
+  content: "拖动瞄准";
+  position: absolute;
+  pointer-events: none;
+  right: -2px;
+  bottom: calc(100% + 6px);
+  padding: 4px 7px;
+  color: #fff2d5;
+  background: #102329ed;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 5px;
+}
+#bun-power[data-gesture="aim"]::after { content: "松手锁定 · 拖回取消"; }
+#tea-power[data-gesture="aim"]::after { content: "松手抛掷 · 拖回取消"; }
+:is(#tea-power, #bun-power)[data-gesture="cancel"]::after { content: "松手取消"; color: #ffbc9f; }
+@media (any-pointer: coarse) {
+  #game[data-screen="fight"] {
+    --btn: 40px;
+    --btngap: 3px;
+  }
+  #screen .armory .starter-tab { min-height: 40px; min-width: 40px; }
+}
+@media (any-pointer: coarse) and (min-height: 561px) and (min-width: 1061px) {
+  #game[data-screen="fight"] { --btn: 44px; --btngap: 6px; }
+}
+#bun-power small { color: inherit; }
+@media (any-pointer: coarse) {
+  .hud.near-dash #bun-power { opacity: 0.43; }
+}

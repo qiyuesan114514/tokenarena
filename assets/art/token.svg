@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="rim" x2=".55" y2=".95">
+      <stop stop-color="#fffde1"/><stop offset=".38" stop-color="#ffe687"/>
+      <stop offset=".64" stop-color="#ffac2a"/><stop offset="1" stop-color="#bd591b"/>
+    </linearGradient>
+    <linearGradient id="prism" x2=".16" y2="1">
+      <stop stop-color="#fff578"/><stop offset=".48" stop-color="#ffcb2e"/><stop offset="1" stop-color="#ee8521"/>
+    </linearGradient>
+  </defs>
+  <path d="M48 3 88 25V71L48 93 8 71V25Z" fill="url(#rim)" stroke="#66ffe9" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m8 25 13 8 27-15V3Zm80 0-13 8v30l13 8Z" fill="#fff9bd"/>
+  <path d="m8 71 13-8 27 15v15Zm80 0-13-8-27 15v15Z" fill="#ffaf26"/>
+  <path d="M48 15 77 31v34L48 81 19 65V31Z" fill="url(#prism)" stroke="#a46020" stroke-width="3"/>
+  <path d="M23 34 48 20l25 14-50 17Z" fill="#fffad1" opacity=".48"/>
+  <path d="M27 32h42v12H55v22l-7 4-7-4V44H27Z" fill="#12384b" stroke="#fff78f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M46 47h4v15h-4Z" fill="#6ffff0"/>
+  <path d="m11 26 36-20 15 8M14 71l15 8m38 0 15-8" fill="none" stroke="#fffcdc" stroke-width="4" stroke-linecap="round"/>
+</svg>

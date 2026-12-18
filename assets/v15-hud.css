@@ -1,0 +1,385 @@
+/* 战斗手账。沿用原有安全区、摇杆与技能触区，计时器按安全区域而非剩余空位居中。 */
+.hud {
+  --hud-plate: #1c1d2cf2;
+  --hud-shadow: inset 0 1px #f0ca8d26, 0 2px 0 #161322b8, 0 3px 9px #100e1942;
+  font-variant-numeric: tabular-nums;
+}
+.hud :is(.health,.timer,.currency,#boss,#v15-warning,#field-title,#weapon-strip,.keytips,#sweep) {
+  color: var(--parchment);
+  background: var(--hud-plate) var(--paper-grain) center / 265px auto;
+  border: 1px solid #ae8e61;
+  border-radius: 4px;
+  box-shadow: var(--hud-shadow);
+  text-shadow: 0 1px 2px #11101c;
+}
+.hud .hud-stats {
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  gap: 5px 4px;
+  padding: 0;
+}
+#game .hud .hud-stats .health {
+  grid-area: 1/1;
+  justify-self: start;
+  width: min(100%, 278px);
+  border-radius: 40px 5px 5px 40px;
+  padding: 0 9px 0 0;
+  gap: 7px;
+}
+.hud .hud-stats .health .hero-art {
+  display: block;
+  width: var(--hud-height);
+  height: var(--hud-height);
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid #e9be79;
+  background: #393345;
+  box-shadow: 0 0 0 2px #211b29, inset 0 0 0 2px #795a42;
+  margin-left: -1px;
+}
+.hud .vitals {
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 24px 12px;
+  gap: 4px 6px;
+}
+.hud .vitals b:first-child {
+  grid-area: 1/1/2/-1;
+  z-index: 1;
+  color: #fff9ee;
+  text-shadow: 0 1px 2px #511928, 1px 0 2px #511928;
+  justify-self: center;
+  font-weight: 900;
+}
+.hud .vitals b:first-child .icon {color: #ffe8ce}
+.hud .vitals .bar {position: relative; border-radius: 2px; background: #0e0f1b}
+.hud .vitals .bar i {border-radius: 1px}
+.hud .vitals .v15-life {grid-area: 1/1/2/-1; height: 100%; box-shadow: 0 0 0 1px #ffd6a241}
+.hud .v15-life i {position: absolute; inset: 0}
+.hud #hpghost {background: #efb16d}
+.hud #hpghost.trailing {transition: width .43s .17s ease-out}
+.hud #hpbar {background: #cf4957; box-shadow: inset 0 2px #ffb2a64d, inset 0 -3px #802e43a8}
+.hud #hpflash {background: white; opacity: 0}
+.hud #level {color: var(--amber); font-size: 12px}
+.hud .vitals #experience {height: 5px}
+.hud #xpbar {background: #8adfb7}
+.hud .hud-stats .currency {
+  grid-area: 1/1;
+  position: absolute;
+  inset: calc(var(--hud-height) + 4px) auto auto 0;
+  justify-self: start;
+  margin: 0;
+  height: 27px;
+  padding: 0 10px;
+  color: #d5cbbb;
+  gap: 4px;
+  font-size: 14px;
+}
+.hud .currency .icon {margin-left: 6px; width: 1em; height: 1em}
+.hud .currency .icon:first-child {margin: 0; color: var(--amber)}
+.hud #tokens {color: #ffdb82; font-size: 17px; min-width: 2ch}
+.hud .hud-stats .timer {
+  grid-area: 1/2;
+  gap: 15px;
+  padding: 0 19px 2px;
+  height: var(--hud-height);
+  font-size: 18px;
+  justify-self: center;
+  white-space: nowrap;
+}
+.hud .timer em {color: var(--amber); font: 800 12px/1 system-ui}
+.hud #timer {
+  font-size: 30px;
+  min-width: 5ch;
+  font-variant-numeric: tabular-nums;
+  color: #fff1d9;
+  text-shadow: 0 2px 1px #0a0714;
+}
+.hud #timer.urgent {color: #ff8176; animation: v15-clock .85s ease-in-out infinite}
+@keyframes v15-clock {50% {transform: scale(1.07); color: #ff594d}}
+.hud .timer .bar {height: 3px; border-radius: 0}
+.hud #timebar {background: var(--amber); border-radius: 0}
+.hud #timer.urgent + .bar #timebar {background: #ff735f}
+.hud .hud-stats #boss {grid-area: 2/1/3/-1; margin: 0; border-color: #c48b69; min-width: 0}
+.hud .hud-stats #boss b {display: block; overflow: hidden; text-overflow: ellipsis}
+.hud .hud-stats #boss > div {min-width: 0}
+.hud #field-title, .hud #v15-warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px auto 0;
+  gap: 10px;
+  width: max-content;
+  max-width: min(100%, 510px);
+  padding: 4px 13px;
+  font-size: 13px;
+}
+.hud #field-title b {color: var(--field); font-size: 1em}
+.hud #field-title span {white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.hud #v15-warning {
+  color: var(--tone);
+  border-color: var(--tone);
+  border-inline-width: 4px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  animation: v15-warning-in .18s ease-out both;
+}
+.hud #v15-warning span {color: #fff1d9; min-width: 5ch; font-variant-numeric: tabular-nums}
+.hud #v15-warning.dimmed {opacity: .6}
+@keyframes v15-warning-in {from {transform: translateY(-3px); opacity: 0}}
+/* 下沿装备托架。只读装备与法则不会抢走手势；专属物原“暂停查看”入口保留。 */
+.v15-cockpit {
+  container: ta-dock / inline-size;
+  position: absolute;
+  bottom: calc(12px + var(--sb));
+  left: calc(168px + var(--sl));
+  right: calc(168px + var(--sr));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity .12s;
+}
+.hud.near-bottom .v15-cockpit {opacity: .46}
+.hud.near-bottom #weapon-strip,.hud.near-top #special-hud {opacity: 1}
+.hud #weapon-strip {
+  width: auto;
+  position: static;
+  inset: auto;
+  transform: none;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+.hud #weapon-strip > i {
+  width: 37px;
+  height: 37px;
+  border-radius: 3px;
+  border-color: var(--grade,#60564e);
+  background: #141522;
+}
+.hud #weapon-strip > i b {color: var(--grade,#f0e1ce); text-shadow: 0 1px 2px #100f1a}
+.hud #special-hud {
+  --emblem: 40px;
+  position: relative;
+  inset: auto;
+  margin: 0;
+  flex: none;
+  height: calc(var(--emblem) + 8px);
+  min-height: 0;
+  border-radius: 5px;
+  color: #ffdfd1;
+  background: var(--hud-plate) var(--paper-grain) center / 265px auto;
+  border: 1px solid #ce7474;
+  box-shadow: var(--hud-shadow);
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.hud #special-hud .sprite {width: var(--emblem); height: var(--emblem); flex: none}
+.hud #special-hud.maxed {border-color: #ffdb80; box-shadow: 0 0 0 1px #c29147,0 0 9px #e6aa5245,inset 0 0 6px #f0bd6e40}
+.hud #special-hud.spent {filter: grayscale(.82); box-shadow: none}
+.hud #special-hud .v15-sector {
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: var(--emblem);
+  height: var(--emblem);
+  border-radius: 50%;
+  background: conic-gradient(#10101ec9 var(--cover,0deg), transparent 0);
+  pointer-events: none;
+}
+.hud #special-hud kbd, .hud .v15-rank {
+  position: absolute;
+  border: 1px solid #ac8655;
+  background: #191725;
+  color: #f9dcaa;
+  border-radius: 3px;
+  padding: 1px 3px;
+  line-height: 1.1;
+  bottom: -2px;
+  left: -3px;
+  font: 900 11px/1.1 system-ui;
+}
+.hud #special-hud .special-label, .hud .v15-rank {display: none}
+.hud #special-hud .special-status {color: var(--ink-quiet)}
+.hud #special-hud em {color: var(--amber)}
+.hud #v15-laws {display: flex; align-items: center; gap: 3px}
+.hud #v15-laws:empty {display: none}
+.hud #v15-laws span {
+  width: 29px;
+  height: 39px;
+  padding: 1px;
+  border-radius: 3px;
+  border: 1px solid var(--tint);
+  background: #1d1d2b;
+  box-shadow: var(--hud-shadow);
+  display: grid;
+  place-items: center;
+}
+.hud #v15-laws .sprite {width: 100%}
+.hud #bubble {
+  inset: auto auto calc(70px + var(--sb)) calc((100% + var(--sl) - var(--sr)) / 2);
+  translate: -50%;
+  border: 1px solid #ac8655;
+  border-radius: 4px;
+  max-width: min(420px,calc(100% - 340px - var(--sl) - var(--sr)));
+  padding: 5px 11px;
+  color: #271c20;
+  background: #fff1d4;
+}
+.hud #bubble.bossline {background: #572d31; color: #fff1d4}
+.hud .keytips {font-size: 11px; padding: 6px 8px; gap: 4px}
+.hud .keytips kbd {color: var(--parchment); border-radius: 3px; background: #39313d}
+.hud #pad {background: #201e2f94; border-color: #ebcfa6c4}
+.hud #pad i {background: #e4bc82; border-color: #ffead0}
+.hud:not(.near-dash) #dash:before {background: #242334ed}
+.hud :is(#god-power,#tea-power,#bun-power) {
+  color: #2a2023;
+  background: #e7bf7f;
+  border-color: #ffde9c;
+  box-shadow: 0 0 0 3px #251d27a8, 0 3px 9px #17132661;
+}
+.hud :is(#god-power,#tea-power)[data-state]:not([data-state=ready]):not([data-state=active]) {
+  background: #292738;
+  border-color: #938577;
+  color: #daccb7;
+}
+.hud #god-power[data-state=active] {background: #a8373a; color: #ffdc8d}
+@media (max-width: 1279px) {.hud .keytips {display: none}}
+@media (max-width:1060px), (max-height:560px) {
+  #game .hud .hud-stats .health {width: min(100%,201px); gap: 4px; padding-right: 5px}
+  .hud .vitals {grid-template-rows: 16px 10px; gap: 2px 5px}
+  .hud .vitals #level {font-size: 10px}
+  .hud .vitals #experience {height: 4px}
+  .hud .hud-stats .currency {height: 20px; padding: 1px 6px; font-size: 11px; gap: 3px}
+  .hud #tokens {font-size: 13px}
+  .hud .hud-stats .timer {font-size: 14px; padding: 0 10px 2px; gap: 10px}
+  .hud .timer em {font-size: 10px}
+  .hud #timer {font-size: 21px}
+  .hud #field-title,.hud #v15-warning {margin-top: 4px; padding: 3px 9px; font-size: 11px}
+  .hud .v15-cockpit {bottom: calc(6px + var(--sb)); gap: 5px}
+  .hud #bubble {bottom: calc(56px + var(--sb)); font-size: 11px; padding: 3px 7px}
+}
+@container (max-width:665px) {
+  .hud .hud-stats #boss {width: min(255px,calc(100% - 275px))}
+  .hud #field-title {max-width: calc(100% - 258px)}
+}
+@container (max-width:490px) {
+  .hud .hud-stats .timer {padding-inline: 7px; gap: 5px; font-size: 12px}
+  .hud #timer {font-size: 18px}
+  .hud .hud-stats #boss {width: min(250px,100%); margin-top: 20px}
+  .hud .hud-stats:not(:has(#boss:not([hidden]))) + #v15-warning[hidden] + #field-title {margin-top: 25px}
+  .hud #field-title {max-width: 100%}
+  .hud .currency .icon {margin-left: 2px}
+}
+@container (max-width:395px) {
+  .hud .hud-stats .timer {display: grid; gap: 0; padding-inline: 7px; text-align: center; line-height: 1}
+  .hud #timer {font-size: 16px}
+  .hud .vitals b .icon {display:none}
+  .hud .hud-stats .currency {font-size:10px; gap:2px; padding-inline:4px}
+  .hud #tokens {font-size:11px}
+  .hud #v15-warning {margin-top:25px}
+}
+@container (max-width:330px) {
+  .hud .hud-stats .timer {grid-area: 2/1/3/-1; height: 26px; display:flex; gap: 3px; font-size: 10px; padding-inline: 3px}
+  .hud .timer em {display:none}
+  .hud #timer {font-size: 14px}
+  .hud .hud-stats .currency {font-size:9px; gap:1px; padding-inline:2px}
+  .hud .hud-stats #boss {grid-row:3; margin:0}
+}
+@media (orientation: landscape) and (max-width:600px) {
+  .hud .v15-cockpit {left: calc(118px + var(--sl)); right: calc(118px + var(--sr))}
+  .hud #bubble {max-width: calc(100% - 245px - var(--sl) - var(--sr))}
+}
+@media (orientation: portrait) and (max-width:720px) {
+  .hud .v15-cockpit {left: calc(14px + var(--sl)); right: calc(14px + var(--sr))}
+  .hud #bubble {bottom: calc(201px + var(--sb)); max-width: 76%}
+}
+@container ta-dock (max-width:700px) {
+  .hud #special-hud {--emblem: 34px; padding: 3px}
+  .hud #special-hud .special-copy {position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden}
+  .hud #special-hud .v15-rank {display: block; left: auto; right: -2px; padding: 1px; font-size: 10px}
+  .hud #weapon-strip {gap: 3px; padding: 3px}
+  .hud #weapon-strip > i {width: 27px; height: 27px}
+  .hud #v15-laws span {width: 24px; height: 32px}
+}
+@container ta-dock (max-width:350px) {
+  .hud #weapon-strip {gap: 2px; padding: 2px}
+  .hud #weapon-strip > i {width: clamp(16px,calc((100cqw - 138px) / 6),25px); height: auto; aspect-ratio: 1}
+  .hud #v15-laws span {width: 20px; height: 27px}
+}
+@container ta-dock (max-width:235px) {
+  .hud #weapon-strip {display:grid; grid-template-columns:repeat(3,1fr); gap:1px; padding:1px}
+  .hud #weapon-strip > i {height:18px; width:18px}
+  .hud #v15-laws {gap:1px}
+  .hud #v15-laws span {width:15px; height:23px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .hud #timer.urgent,.hud #v15-warning,.hud #bubble {animation: none}
+  .hud #hpghost.trailing,.hud .v15-cockpit {transition: none}
+}
+
+/* v16：战场本身接管多点触控，冻结期间弹出的卡片仍能用手指上下滑。 */
+#game[data-screen=fight] #modal,
+#game[data-screen=fight] #modal * {touch-action:pan-y}
+#game .dialog.special-detail {
+  width:min(560px,100%); display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  gap:12px; max-height:100%; min-height:0; padding:24px;
+}
+#game .special-detail header {padding-right:38px;color:var(--ink-quiet)}
+#game .special-detail h2 em {font:800 .76em/1 system-ui; color:var(--parchment);white-space:nowrap}
+.special-detail .tier-list {overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin}
+#game .special-detail .tier-list p {margin:0 0 7px;color:var(--ink-quiet);font-size:13px}
+#game .special-detail li {background:#282837; border-radius:3px;color:#d1cbbe;line-height:1.45}
+#game .special-detail li[aria-current] {background:#3a312d;border-color:#e6b87b;color:#fff0d2}
+#game .special-detail li[aria-current] b {color:#ffdc92}
+#game .special-detail > .sub {margin-top:0; min-height:42px}
+#game .special-detail > .square {min-height:40px;min-width:40px}
+@media(max-height:540px),(max-width:560px) {
+  #game #modal:has(.special-detail) {padding-block:calc(var(--st) + 5px) calc(var(--sb) + 5px)}
+  #game .dialog.special-detail {padding:12px 15px;gap:6px}
+  #game .special-detail header {min-height:38px;padding-right:43px;line-height:1.3;font-size:12px}
+  #game .special-detail h2 {font-size:17px}
+  #game .special-detail li {font-size:12px;grid-template-columns:20px 1fr;padding:4px 7px}
+  #game .special-detail .tier-list p {font-size:12px;margin-bottom:4px}
+  #game .special-detail > .sub {min-height:36px}
+}
+
+/* 结算页：收据可保存，关键数值不用读缩小的图片。短屏把两个次要操作并排。 */
+#game .end .end-overview b {color:#f0cf8a;font-weight:750}
+#game .end-info {min-width:0}
+#game .end-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#game .end-buttons .primary {grid-column:1/-1}
+#game .end-buttons button {font-size:clamp(14px,1.3vw,17px);margin:0; padding-inline:4px;white-space:nowrap}
+#game .end-buttons .primary {font-size:clamp(16px,1.5vw,21px)}
+#game .end .archive-rewards {background:#272637;color:var(--parchment);border-radius:3px}
+#game .end .end-info [role=status] {color:var(--ink-quiet)}
+@media (orientation:landscape) and (max-height:600px) {
+  #game[data-screen=result] #screen {padding:calc(6px + var(--st)) calc(11px + var(--sr)) calc(6px + var(--sb)) calc(11px + var(--sl))}
+  #game .pane.end {display:grid;width:min(708px,100%);grid-template-columns:minmax(0,41%) minmax(0,1fr);gap:12px;padding:13px 15px}
+  #game .pane.end #report-card {width:min(100%,calc((100vh - 45px - var(--sb) - var(--st)) * .75)); justify-self:center}
+  #game .pane.end .end-info {width:100%;text-align:left}
+  #game .pane.end .end-info h2 {font-size:clamp(17px,5.5vh,25px);line-height:1.2;padding-right:32px}
+  #game .pane.end .end-info p {margin:3px 0 0;font-size:clamp(12px,3.8vh,16px);line-height:1.32}
+  #game .pane.end .end-info [role=status] {font-size:12px;margin-top:7px}
+  #game .end .archive-rewards {display:flex;gap:5px;align-items:center;font-size:12px;margin-top:3px;padding:2px 5px}
+  #game .end .archive-rewards b {white-space:nowrap}
+  #game .end .archive-rewards>div {gap:1px 6px;max-height:44px}
+  #game .end .archive-rewards .sprite {width:1.55em}
+  #game .end .ground-salvage {font-size:12px;line-height:1.26;margin-top:4px}
+  #game .end-buttons {margin-top:9px; gap:8px}
+  #game .end-buttons button {min-height:clamp(36px,11vh,48px); font-size:14px}
+}
+@media (orientation:landscape) and (max-height:340px) {
+  #game .pane.end {padding:10px 12px;gap:9px;grid-template-columns:minmax(0,36%) minmax(0,1fr)}
+  #game .end-buttons {margin-top:5px;gap:6px}
+  #game .end-buttons button {font-size:13px}
+  #game .pane.end .end-info [role=status] {font-size:11px;margin-top:5px}
+  #game .end .archive-rewards {font-size:11px}
+}
+@media (orientation:portrait) and (max-width:720px) {
+  #game .pane.end {padding:14px;gap:10px}
+  #game .pane.end #report-card {width:min(100%,38vh)}
+}

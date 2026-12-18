@@ -1,0 +1,164 @@
+{
+  "maps": [
+    {
+      "id": "trench",
+      "width": 830,
+      "height": 464,
+      "sha256": "633fb100c2ef7f32abcb180494ae7397b9adef230b4911271ec84e0e8a31763a",
+      "generatedPngSha256": "453aa40a84665d7564639c1a210654c01837a7680a6ddf6c2054f77bb0458d1d",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "kelp",
+      "width": 830,
+      "height": 464,
+      "sha256": "53bfb3d968ffe321ea6511828bdffdf623be586cbbbb0d203279859680f3c414",
+      "generatedPngSha256": "453aa40a84665d7564639c1a210654c01837a7680a6ddf6c2054f77bb0458d1d",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "geyser",
+      "width": 830,
+      "height": 464,
+      "sha256": "2f02077e9f9bbc70de1dd846c5e0a9f8efdb28ff11c521a0c4ca173b1e212915",
+      "generatedPngSha256": "453aa40a84665d7564639c1a210654c01837a7680a6ddf6c2054f77bb0458d1d",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "foundry",
+      "width": 830,
+      "height": 464,
+      "sha256": "8bf06a8b7efc670d435045859558bde16b2794f68f31f27aa625e3e5b00eddd6",
+      "generatedPngSha256": "453aa40a84665d7564639c1a210654c01837a7680a6ddf6c2054f77bb0458d1d",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "glacier",
+      "width": 830,
+      "height": 464,
+      "sha256": "9732bb41609f2eb883d6f8328309dbc75856ce8722617f490c86e1762ee6233c",
+      "generatedPngSha256": "3c5e48537e04fc172e782db502483aab4fde2f0049170463f1093b50703f0a93",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "blizzard",
+      "width": 830,
+      "height": 464,
+      "sha256": "c094bad1d9351085e8faaabdd4d89af79e81a071dd0eea338c803c5a768afe81",
+      "generatedPngSha256": "3c5e48537e04fc172e782db502483aab4fde2f0049170463f1093b50703f0a93",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "matrix",
+      "width": 830,
+      "height": 464,
+      "sha256": "1617c3c241114bd3c2e00848af53bfa0e0b21d16d69916208ffa76a63a5c5638",
+      "generatedPngSha256": "3c5e48537e04fc172e782db502483aab4fde2f0049170463f1093b50703f0a93",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "relay",
+      "width": 830,
+      "height": 464,
+      "sha256": "1b44dcb406045341e9264ff261dfe4f903f006bd65a7682f2690ac662cbc387a",
+      "generatedPngSha256": "3c5e48537e04fc172e782db502483aab4fde2f0049170463f1093b50703f0a93",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "spores",
+      "width": 830,
+      "height": 464,
+      "sha256": "c3143ac7b74e8db254d0829b2d83762dc6779e3da14972036089959348afdef9",
+      "generatedPngSha256": "b02a5d6f76f63e4eeed0a6652589f6fdb76ada1da02dc99830f9d822953a62de",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "mire",
+      "width": 830,
+      "height": 464,
+      "sha256": "77d1cd0e559ad550b68d5a9316fa2f1cd121cf1314cc7d49f1de0a037873d81e",
+      "generatedPngSha256": "b02a5d6f76f63e4eeed0a6652589f6fdb76ada1da02dc99830f9d822953a62de",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "keep",
+      "width": 830,
+      "height": 464,
+      "sha256": "6edf36d5093ede9d9770cff904129371ead8505e64b71fec8b565e715fa81cea",
+      "generatedPngSha256": "b02a5d6f76f63e4eeed0a6652589f6fdb76ada1da02dc99830f9d822953a62de",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "chapel",
+      "width": 830,
+      "height": 464,
+      "sha256": "1ff0b4450c9f42bedd994f8b45f3bf6628e1589d9644ab005fdf63b037cc5b1e",
+      "generatedPngSha256": "b02a5d6f76f63e4eeed0a6652589f6fdb76ada1da02dc99830f9d822953a62de",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "orbit",
+      "width": 830,
+      "height": 464,
+      "sha256": "036096e1cc789eb995e0bc385072111469aaeca24d2ff0052f80623c42fe2b70",
+      "generatedPngSha256": "b2f49794c53fcaab28577e063bcd70a5ce8dc6afc46887cedd9f87c2bccf389b",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "nebula",
+      "width": 830,
+      "height": 464,
+      "sha256": "6e807f23ebc5ff98e6140ddc3cf477aea8d926d87cab6123e1bd0186b3646e30",
+      "generatedPngSha256": "b2f49794c53fcaab28577e063bcd70a5ce8dc6afc46887cedd9f87c2bccf389b",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "dunes",
+      "width": 830,
+      "height": 464,
+      "sha256": "48f9cd3c00fa0804a082a4a504aa71cacd1112b76f3de135815bc08879acced9",
+      "generatedPngSha256": "b2f49794c53fcaab28577e063bcd70a5ce8dc6afc46887cedd9f87c2bccf389b",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "scrapyard",
+      "width": 830,
+      "height": 464,
+      "sha256": "1182b5b1b5e6cb29ef185c60a353a735eba25ac10fc205c340b156e6be991fb8",
+      "generatedPngSha256": "b2f49794c53fcaab28577e063bcd70a5ce8dc6afc46887cedd9f87c2bccf389b",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "bamboo",
+      "width": 830,
+      "height": 464,
+      "sha256": "f8ab03073c036c2c59136e63abf94f88aca90754edfdea6c3c371e0ff267d7f6",
+      "generatedPngSha256": "a992a678ed13d6b8b93ffa3ffad5681636dc79806e715f2dec642d7dcc725525",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "terrace",
+      "width": 830,
+      "height": 464,
+      "sha256": "55505d4f76200184aea5467378772de4059a5fb3884697ca3d92632e333aec36",
+      "generatedPngSha256": "a992a678ed13d6b8b93ffa3ffad5681636dc79806e715f2dec642d7dcc725525",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "carnival",
+      "width": 830,
+      "height": 464,
+      "sha256": "feec52d36ba13fb42e57e03da0d13eca9369d7c977af03bb645f9ae2609c5a7a",
+      "generatedPngSha256": "a992a678ed13d6b8b93ffa3ffad5681636dc79806e715f2dec642d7dcc725525",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    },
+    {
+      "id": "clockwork",
+      "width": 830,
+      "height": 464,
+      "sha256": "5861d58602d0601cb6cbd7f5442fc34ab315451b5727fab359af8d4eb638f807",
+      "generatedPngSha256": "a992a678ed13d6b8b93ffa3ffad5681636dc79806e715f2dec642d7dcc725525",
+      "source": "ImageGen; cropped from generated arena sheet; opaque WebP at native tile resolution"
+    }
+  ]
+}

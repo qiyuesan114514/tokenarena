@@ -1,0 +1,6 @@
+#menu .resume-menu {display:grid;grid-template-columns:minmax(0,2fr) 1fr;gap:2.7cqw;}
+#menu .resume-menu .start {display:flex;flex-direction:column;gap:2px;letter-spacing:0;line-height:1.15;font-size:clamp(12px,4.2cqw,24px);}
+#menu .resume-menu .start small {font-weight:600;font-size:clamp(10px,2.7cqw,15px);white-space:nowrap;}
+#menu .resume-menu .sub {height:100%;}
+#menu .resume-menu button {min-width:0;}
+#menu .resume-menu b,#menu .resume-menu small {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
