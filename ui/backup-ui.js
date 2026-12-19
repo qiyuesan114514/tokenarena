@@ -44,7 +44,7 @@ const backupUI = (() => {
       const link=document.createElement("a");
       const href=URL.createObjectURL(new Blob([json],{type:"application/json"}));
       link.href=href;
-      link.download="TokenArena-v20.6-"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+".json";
+      link.download="TokenArena-v1.0-"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+".json";
       link.hidden=true;
       document.body.append(link);
       try {link.click();} finally {link.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);}

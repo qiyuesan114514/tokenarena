@@ -1,14 +1,26 @@
 # Token 大作战 v1.0
 
+![Token 大作战 v1.0 主封面](docs/screenshots/01-cover.png)
+
 一个 AI 圈同人肉鸽弹幕小游戏，玩法类似土豆兄弟  
 纯前端静态网页，不用下载也不用登录，点开链接就能玩，电脑和手机横屏都行，存档留在你自己的浏览器里
 
 ## 在线玩
 
-- 主站：https://tokendzz.cc.cd
-- 备用：https://token-rush-99g.pages.dev
+- **主站**：https://tokendzz.cc.cd
+- **备用**：https://token-rush-99g.pages.dev
 
 如果在微信或者 QQ 里点不开 `.cc.cd`、或者加载转圈，复制到 Chrome / Edge / Safari 打开会稳很多
+
+## 实机画面
+
+| 16 个角色任选 | 60 把开局武器与分类 |
+| :---: | :---: |
+| ![选角色界面](docs/screenshots/02-heroes.png) | ![开局武器界面](docs/screenshots/03-weapons.png) |
+
+| 战斗与角色玩梗气泡 | 冒险手账图鉴 |
+| :---: | :---: |
+| ![实机战斗画面](docs/screenshots/04-combat.png) | ![冒险手账图鉴](docs/screenshots/05-codex.png) |
 
 ## 怎么玩
 

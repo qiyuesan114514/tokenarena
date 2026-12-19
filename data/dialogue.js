@@ -1,7 +1,7 @@
 "use strict";
 // 普通战斗台词、首领对白、成绩评价与台词冷却。角色台词在 heroes.js。
 const j = {
-    meta: { title: "Token 大作战 v20.6" },
+    meta: { title: "Token 大作战 v1.0" },
     battleQuotes: {
       start: ["开工抢币！", "往哪边冲？", "先热个身"],
       medkit: ["回口大血！", "救命稻草", "瞬间活过来了"],

@@ -9,118 +9,14 @@
     <meta name="theme-color" content="#222131" />
     <style>html:not(:has(#game)), html:has(#game[data-screen="opening"]) { background-color: #2c4139; }</style>
     <link rel="icon" type="image/svg+xml" href="assets/art/token.svg" />
-    <title>Token 大作战 v20.6</title>
+    <title>Token 大作战 v1.0</title>
     <link rel="preload" as="image" href="assets/art/cover-basin.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
     <link rel="preload" as="image" href="assets/art/cover-basin-portrait.webp" media="(aspect-ratio < 1/1)" fetchpriority="high" />
-    <link rel="preload" as="image" href="assets/art/v4_ui_frame.webp" />
-    <link rel="preload" as="image" href="assets/art/v4_ui_corner.webp" />
-    <link rel="preload" as="image" href="assets/art/v4_ui_divider.webp" />
-    <link rel="stylesheet" href="assets/game.css" />
-    <link rel="stylesheet" href="assets/arena.css" />
-    <link rel="stylesheet" href="assets/evolutions.css" />
-    <link rel="stylesheet" href="assets/arcana.css" />
-    <link rel="stylesheet" href="assets/special-heroes.css" />
-    <link rel="stylesheet" href="assets/ui-refresh.css" />
-    <link rel="stylesheet" href="assets/stage.css" />
-    <script src="data/art.js" defer></script>
-    <script src="data/rules.js" defer></script>
-    <script src="data/weapons.js" defer></script>
-    <script src="data/heroes.js" defer></script>
-    <script src="data/items.js" defer></script>
-    <script src="data/v5-weapons-evo.js" defer></script>
-    <script src="data/deep-arms.js" defer></script>
-    <script src="data/v14-arms.js" defer></script>
-    <script src="data/evolutions.js" defer></script>
-    <script src="data/enemies.js" defer></script>
-    <script src="data/waves.js" defer></script>
-    <script src="data/dialogue.js" defer></script>
-    <script src="data/maps.js" defer></script>
-    <script src="data/hazards.js" defer></script>
-    <script src="data/build-tables.js" defer></script>
-    <script src="data/synergy.js" defer></script>
-    <script src="data/arcana.js" defer></script>
-    <script src="data/deep-foes.js" defer></script>
-    <script src="data/v9-foes.js" defer></script>
-    <script src="data/v12-foes.js" defer></script>
-    <script src="data/ecology.js" defer></script>
-    <script src="data/milestones.js" defer></script>
-    <script src="data/signatures.js" defer></script>
-    <script src="data/collection.js" defer></script>
-    <script src="systems/collection.js" defer></script>
-    <script src="systems/save-archive.js" defer></script>
-    <script src="engine/catalog.js" defer></script>
-    <script src="engine/geometry.js" defer></script>
-    <script src="systems/fields.js" defer></script>
-    <script src="systems/hazards.js" defer></script>
-    <script src="systems/tide-traps.js" defer></script>
-    <script src="engine/fx.js" defer></script>
-    <script src="systems/strokes.js" defer></script>
-    <script src="engine/render.js" defer></script>
-    <script src="ui/input.js" defer></script>
-    <script src="engine/pool.js" defer></script>
-    <script src="engine/spatial.js" defer></script>
-    <script src="engine/simulation.js" defer></script>
-    <script src="systems/special-heroes.js" defer></script>
-    <script src="systems/tea-piano.js" defer></script>
-    <script src="engine/tea-piano-render.js" defer></script>
-    <script src="systems/weapon-heroes.js" defer></script>
-    <script src="systems/arsenal.js" defer></script>
-    <script src="systems/v5-weapons-evo.js" defer></script>
-    <script src="systems/deep-arms.js" defer></script>
-    <script src="systems/v13-arms.js" defer></script>
-    <script src="systems/v14-edge.js" defer></script>
-    <script src="systems/v14-element.js" defer></script>
-    <script src="systems/v14-summons.js" defer></script>
-    <script src="systems/deep-foes.js" defer></script>
-    <script src="systems/v9-foes.js" defer></script>
-    <script src="systems/v12-foes.js" defer></script>
-    <script src="systems/ecology.js" defer></script>
-    <script src="systems/evolutions.js" defer></script>
-    <script src="engine/audio.js" defer></script>
-    <script src="systems/builds.js" defer></script>
-    <script src="systems/synergy.js" defer></script>
-    <script src="systems/arcana.js" defer></script>
-    <script src="engine/fixed-clock.js" defer></script>
-    <script src="engine/events.js" defer></script>
-    <script src="systems/signatures.js" defer></script>
-    <script src="systems/signature-weapons.js" defer></script>
-    <script src="engine/signature-render.js" defer></script>
-    <script src="systems/subscriptions.js" defer></script>
-    <script src="ui/combo-cues.js" defer></script>
-    <script src="ui/build-ui.js" defer></script>
-    <script src="ui/backup-ui.js" defer></script>
-    <script src="ui/arcana.js" defer></script>
-    <script src="ui/evolution-ui.js" defer></script>
-    <link rel="stylesheet" href="assets/codex.css" />
-    <script src="systems/record-boards.js" defer></script>
-    <script src="systems/checkpoint.js" defer></script>
-    <script src="ui/checkpoint-ui.js" defer></script>
-    <link rel="stylesheet" href="assets/checkpoint.css" />
-    <script src="ui/codex.js" defer></script>
-    <script src="ui/v15-polish.js" defer></script>
-    <script src="ui/loadout.js" defer></script>
-    <script src="ui/v16-salvage.js" defer></script>
-    <script src="ui/run-review.js" defer></script>
-    <script src="ui/ui.js" defer></script>
-    <link rel="stylesheet" href="assets/builds.css" />
-    <link rel="stylesheet" href="assets/cover.css" />
-    <link rel="preload" as="image" href="assets/v15/frame.png" />
-    <link rel="preload" as="image" href="assets/v15/paper.png" />
-    <link rel="preload" as="image" href="assets/v15/button.png" />
-    <link rel="stylesheet" href="assets/v15-foundation.css" />
-    <link rel="stylesheet" href="assets/backup.css" />
-    <link rel="preload" as="image" href="assets/art/prep-armory.webp" fetchpriority="low" />
-    <link rel="stylesheet" href="assets/v15-setup.css" />
-    <link rel="stylesheet" href="assets/v15-hud.css" />
-    <link rel="stylesheet" href="assets/v16-salvage.css" />
-    <link rel="stylesheet" href="assets/v15-shop.css" />
-    <link rel="stylesheet" href="assets/v15-ritual.css" />
-    <link rel="stylesheet" href="assets/v15-codex.css" />
-    <link rel="stylesheet" href="assets/v16-loadout.css" />
-    <link rel="stylesheet" href="assets/run-review.css" />
+    <link rel="stylesheet" href="assets/app.bundle.css?v=1.0" />
+    <script src="assets/app.bundle.js?v=1.0" defer></script>
   </head>
   <body>
-    <main id="game" data-screen="opening" aria-label="Token 大作战 v20.6">
+    <main id="game" data-screen="opening" aria-label="Token 大作战 v1.0">
       <div id="backdrop" aria-hidden="true"></div>
       <canvas id="arena" aria-label="战斗画面"></canvas>
       <div id="screen"><noscript>请用支持 JavaScript 的浏览器打开游戏</noscript></div>

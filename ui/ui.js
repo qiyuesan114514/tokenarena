@@ -210,7 +210,7 @@ async function ce(t, e, i, s) {
 }
 function ss(t, e, i) {
   const s = document.createElement("a");
-  (s.href = e.src), (s.download = `Token大作战v20.6-战报-${t.tokens}Token.png`), document.body.appendChild(s);
+  (s.href = e.src), (s.download = `Token大作战v1.0-战报-${t.tokens}Token.png`), document.body.appendChild(s);
   try {
     s.click(),
       (i.textContent = matchMedia("(pointer: coarse)").matches ? "没下载？试试长按战报" : "正在下载战报");
@@ -509,7 +509,7 @@ function de() {
     <div class="record">${recordBest()}</div>
     <span class="trial-flag" ${collection.trial?"":"hidden"}>试玩模式</span>
     <section id="home">
-      <h1 aria-label="Token 大作战 v20.6"><span class="cover-title-1"><b>Token</b></span><span class="cover-title-2">大作战<em class="cover-ver">v20.6</em></span></h1>
+      <h1 aria-label="Token 大作战 v1.0"><span class="cover-title-1"><b>Token</b></span><span class="cover-title-2">大作战<em class="cover-ver">v1.0</em></span></h1>
       <nav id="menu" aria-label="主菜单">
         <div id="checkpoint-actions">${checkpointActions()}</div>
         <div class="row cover-links">
@@ -1247,7 +1247,7 @@ function ms(t) {
   const saved=!t.won && checkpoints.read(), canPractice=!!checkpoints.origin(m);
   const retry=retryNeedsSetup(t,saved) ? (collection.trial?"重选 · 试玩局":"重选 · 正式局") : canPractice ? "随机新局" : "再来一局";
   return `<div class="pane end">
-    <img id="report-card" alt="Token 大作战 v20.6 · 本局战报" width="720" height="960">
+    <img id="report-card" alt="Token 大作战 v1.0 · 本局战报" width="720" height="960">
     <div class="end-info">
       <div class="end-title"><h2>${t.practice?(t.won?"练习通关":"练习战报"):t.won ? "20 波通关！" : "本局战报"}</h2>
         <button class="light" data-action="run-review" aria-haspopup="dialog">本局复盘</button>

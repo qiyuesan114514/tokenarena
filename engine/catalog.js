@@ -227,12 +227,13 @@ async function ye() {
         : GENERATED_SPRITE_IDS.includes(id) ? effectCache(img) : img;
     }),
   ];
-  // 逐批解码高清图集，避免移动端同时解码所有大图。
+  // 逐批解码高清图集；线上走 HTTP/3 时提高并发以缩短首轮资源加载耗时。
   let nextTask = 0;
   const decodeWorker = async () => {
     while (nextTask < tasks.length) await tasks[nextTask++]();
   };
-  await Promise.all(Array.from({ length: 4 }, decodeWorker));
+  const workers = location.protocol === "file:" ? 4 : 16;
+  await Promise.all(Array.from({ length: workers }, decodeWorker));
   // 共用已解码的原图；不重复缩放或下载。保留旧法则与敌人通过原 ID 使用的旧图。
   for (const arm of Object.values(w)) if (arm.art) v[arm.id] ??= v[arm.art];
   v.pianoShadow = flashOf(v.v7_grand, "#0a041a");
