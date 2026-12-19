@@ -100,6 +100,7 @@
 
 - [qiyuesan114514](https://github.com/qiyuesan114514)
 - [李嘉图 (@5zj7b6nfrw-sketch)](https://github.com/5zj7b6nfrw-sketch)
+- Codex（AI 辅助开发）
 
 ## 随便说说
 
